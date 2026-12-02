@@ -76,7 +76,7 @@
         <h2>项目亮点</h2>
         <ol>
           <li><b>一个角色只认一盏主光</b>走近点光时光向平滑接管，脸上的阴影不会突然翻面。</li>
-          <li><b>掉帧查到根因再改</b>RenderDoc 定位到光追加速结构每帧重建两次，改用软件追踪后回到 60 FPS，GI 完整保留。</li>
+          <li><b>掉帧排查到修复</b>帧率从 60 掉到 52，用 RenderDoc 查到光追加速结构重复构建，Lumen 改用软件追踪后回到 60 FPS，GI 完整保留。</li>
           <li><b>不改引擎源码也能加渲染 Pass</b>内描边用插件插进渲染管线，参数走控制台变量。</li>
           <li><b>加新形态只要建实例</b>两套形态共用同一批母材质，改一个材质函数，所有形态同步生效。</li>
         </ol>
@@ -97,7 +97,7 @@
     <section class="sec">
       <h2>系统四层</h2>
       <div class="row side" style="margin-top: 0;">
-        <p>数据资产描述“是什么”，角色组件负责“怎么应用、何时恢复”，材质实例只接收最终参数；画质分档由数据资产统一管理，美术调分档不用打开材质图。</p>
+        <p>数据资产描述“是什么”，调用入口触发状态变化，角色组件负责“怎么应用、何时恢复”，材质实例只接收最终参数；画质分档由数据资产统一管理，美术调分档不用打开材质图。</p>
         <figure><img src="assets/8f37cb4ff54101e47f8ab164be9cb17d.png" alt="" style="height: 30mm; object-fit: contain; background: #f6f5f0;"><figcaption>系统分层</figcaption></figure>
       </div>
     </section>
@@ -113,9 +113,10 @@
       <h2>性能 · 一行 CVar，52 → 60 FPS</h2>
       <div class="row side" style="margin-top: 0;">
         <ul style="margin: 0;">
-          <li>瓶颈在渲染线程而不是 GPU：降分辨率帧率不涨。</li>
-          <li>RenderDoc 确认自阴影采集和主视图各重建了一次光追加速结构。</li>
-          <li>换成软件追踪，把成本转到有余量的 GPU 上，GI 完整保留；几条看似有效的优化经实测否掉，没有采用。</li>
+          <li>现象：原生 1080p 帧时间从 16.6 涨到 19.1 ms，stat unit 显示压力在渲染线程。</li>
+          <li>排除：降光追分辨率、降渲染分辨率、关 RHI 线程等五项优化逐一实测，均无效。</li>
+          <li>定位：RenderDoc 显示自阴影采集和主视图各重建了一次光追加速结构。</li>
+          <li>修复：Lumen 改用软件追踪，52.3 → 60.2 FPS，GI 完整保留。</li>
           <li>保留角色投影、只降阴影档位：整帧 GPU −4.02%，阴影开销 −21.5%，地面影子轮廓不变。</li>
         </ul>
         <div class="row c2" style="margin-top: 0;">

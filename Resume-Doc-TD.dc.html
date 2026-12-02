@@ -56,7 +56,7 @@
         <li>独立负责方案设计、UE 5.8 引擎源码改造与测试数据采集；公司角色仅作测试样本，按原项目问题迭代。</li>
         <li>UE 5.8.3 源码版延迟管线新增着色模型，SDF 只替换主光漫反射；主光打分仲裁，所有效果滑杆归 0 即原生。</li>
         <li>阴影按投射者身份拆分：外部投影误删压至 1% 以内，自阴影按美术遮罩保留；自阴影可去除约 99%，颈部保留 92–100%，开销在噪声内。</li>
-        <li>问题修复：眉、睫毛、发片、内部网格、角度场五类投影问题逐项定位修复；真实发片改走屏幕空间发影并隔离副本间接光，绿边 2,474 → 0。</li>
+        <li>问题修复：眉、睫毛、发片、内部网格、角度场五类投影问题逐项定位修复；真实发片改走屏幕空间发影并隔离副本间接光，发影边缘渗绿像素 2,474 → 0。</li>
         <li>工具与时域：自制 Blender 插件 Face SDF Paint（起稿、扫光预览、分通道绘制）；运动镜头加抗闪烁滤波，无 AA 时面部闪烁误差 −10.53%，TSR 下自动回退。</li>
       </ul>
     </section>
@@ -66,7 +66,7 @@
       <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10mm;"><strong style="font-family: 'Noto Sans SC', Geist, sans-serif; font-size: 13pt;">Blender → UE5 美术资产验证与导入工具链</strong><span style="font: 700 9.5pt 'Geist Mono', monospace; color: #40443e; white-space: nowrap; font-family: 'Noto Sans SC';">2026.06 — 至今</span></div>
       <p style="margin: 1.5mm 0 0; font-size: 10pt; font-weight: 700; color: #40443e;">个人项目 · 开源（MCP 管线除外） · github.com/hunshuiDD/ai-dcc-ue5-pipeline</p>
       <ul style="margin: 2.5mm 0 0; padding-left: 5mm; font-size: 10pt; line-height: 1.5; display: grid; gap: 1mm;">
-        <li><strong>痛点：</strong>资产交接靠人工目检，命名、Transform、UV、材质槽问题反复出现，是流程缺陷而非个人疏忽。</li>
+        <li><strong>痛点：</strong>资产交接靠人工目检，命名、Transform、UV、材质槽问题反复出现。</li>
         <li><strong>方案：</strong>13 条确定性规则，Blender 导出前拦截、UE 导入后复检；规则写成 JSON，按 PC / 移动端切换阈值。</li>
         <li><strong>交付：</strong>UE 5.8 C++ 规则库与资源审查插件（已人工验收）、双语手册、一键安装 ZIP、640 项离线测试（628 通过、12 跳过）。</li>
         <li><strong>边界：</strong>MCP 管线写入需授权、关卡需人工签字；AI 只解释报告、不改资产。</li>
@@ -80,7 +80,7 @@
       <ul style="margin: 2.5mm 0 0; padding-left: 5mm; font-size: 10pt; line-height: 1.5; display: grid; gap: 1mm;">
         <li>31 个材质函数组成 PBR / NPR 复用库，第二形态只建材质实例、未新增 master。</li>
         <li>C++ 运行时把画质参数抽成 Data Asset，美术调分档不用开材质图，缺省走项目默认值。</li>
-        <li>RenderDoc 定位渲染线程瓶颈，改软件光追后帧时间 −13.2%；内描边迁入 RDG 自定义 Pass，融合单趟后与原版持平。</li>
+        <li>用 RenderDoc 排查掉帧，改软件光追后帧时间 −13.2%；内描边迁入 RDG 自定义 Pass，融合单趟后与原版持平。</li>
       </ul>
     </section>
   </section>
@@ -90,13 +90,13 @@
 
     <section>
       <h2 style="margin: 0 0 3mm; font: 800 10pt 'Geist Mono', monospace; letter-spacing: .14em; color: #f06432; font-family: 'Noto Sans SC';">项目经历 03</h2>
-      <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10mm;"><strong style="font-family: 'Noto Sans SC', Geist, sans-serif; font-size: 13pt;">达妮娅导览 · 雨夜小巷到秋日庭院实时渲染</strong><span style="font: 700 9.5pt 'Geist Mono', monospace; color: #40443e; white-space: nowrap; font-family: 'Noto Sans SC';">2026.11 — 至今</span></div>
+      <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10mm;"><strong style="font-family: 'Noto Sans SC', Geist, sans-serif; font-size: 13pt;">雨夜小巷到秋日洋馆</strong><span style="font: 700 9.5pt 'Geist Mono', monospace; color: #40443e; white-space: nowrap; font-family: 'Noto Sans SC';">2026.11 — 至今</span></div>
       <p style="margin: 1.5mm 0 0; font-size: 10pt; font-weight: 700; color: #40443e;">个人项目 · UE 5.8.3 · Substrate · Lumen 硬件光追 · 场景与角色统一</p>
       <ul style="margin: 2.5mm 0 0; padding-left: 5mm; font-size: 10pt; line-height: 1.5; display: grid; gap: 1mm;">
         <li>场景：雨夜小巷做会积水的湿路面与 Lumen 倒影、雨花檐滴、贴地冷雾；秋日庭院做分区阵风吹动的 GPU 落叶与夕照体积雾；会客厅做交叉窗束与金尘。</li>
-        <li>角色融入场景：分区布光让角色在冷巷、暖灯、夕照、窗光之间自然切换主光；修复两套场景控制器争抢角色灯光导致的脸色闪烁；Stencil 隔离角色描边与调色。</li>
+        <li>角色融入场景：分区布光让角色在冷巷、暖灯、夕照、窗光之间自然切换主光；停用流送场景的灯光控制器，脸色闪烁 6.63 → 3.60；Stencil 隔离角色描边与调色。</li>
         <li>特效与角色交互：雨点打在皮肤和衣服上溅开，衣服被淋湿后变深发亮，水在手、下颌、发梢蓄起再滴落；冷天嘴边呼出白气；脚步激起涟漪，落叶能贴在身上被带走或被拨开；进屋后停雨，身上的水逐渐退去。</li>
-        <li>双向传送门：两侧映射相机加 Stencil 合成，门两侧互看、穿门时两边场景同时存在；查出方向光串扰并隔离后，门内外色差 ΔE 24.45 → 4.64。</li>
+        <li>双向传送门：两侧映射相机加 Stencil 合成，门两侧互看、穿门时两边场景同时存在；穿门时只启用目标场景的灯光，门内外色差 ΔE 24.45 → 4.64。</li>
       </ul>
     </section>
 

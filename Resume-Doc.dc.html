@@ -56,7 +56,7 @@
         <li>独立负责方案设计、UE 5.8 引擎源码改造与测试数据采集；公司角色仅作测试样本，按原项目问题迭代。</li>
         <li>UE 5.8.3 源码版延迟管线新增着色模型，SDF 只替换主光漫反射；主光打分仲裁，所有效果滑杆归 0 即原生。</li>
         <li>阴影按投射者身份拆分：外部投影误删由按距离判别时的约 40% 降到 1% 以内，自阴影按美术遮罩可去除约 99%，颈部保留 92–100%，额外开销 ≤0.11 ms（均为实习项目测试）。</li>
-        <li>问题修复：眉、睫毛、发片、内部网格、角度场五类投影问题逐项修复；发影改走屏幕空间，绿边 2,474 → 0。</li>
+        <li>问题修复：眉、睫毛、发片、内部网格、角度场五类投影逐项修复；发影改走屏幕空间，渗绿像素 2,474 → 0。</li>
         <li>工具与时域：自制 Blender 插件 Face SDF Paint（起稿、扫光预览、分通道绘制）；运动镜头加抗闪烁滤波，无 AA 时面部闪烁误差 −10.53%，TSR 下自动回退。</li>
       </ul>
     </section>
@@ -67,7 +67,7 @@
       <p style="margin: 1.5mm 0 0; font-size: 10pt; font-weight: 700; color: #40443e;">个人项目 · UE 5.7 → 5.8 · 无引擎源码改动</p>
       <ul style="margin: 2.5mm 0 0; padding-left: 5mm; font-size: 10pt; line-height: 1.5; display: grid; gap: 1mm;">
         <li>31 个材质函数组成 PBR / NPR 复用库：SDF 面部阴影、各向异性高光、POM 毛发、内外描边；第二形态只新建材质实例。</li>
-        <li>RenderDoc 定位 Lumen 硬件光追每帧重建 BVH、压在渲染线程；改软件光追后 19.12 → 16.60 ms（−13.2%），GI 完整保留。</li>
+        <li>用 RenderDoc 排查掉帧，Lumen 改软件追踪后 19.12 → 16.60 ms（−13.2%），GI 完整保留。</li>
         <li>每帧仲裁出唯一主光经 MPC 下发，进出局部光时平滑过渡；脸与身体分走两套自阴影通路，配七个调试视图。</li>
         <li>C++ 运行时把画质参数抽成 Data Asset，美术调分档不用开材质图；缺省走项目默认值。</li>
       </ul>
@@ -75,13 +75,13 @@
 
     <section style="margin-top: 4.5mm; padding-top: 3.5mm; border-top: 1px solid #a7aaa2;">
       <h2 style="margin: 0 0 3mm; font: 800 10pt 'Geist Mono', monospace; letter-spacing: .14em; color: #f06432; font-family: 'Noto Sans SC';">项目经历 02</h2>
-      <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10mm;"><strong style="font-family: 'Noto Sans SC', Geist, sans-serif; font-size: 13pt;">达妮娅导览 · 雨夜小巷到秋日庭院实时渲染</strong><span style="font: 700 9.5pt 'Geist Mono', monospace; color: #40443e; white-space: nowrap; font-family: 'Noto Sans SC';">2026.11 — 至今</span></div>
+      <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10mm;"><strong style="font-family: 'Noto Sans SC', Geist, sans-serif; font-size: 13pt;">雨夜小巷到秋日洋馆</strong><span style="font: 700 9.5pt 'Geist Mono', monospace; color: #40443e; white-space: nowrap; font-family: 'Noto Sans SC';">2026.11 — 至今</span></div>
       <p style="margin: 1.5mm 0 0; font-size: 10pt; font-weight: 700; color: #40443e;">个人项目 · UE 5.8.3 · Substrate · Lumen 硬件光追 · 场景与角色统一</p>
       <ul style="margin: 2.5mm 0 0; padding-left: 5mm; font-size: 10pt; line-height: 1.5; display: grid; gap: 1mm;">
         <li>场景：雨夜小巷的积水路面与 Lumen 倒影、雨花檐滴、贴地冷雾；庭院阵风落叶与夕照体积雾；会客厅窗束与金尘。</li>
-        <li>角色融入场景：分区布光让角色在冷巷、暖灯、夕照、窗光间自然切换主光；修复两套控制器争抢灯光导致的脸色闪烁；Stencil 隔离角色描边与调色。</li>
+        <li>角色融入场景：分区布光让角色在冷巷、暖灯、夕照、窗光间自然切换主光；停用流送场景的灯光控制器，脸色闪烁 6.63 → 3.60；Stencil 隔离角色描边与调色。</li>
         <li>特效与角色交互：雨点在皮肤和衣服上溅开，衣服淋湿后变深发亮，水在手、下颌、发梢蓄起滴落；嘴边呼出白气；脚步激起涟漪，落叶会被带走或拨开；进屋后停雨、身上的水逐渐退去。</li>
-        <li>双向传送门：映射相机加 Stencil 合成，穿门时两侧场景同时存在；隔离方向光串扰后，门内外色差 ΔE 24.45 → 4.64。</li>
+        <li>双向传送门：映射相机加 Stencil 合成，穿门时两侧场景同时存在；穿门时只启用目标场景的灯光，门内外色差 ΔE 24.45 → 4.64。</li>
       </ul>
     </section>
   </section>

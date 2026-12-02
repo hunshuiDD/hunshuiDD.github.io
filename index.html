@@ -128,12 +128,12 @@ html.lly-scroll .hero{position:sticky;top:0}
       <strong>脸 Unlit · 身体 Lit · NPR 在 Emissive 自算</strong>
     </div>
     <div class="hero-tag t2">
-      <small>FRAME TIME @1080P</small>
+      <small>1080P · Lumen 改用软件追踪</small>
       <strong>19.12 → <span data-count="16.60" data-from="19.12" data-dec="2">16.60</span> ms</strong>
     </div>
     <div class="hero-caption">
-      <span>个人项目《UE5 PBR × NPR 角色渲染系统》实机画面</span>
-      <span class="mono">UE 5.8 · 无引擎源码改动</span>
+      <span>角色渲染实机</span>
+      <span class="mono">UE 5.8</span>
     </div>
   </div>
 </section>
@@ -191,31 +191,31 @@ html.lly-scroll .hero{position:sticky;top:0}
             <span class="evidence-count"><b>IN-PAGE EVIDENCE</b>4 / 10 STUDIES</span>
           </div>
           <ul class="ledger" data-reveal="" style="--rd:.16s">
-            <li><span class="lv ok">实测</span><b>环境稳定性：不反、不吃黑、不发灰</b><code>室内阴影 ÷ 亮面 1.15 → 0.78；无环境光脸部暗区 62 → 149</code></li>
+            <li><span class="lv ok">实测</span><b>环境稳定性：不反、不吃黑、不发灰</b><code>角色暗部统一读取场景天光后，室内阴影与亮面的亮度比从 1.15 降到 0.78，无环境光时脸部暗区亮度从 62 升到 149。</code></li>
             <li><span class="lv ok">实测</span><b>128 盏带阴影灯：MegaLights 3.0–3.8 ms</b><code>同场景 VSM 14.7–17.4 ms，且灯多时丢阴影</code></li>
           </ul>
           <a class="case-link" href="Case-CelShading.dc.html#stability" data-reveal="" style="--rd:.2s">看环境稳定性前后对照 <span>→</span></a>
         </div>
         <div>
-          <p class="case-desc" data-reveal="">目标是让二次元角色在 UE5 里换灯光、换场景都保持手绘感，并且跑得动。做了 31 个材质函数组成的 NPR 材质库、C++ 运行时（每帧从多盏灯里选出一盏主光下发给角色，并给角色单独做自阴影）、渲染管线插件和调试视图。效果是脸上的阴影不破碎，走近点光时光向平滑转过去。原来多盏灯同时影响角色会让明暗乱跳，硬件光追让帧率掉到 52 FPS；现在角色只认一盏主光，原生 1080p 回到 60 FPS。</p>
+          <p class="case-desc" data-reveal="">目标是让二次元角色在 UE5 里换灯光、换场景都保持手绘感，并且跑得动。做了 31 个材质函数组成的 NPR 材质库、C++ 运行时（每帧从多盏灯里选出一盏主光下发给角色，并给角色单独做自阴影）、渲染管线插件和调试视图。效果是脸上的阴影不破碎，走近点光时光向平滑转过去。Lumen 改用软件追踪后，原生 1080p 帧率从 52.3 升到 60.2 FPS，间接光完整保留。</p>
           <figure class="case-figure" data-reveal="" style="--rd:.08s; margin-top: 26px;">
             <div class="frame"><img src="assets/75c257b77f3d6ecea1d9573780a406fe.jpg" alt="Face SDF 脸部渲染特写" loading="lazy"></div>
-            <figcaption><span>Face SDF：任意光向下，脸部阴影分区保持二次元观感</span><span class="mono">FACE SDF</span></figcaption>
+            <figcaption><span>面部阴影分区</span><span class="mono">FACE SDF</span></figcaption>
           </figure>
         </div>
       </div>
 
       <div class="compare-block">
-        <p class="why" data-reveal=""><span class="why-kicker">MATERIAL REUSE</span><strong>双形态：一次针对材质库的复用验证。</strong>两套形态外观差别很大，底下却是同一批 master 材质，区别只在材质实例的参数与 Static Switch——master 一开始就按功能切模块（SDF 阴影、各向异性高光、POM 视差、Matcap、描边），而不是塞进一张巨图。所以新增一个形态的成本是「建实例、调参数」，不是「再写一套材质」；改 master 里的某个模块，所有形态、所有分档同步生效，不会出现两套材质各自漂移。</p>
+        <p class="why" data-reveal=""><span class="why-kicker">MATERIAL REUSE</span><strong>双形态：一次针对材质库的复用验证。</strong>SDF 阴影、各向异性高光、POM 视差、MatCap 和描边各自封装成材质函数。两套形态共用母材质，通过实例参数和静态开关切换外观。修改一个函数，两套形态的各个画质分档同步更新。</p>
 
         <div class="form-pair">
           <figure class="case-figure" data-reveal="" style="--rd:.06s">
             <div class="frame"><img src="assets/a2d458499fbf00dbbd7bd01eb6c73ea9.jpg" alt="形态 A · 基础配色与配件组" loading="lazy" decoding="async"></div>
-            <figcaption><span>形态 A ／ 基础配色与配件组</span><span class="mono">FORM A</span></figcaption>
+            <figcaption><span>基础配色与配件</span><span class="mono">FORM A</span></figcaption>
           </figure>
           <figure class="case-figure" data-reveal="" style="--rd:.12s">
             <div class="frame"><img src="assets/ed33c15f5c78564e04124dd24b83e34b.jpg" alt="形态 B · 只换实例参数，未新增任何 master" loading="lazy" decoding="async"></div>
-            <figcaption><span>形态 B ／ 只换实例参数，未新增任何 master</span><span class="mono">FORM B</span></figcaption>
+            <figcaption><span>仅换实例参数</span><span class="mono">FORM B</span></figcaption>
           </figure>
         </div>
       </div>
@@ -223,19 +223,19 @@ html.lly-scroll .hero{position:sticky;top:0}
       <div class="thumb-strip">
         <figure data-reveal="">
           <div class="ph"><img src="assets/18d3f17ccf37721b87161d93c588fb61.jpg" alt="发丝高光特写" loading="lazy"></div>
-          <figcaption><b>HAIR</b>Flow Map 驱动切线偏移，主副两层高光独立调节。</figcaption>
+          <figcaption><b>HAIR</b>主副高光独立调节</figcaption>
         </figure>
         <figure data-reveal="" style="--rd:.06s">
           <div class="ph"><img src="assets/1bbb02909377f6044a79c2cbddd97bae.jpg" alt="描边组合效果" loading="lazy"></div>
-          <figcaption><b>OUTLINE</b>壳层外轮廓与屏幕空间内描边分工，各管各的边。</figcaption>
+          <figcaption><b>OUTLINE</b>内外描边对照</figcaption>
         </figure>
         <figure data-reveal="" style="--rd:.12s">
           <div class="ph"><img src="assets/9e788c4f352d95d745662ba6a6dd8090.jpg" alt="绒毛渲染特写" loading="lazy"></div>
-          <figcaption><b>FUR</b>POM 假体积绒毛，一眼体积感，无需堆叠几何壳层。</figcaption>
+          <figcaption><b>FUR</b>POM 绒毛视差</figcaption>
         </figure>
         <figure data-reveal="" style="--rd:.18s">
           <div class="ph"><img src="assets/975c79b6f6c425958a2db82dbb5db9cd.webp" alt="统一材质调试视图" loading="lazy"></div>
-          <figcaption><b>DEBUG VIEW</b>C++ 写 MPC，材质函数切换 BaseColor / 法线 / SDF 中间结果。</figcaption>
+          <figcaption><b>DEBUG VIEW</b>着色拆层</figcaption>
         </figure>
       </div>
     </article>
@@ -244,8 +244,8 @@ html.lly-scroll .hero{position:sticky;top:0}
     <article class="case" id="case-demo2">
       <div class="case-top">
         <div>
-          <h3 class="case-title" data-reveal="">达妮娅导览 · 雨夜小巷到秋日庭院
-            <span class="en">REAL-TIME TOUR · RAINY ALLEY TO AUTUMN COURTYARD</span>
+          <h3 class="case-title" data-reveal="">雨夜小巷到秋日洋馆
+            <span class="en">Rainy Alley to Autumn Mansion</span>
           </h3>
           <div class="case-facts" data-reveal="" style="--rd:.06s">
             <div class="row"><span>角色</span><span>个人项目 · 方案、取舍与实机验证由本人完成</span></div>
@@ -265,15 +265,15 @@ html.lly-scroll .hero{position:sticky;top:0}
             <span class="evidence-count"><b>校验</b>1,104 项资产零改动</span>
           </div>
           <ul class="ledger" data-reveal="" style="--rd:.16s">
-            <li><span class="lv ok">实测</span><b>分区布光仲裁与角色交互</b><code>多控制器闪烁 6.63 → 3.60；7 处低点蓄水滴落，穿门 1.46 秒雨湿归零</code></li>
-            <li><span class="lv ok">实测</span><b>双向门内外全幅色差对齐</b><code>ΔE76：小巷 → 庭院 24.45 → 4.64；庭院 → 小巷 25.56 → 2.04</code></li>
+            <li><span class="lv ok">实测</span><b>分区布光仲裁与角色交互</b><code>停用流送场景的灯光控制器后，脸部逐帧闪烁从 6.63 降到 3.60。水在角色身上 7 处低点蓄起后滴落，进屋后停雨，身上的水在 2–2.5 秒内退去。</code></li>
+            <li><span class="lv ok">实测</span><b>双向门内外全幅色差对齐</b><code>映射时只启用目标场景的光照、雾和后处理，门内外色差 ΔE76 在小巷到庭院方向从 24.45 降到 4.64，反向从 25.56 降到 2.04。</code></li>
           </ul>
         </div>
         <div>
-          <p class="case-desc" data-reveal="">目标是让角色真正站在场景里：雨夜小巷和会客厅两个场景，用一扇双向门连通，穿门后是秋日庭院。做了会积水的湿路面、雨花、檐滴、贴地冷雾、风吹落叶、窗束金尘，以及角色身上的雨击、蓄水滴落和呼气白气。效果是灯光跟着场景走，雨和落叶会落到角色身上，进屋就不再淋雨。原来两个场景抢着控制角色灯光导致脸色闪烁、穿门后庭院发白，都已查到根因并逐项修复。</p>
+          <p class="case-desc" data-reveal="">目标是让角色真正站在场景里：一扇双向门连通雨夜小巷、秋日庭院和会客厅。做了会积水的湿路面、雨花、檐滴、贴地冷雾、风吹落叶、窗束金尘，以及角色身上的雨击、蓄水滴落和呼气白气。效果是灯光跟着场景走，雨和落叶会落到角色身上，进屋就不再淋雨。穿门时只启用目标场景的灯光控制器、方向光、雾和后处理：脸色闪烁 6.63 → 3.60，门内外色差 ΔE 24.45 → 4.64。</p>
           <figure class="case-figure" data-reveal="" style="--rd:.08s; margin-top: 26px;">
             <div class="frame"><img src="assets/24e2e92ba46480560d09c8325e67629f.jpg" alt="雨夜小巷中的新版达妮娅，共用风场下的发丝与冷色顶光" loading="lazy"></div>
-            <figcaption><span>雨夜小巷：共用风场下的发丝与冷色顶光（新版 KuroRe）</span><span class="mono">UE 5.8.3</span></figcaption>
+            <figcaption><span>冷光下的发丝</span><span class="mono">UE 5.8.3</span></figcaption>
           </figure>
         </div>
       </div>
@@ -284,10 +284,10 @@ html.lly-scroll .hero{position:sticky;top:0}
       <div class="case-top">
         <div>
           <h3 class="case-title" data-reveal="">写实角色面部 SDF 光照与时域稳定
-            <span class="en">REALISTIC FACE SDF LIGHTING</span>
+            <span class="en">Realistic Face SDF Lighting &amp; Temporal Stability</span>
           </h3>
           <div class="case-facts" data-reveal="" style="--rd:.06s">
-            <div class="row"><span>资产</span><span>写实角色头模 · CC0 公开头模（开源实验）</span></div>
+            <div class="row"><span>资产</span><span>西山居技术美术实习项目用写实角色头模，开源复现用 CC0 头模</span></div>
             <div class="row"><span>引擎</span><span>定制 Unreal Engine 5.8.3 源码 · DX12 / SM6</span></div>
             <div class="row"><span>技术栈</span><span>面部 Shading Model · 脸部 VSM · Blender 插件 Face SDF Paint</span></div>
             <div class="row"><span>仓库</span><span>github.com/hunshuiDD/face-sdf-lab</span></div>
@@ -302,8 +302,8 @@ html.lly-scroll .hero{position:sticky;top:0}
             <span class="evidence-count"><b>验证</b>GPU 抽样 · 双灯自动化</span>
           </div>
           <ul class="ledger" data-reveal="" style="--rd:.16s">
-            <li><span class="lv ok">实测</span><b>五类投影归因与 RT 发影排障</b><code>额头 17,002 px 独立验证 1.94–4.95 色阶；采集副本绿边 2,474 → 0（794 帧全量 0）</code></li>
-            <li><span class="lv ok">实测</span><b>开源复现：鼻口零改动与缺口修复</b><code>鼻口保护区 97,116 px 改动为 0；正面 ±135° 交界凸出 35 → 7 px</code></li>
+            <li><span class="lv ok">实测</span><b>五类投影归因与 RT 发影排障</b><code>单独开关屏幕空间发影，额头 17,002 个像素测得 1.94–4.95 色阶的差异。隔离发影采集副本的间接光后，发影边缘渗绿像素从 2,474 降到 0，逐帧检查 794 帧均无残留。</code></li>
+            <li><span class="lv ok">实测</span><b>开源复现：鼻口零改动与缺口修复</b><code>清理烘焙角度图时保留鼻口保护区，97,116 个像素均未改变。调整眼部角度图后，正面 ±135° 光向下突出的阴影从 35 收窄到 7 像素。</code></li>
             <li><span class="lv">UE 验证</span><b>主光选择与工具链闭环</b><code>9 组静态配置回读一致（双灯 1/1）；Face SDF Paint 0.6.9 导出与 UE 同路径刷新</code></li>
           </ul>
           <a class="case-link" href="Work-SDF.dc.html#notch" data-reveal="" style="--rd:.2s">看眼部缺口前后对照 <span>→</span></a>
@@ -313,7 +313,7 @@ html.lly-scroll .hero{position:sticky;top:0}
           <figure class="case-figure" data-reveal="" style="margin: 0">
             <div class="frame"><img src="assets/ebf2d8da6f7631b64598bd55eaf2d0a3.jpg" alt="写实角色侧前光同机位：左原生 PBR 与原始投影，右面部 SDF 与 RT 发影" style="object-fit: contain"></div>
           </figure>
-          <p class="case-desc" data-reveal="">角色时域稳定也做了对照：静态头模、移动相机、3° 默认软边。关闭引擎 AA 时，眼鼻嘴区域误差闪烁下降 10.53%；TSR 下上升 5.64%，改为按抗锯齿方式自动关闭加宽后与基线持平（32/32 帧同哈希）。</p>
+          <p class="case-desc" data-reveal="">角色时域稳定也做了对照：静态头模、移动相机、3° 默认软边。加入抗闪烁滤波后，关闭引擎抗锯齿时眼鼻嘴的闪烁误差下降 10.53%，开启 TSR 时反而上升 5.64%。改为开启 TSR 时自动关闭抗闪烁滤波，32/32 帧与不加滤波时的画面哈希一致。</p>
           <a class="case-link" href="Work-SDF.dc.html#temporal" data-reveal="">看角色时域稳定 <span>→</span></a>
         </div>
       </div>
@@ -360,7 +360,7 @@ html.lly-scroll .hero{position:sticky;top:0}
             <li>
               <span class="lv ok">已验证</span>
               <b>真实 Blender / FBX / UE5 静态网格导入结果</b>
-              <code>规则库与资源审查已在编辑器内人工验收，按清单核对宿主版本、日志与截图</code>
+              <code>导出拦截对照录于 Blender 5.2.5 和 UE 5.8。规则库与资源审查已在编辑器内通过人工验收。</code>
             </li>
           </ul>
         </div>
@@ -368,7 +368,7 @@ html.lly-scroll .hero{position:sticky;top:0}
           <p class="case-desc" data-reveal="">让 Blender 做的模型在进 UE5 之前就符合项目规范：Blender 导出插件在导出前检查命名、缩放、材质槽和 UV，UE5 C++ 编辑器插件按同一份 JSON 规则复检，每次检查都留下 JSON / CSV 报告。AI 只解释报告，修不修由人决定。</p>
           <figure class="case-figure" data-reveal="" style="--rd:.08s; margin-top: 26px;">
             <div class="frame" style="background:#1f1f1f;"><img src="assets/41e802d21eb8476e79fec82f385dc451.jpg" alt="同一组 3 个物体、5 处问题：不做检查与导出前 Validate 的对比" loading="lazy" style="object-fit:contain;"></div>
-            <figcaption><span>同一组 3 个物体、5 处问题：不检查 vs 导出前 Validate（Blender 5.2.5 / UE 5.8 实录画面）</span><span class="mono">DCC-1 R2</span></figcaption>
+            <figcaption><span>3件5处全拦</span><span class="mono">DCC-1 R2</span></figcaption>
           </figure>
         </div>
       </div>
@@ -451,7 +451,7 @@ html.lly-scroll .hero{position:sticky;top:0}
       <a class="cap-item" href="Case-CelShading.dc.html" data-reveal="" style="--rd:.05s">
         <span class="no">02</span>
         <h3>性能优化<span>Optimization</span></h3>
-        <p>stat unit / csvprofile · Unreal Insights · RenderDoc · 渲染线程瓶颈定位——上面那个 52 → 60 FPS 的故事就是这项能力的完整样本</p>
+        <p>stat unit / csvprofile · Unreal Insights · RenderDoc · 定位渲染线程瓶颈，Lumen 改用软件追踪后从 52.3 升到 60.2 FPS</p>
         <span class="go">→</span>
       </a>
       <a class="cap-item" href="Case-DCC.dc.html" data-reveal="" style="--rd:.1s">
@@ -523,7 +523,7 @@ html.lly-scroll .hero{position:sticky;top:0}
       <a href="https://github.com/hunshuiDD" target="_blank" rel="noreferrer">GitHub · hunshuiDD ↗</a>
       <a href="https://www.bilibili.com/video/BV1yp3x6kEuH/" target="_blank" rel="noreferrer">B 站 Demo ↗</a>
       <a href="Resume.dc.html">完整简历 →</a>
-      <a href="assets/b1caeab09b0c7ac23baf6a8cffff4644.pdf" download="">最新简历 PDF ↓</a>
+      <a href="assets/378a9897d412f65aa113a642275b8823.pdf" download="">最新简历 PDF ↓</a>
     </div>
   </div>
 </section>

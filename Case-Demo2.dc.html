@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="达妮娅导览：UE 5.8.3 雨夜小巷、双向传送门、秋日庭院与会客厅。场景与角色统一的布光，雨、呼气、落叶与角色的交互，以及会动的世界。">
-<title>案例 · 达妮娅导览 · 林朗逸</title>
+<meta name="description" content="雨夜小巷到秋日洋馆：UE 5.8.3 雨夜小巷、双向传送门、秋日庭院与会客厅。场景与角色统一的布光，雨、呼气、落叶与角色的交互，以及会动的世界。">
+<title>案例 · 雨夜小巷到秋日洋馆 · 林朗逸</title>
 <script src="./support.js"></script>
 <link rel="stylesheet" href="assets/971bf237c04f6bc4aef64f932ddf3231.css">
 </head>
@@ -113,11 +113,11 @@ html body [data-reveal]{opacity:1;transform:none;transition:none}
       <figcaption>雨夜小巷</figcaption>
     </figure>
     <span class="side-label" data-reveal>CASE · 个人实时渲染项目</span>
-    <h1 data-reveal style="margin: 0; font-family: var(--serif); font-weight: 900; font-size: clamp(36px, 5vw, 68px); line-height: 1.15">达妮娅导览<br>雨夜小巷到秋日庭院</h1>
+    <h1 data-reveal style="margin: 0; font-family: var(--serif); font-weight: 900; font-size: clamp(36px, 5vw, 68px); line-height: 1.15">雨夜小巷<br>到秋日洋馆</h1>
     <p class="big" style="margin: 0; max-width: 46em; font-family: var(--serif); font-size: clamp(19px, 1.7vw, 24px); line-height: 1.8"><span class="lly-sr">双向门连通雨夜小巷、秋日庭院和会客厅。灯光随场景切换，雨水和落叶会落到角色身上。</span><sc-for list="{{pitch}}" as="c" hint-placeholder-count="40"><span aria-hidden="true" class="lly-hl" data-key="{{c.key}}">{{c.ch}}</span></sc-for></p>
     <div class="case-facts" data-reveal style="max-width: 760px">
       <div class="row"><span>角色</span><span>效果方案、取舍与实机验证由本人完成 · Codex / Claude Code 辅助编码</span></div>
-      <div class="row"><span>引擎</span><span>Unreal Engine · Substrate · Lumen 硬件光追</span></div>
+      <div class="row"><span>引擎</span><span>Unreal Engine 5.8.3 · Substrate · Lumen 硬件光追</span></div>
       <div class="row"><span>技术栈</span><span>材质 / HLSL · Niagara · C++ 运行时组件 · RenderTarget 模拟 · Editor Python</span></div>
       <div class="row"><span>场景</span><span>雨夜小巷 → 双向传送门 → 秋日庭院 / 洋房会客厅</span></div>
     </div>
@@ -135,9 +135,9 @@ html body [data-reveal]{opacity:1;transform:none;transition:none}
     </div>
     <ul class="lly-cando" style="margin-bottom: 48px">
       <li data-reveal=""><span>01</span><b>分区布光</b><em>冷巷以月光为主，走到街灯下，角色转为暖光。</em></li>
-      <li data-reveal=""><span>02</span><b>当前场景控制受光</b><em>角色只接受当前场景的灯光控制，脸色闪烁 6.63 → 3.60。</em></li>
+      <li data-reveal=""><span>02</span><b>当前场景控制受光</b><em>穿门流送进来的场景停用自己的灯光控制器，脸色闪烁 6.63 → 3.60。</em></li>
       <li data-reveal=""><span>03</span><b>角色隔离</b><em>Stencil 分开标记角色和门面，描边和调色只作用于角色。</em></li>
-      <li data-reveal=""><span>04</span><b>内描边修复</b><em>去掉误判衣料纹理的内描边，衣服上的紫色像素 4,300 → 128。</em></li>
+      <li data-reveal=""><span>04</span><b>内描边修复</b><em>去掉误判衣料纹理的内描边，衣料上被误画成紫色描边的像素 4,300 → 128。</em></li>
     </ul>
     <div style="display: flex; flex-direction: column; gap: 36px">
       <div class="lly-grid2">
@@ -172,12 +172,13 @@ html body [data-reveal]{opacity:1;transform:none;transition:none}
       </div>
     </div>
     <ul class="lly-cando" style="margin-bottom: 48px">
-      <li data-reveal=""><span>01</span><b>湿身</b><em>淋雨后衣服和皮肤颜色变深、出现湿润高光。</em></li>
+      <li data-reveal=""><span>01</span><b>湿身</b><em>衣服、皮肤、头发、丝袜分别累积湿度：淋雨后颜色变深、出现湿润高光和雨痕水珠，头发变暗、更有光泽。</em></li>
       <li data-reveal=""><span>02</span><b>雨击</b><em>雨点在朝上且无遮蔽的皮肤和衣服上溅开。</em></li>
       <li data-reveal=""><span>03</span><b>蓄水与滴落</b><em>手、下颌和发梢先蓄水再滴落，湿地上泛起涟漪。</em></li>
       <li data-reveal=""><span>04</span><b>冷天呼气</b><em>唇前白气随气流扭转、消散，并受场景光照。</em></li>
       <li data-reveal=""><span>05</span><b>脚步与落叶</b><em>脚步激起 RenderTarget 涟漪，落叶能沾在角色身上，也会被指针拨开。</em></li>
       <li data-reveal=""><span>06</span><b>进屋停雨</b><em>穿门后雨击停止，水珠在 2–2.5 秒内退去，雨声随之收掉。</em></li>
+      <li data-reveal=""><span>07</span><b>交互地雾</b><em>夜巷贴地雾由一张交互纹理驱动：角色、黑猫、门缝暖风和指针划过都会推开雾气、卷出旋流，檐滴和雨花落点也会扰动雾面，之后慢慢回填。</em></li>
     </ul>
     <div style="display: flex; flex-direction: column; gap: 36px">
       <div class="lly-grid2">
@@ -267,8 +268,8 @@ html body [data-reveal]{opacity:1;transform:none;transition:none}
     </div>
     <ul class="lly-cando" style="margin-bottom: 48px">
       <li data-reveal=""><span>01</span><b>双向门</b><em>映射相机与 Stencil 让穿门时两侧场景同时可见。</em></li>
-      <li data-reveal=""><span>02</span><b>门内外色差 ΔE</b><em>隔离串入庭院的灯光后，雨巷 → 庭院 24.45 → 4.64，庭院 → 雨巷 25.56 → 2.04，雨巷 → 会客厅 19.80 → 3.83。</em></li>
-      <li data-reveal=""><span>03</span><b>穿门更顺</b><em>按上述方向，穿门峰值帧时从 50 / 41 / 64 ms 分别降到 31 / 39 / 48 ms 以内。</em></li>
+      <li data-reveal=""><span>02</span><b>门内外色差 ΔE</b><em>映射和穿门时只启用目标场景的方向光、天光、雾和后处理：雨巷 → 庭院 24.45 → 4.64，庭院 → 雨巷 25.56 → 2.04，雨巷 → 会客厅 19.80 → 3.83。</em></li>
+      <li data-reveal=""><span>03</span><b>穿门更顺</b><em>穿门时只启用目标场景的方向光、天光、雾和后处理。雨巷到庭院、庭院到雨巷、雨巷到会客厅的峰值帧时分别从 50 / 41 / 64 ms 降到 31 / 39 / 48 ms 以内。</em></li>
     </ul>
     <div style="display: flex; flex-direction: column; gap: 40px">
       <figure class="lly-slot-fig" data-reveal="">
@@ -292,8 +293,8 @@ html body [data-reveal]{opacity:1;transform:none;transition:none}
     </div>
     <ul class="lly-cando">
       <li data-reveal=""><span>01</span><b>保护原场景</b><em>新资产独立存放。运行后校验 1,104 项原始资产，0 改动、0 缺失。</em></li>
-      <li data-reveal=""><span>02</span><b>正式版核对</b><em>已验收的效果逐项核对并补进正式导览。</em></li>
-      <li data-reveal=""><span>03</span><b>实时调试</b><em>用控制台变量和拆解视图开关效果，现场对比。</em></li>
+      <li data-reveal=""><span>02</span><b>正式版核对</b><em>效果在测试台验收后合入正式导览，再逐项核对，确认参数与验收时一致。</em></li>
+      <li data-reveal=""><span>03</span><b>实时调试</b><em>通过控制台变量开关单项效果，可在拆解视图里直接对比开关前后的画面。</em></li>
     </ul>
   </div>
 </section>

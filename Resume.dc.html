@@ -157,7 +157,7 @@ html, body { overflow-x: clip; }
       <article style="grid-column: 2; order: {{ orderPipeline }}; margin-top: {{ gapPipeline }}; padding-top: {{ gapPipeline }}; border-top: {{ sepPipeline }};">
         <header style="display: flex; justify-content: space-between; gap: 20px;">
           <div>
-            <h3 style="margin: 0; font-family: 'Noto Sans SC', Geist, sans-serif; font-size: 23px;">AI-Assisted DCC → UE5 美术资产流水线</h3>
+            <h3 style="margin: 0; font-family: 'Noto Sans SC', Geist, sans-serif; font-size: 23px;">AI-DCC → UE5 美术资产流水线</h3>
             <p style="margin: 6px 0 0; color: #62665f; font: 700 11px 'Geist Mono', monospace; letter-spacing: .06em;">Offline-first Art Pipeline Toolkit</p>
           </div>
           <time style="color: #40443e; font: 700 11px 'Geist Mono', monospace; white-space: nowrap;">2026.06 — 至今</time>
@@ -166,7 +166,7 @@ html, body { overflow-x: clip; }
         <ul style="margin: 12px 0 0; padding-left: 20px; line-height: 1.75;">
           <li>负责：独立 Technical Artist · Pipeline Tools</li>
           <sc-if value="{{ isTd }}" hint-placeholder-val="{{ true }}">
-            <li>痛点：命名、Transform、UV、材质槽等问题在个人创作与协助他人时反复出现，说明是流程缺陷而非个人疏忽，具备工具化价值。</li>
+            <li>痛点：命名、Transform、UV、材质槽等问题在个人创作与协助他人时反复出现。</li>
             <li>交付：双语用户手册与错误代码表、一键安装 ZIP，非技术同事无需配置仓库路径即可使用。</li>
           </sc-if>
           <li>技术：Python · Blender Add-on · UE5 Editor Python · JSON Schema · FBX · GitHub</li>
@@ -180,17 +180,17 @@ html, body { overflow-x: clip; }
       <article style="grid-column: 2; order: 3; margin-top: 32px; padding-top: 32px; border-top: 1px solid #a7aaa2;">
         <header style="display: flex; justify-content: space-between; gap: 20px;">
           <div>
-            <h3 style="margin: 0; font-family: 'Noto Sans SC', Geist, sans-serif; font-size: 23px;">达妮娅导览 · 雨夜小巷到秋日庭院</h3>
-            <p style="margin: 6px 0 0; color: #62665f; font: 700 11px 'Geist Mono', monospace; letter-spacing: .06em;">Real-time Tour · Rainy Alley to Autumn Courtyard</p>
+            <h3 style="margin: 0; font-family: 'Noto Sans SC', Geist, sans-serif; font-size: 23px;">雨夜小巷到秋日洋馆</h3>
+            <p style="margin: 6px 0 0; color: #62665f; font: 700 11px 'Geist Mono', monospace; letter-spacing: .06em;">Rainy Alley to Autumn Mansion</p>
           </div>
           <time style="color: #40443e; font: 700 11px 'Geist Mono', monospace; white-space: nowrap;">2026.11 — 至今</time>
         </header>
         <p style="margin: 14px 0 0; line-height: 1.75;">个人项目 · UE 5.8.3 · Substrate · Lumen 硬件光追 · 雨夜小巷经双向传送门通往秋日庭院与会客厅，重点做场景与角色统一、特效与角色交互。</p>
         <ul style="margin: 12px 0 0; padding-left: 20px; line-height: 1.75;">
-          <li>场景与角色统一：分区布光仲裁，角色位于哪个区就取哪个区的主光；定位到两套场景控制器轮流改写角色灯光，逐帧闪烁 6.63 → 3.60；Stencil 隔离角色的描边与调色。</li>
-          <li>特效与角色交互：雨击按雨量在角色蒙皮表面采样、只留朝上未遮挡处，7 处低点（21 插槽）蓄水滴落并触发湿地涟漪；嘴边呼气用局部射线积分；3 张 512² R16F 波动方程 RT 接入角色脚步输入；2,000 片 GPU 落叶可贴附角色并被推开。</li>
-          <li>有活力的世界：双向传送门门内外同机位色差 ΔE76 24.45 → 4.64；穿门进屋后雨量与湿度 1.46 秒归零；庭院夕照体积雾、分区阵风、屋檐随机滴水与神秘黑猫。</li>
-          <li>工程化：新资产与原工程隔离，每次运行校验 1,104 项原始资产 SHA-256 改动 0；21 项实时控制台变量与命令调试面板；看不清的效果先上几何体测试台验证再上角色。</li>
+          <li>场景与角色统一：分区布光仲裁，角色位于哪个区就取哪个区的主光；停用流送场景的灯光控制器，逐帧闪烁 6.63 → 3.60；Stencil 隔离角色的描边与调色。</li>
+          <li>特效与角色交互：雨击按雨量在角色蒙皮表面采样、只留朝上未遮挡处，7 处低点（21 插槽）蓄水滴落并触发湿地涟漪；局部射线积分呈现唇前白气；脚步在 3 张 512² R16F 波动方程渲染目标上激起涟漪；2,000 片 GPU 落叶可贴附角色并被推开。</li>
+          <li>有活力的世界：双向传送门穿门时只启用目标场景的灯光，门内外同机位色差 ΔE76 24.45 → 4.64；进屋后停雨，身上的水在 2–2.5 秒内退去；庭院夕照体积雾、分区阵风、屋檐随机滴水与神秘黑猫。</li>
+          <li>工程化：新资产与原工程隔离，每次运行校验 1,104 项原始资产 SHA-256 改动 0；调试面板提供 21 项控制台变量与命令，可逐项开关效果，在测试台对比后接入角色。</li>
         </ul>
         <a href="Case-Demo2.dc.html" data-print="hide" style="display: inline-block; margin-top: 14px; padding-bottom: 4px; border-bottom: 1px solid #121310; font: 700 12px 'Geist Mono', monospace;">查看项目证据 <b style="margin-left: 10px; color: #f06432;">→</b></a>
       </article>
@@ -202,7 +202,7 @@ html, body { overflow-x: clip; }
           </div>
           <time style="color: #40443e; font: 700 11px 'Geist Mono', monospace; white-space: nowrap;">2026.10 — 至今</time>
         </header>
-        <p style="margin: 14px 0 0; line-height: 1.75;">个人项目 · 延续实习研究方向的个人实现 · 定制 UE 5.8.3 引擎改动 · Blender 工具插件 · 开源 face-sdf-lab。</p>
+        <p style="margin: 14px 0 0; line-height: 1.75;">西山居技术美术（渲染方向）实习项目 · 独立负责 · 定制 UE 5.8.3 引擎改动 · Blender 工具插件 · 开源 face-sdf-lab。</p>
         <ul style="margin: 12px 0 0; padding-left: 20px; line-height: 1.75;">
           <li>引擎：新增面部 Shading Model，主光按美术角度图塑形；脸部投影体单独建 VSM 并按区域保留自影。</li>
           <li>问题修复：眉、睫毛、发片、内部网格、角度场五类投影问题，逐项单变量归因修复。</li>
@@ -262,7 +262,7 @@ html, body { overflow-x: clip; }
             <h3 style="margin: 0; font-family: 'Noto Sans SC', Geist, sans-serif; font-size: 19px;">校游戏开发社 · UE5 技术美术 / 渲染</h3>
             <span style="color: #40443e; font: 700 11px 'Geist Mono', monospace;">2024.05 — 2026.02</span>
           </div>
-          <p style="margin: 8px 0 0; color: #40443e; font-size: 14px; line-height: 1.75;">参与校内游戏 Demo 开发，负责 UE5 材质、灯光与风格化渲染效果。与程序、美术同学配合处理资产导入与材质参数不统一导致的表现差异。</p>
+          <p style="margin: 8px 0 0; color: #40443e; font-size: 14px; line-height: 1.75;">参与校内游戏 Demo 开发，负责 UE5 材质、灯光与风格化渲染效果。与程序、美术同学统一资产导入设置和材质参数。</p>
         </div>
       </div>
     </section>

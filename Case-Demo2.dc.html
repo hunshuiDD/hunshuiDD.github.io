@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="达妮娅导览：UE 5.8.3 雨夜小巷、双向传送门、秋日庭院与会客厅。场景与角色统一的布光，雨、呼气、落叶与角色的交互，以及会动的世界。">
+<title>案例 · 达妮娅导览 · 林朗逸</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="assets/971bf237c04f6bc4aef64f932ddf3231.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&amp;family=Noto+Serif+SC:wght@400;600;900&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap">
+<style>
+/* 未进入视口的滑入动效起始帧（translateX）会撑出横向滚动条，横向裁掉 */
+html, body { overflow-x: clip; }
+body{margin:0}
+html body [data-reveal]{opacity:1;transform:none;transition:none}
+.btn .arr,.case-link span,.cap-item .go,.proj-row .go{display:inline-block;transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+.btn:hover .arr{transform:translate(3px,-3px)}
+.case-figure .frame img,.thumb-strip .ph img{transition:transform .6s cubic-bezier(.12,.23,.5,1)}
+.case-figure:hover .frame img,.thumb-strip figure:hover .ph img{transform:scale(1.04)}
+.lly-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.lly-hl{color:#b3afa4;transition:color .35s cubic-bezier(.44,0,.56,1)}
+.lly-hl.is-lit{color:var(--ink)}
+.lly-hl.is-lit[data-key="1"]{color:var(--clay-ink)}
+.lly-slot-fig{margin:0;display:flex;flex-direction:column;gap:10px}
+.lly-slot{aspect-ratio:16/9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:1.5px dashed #a9a59a;background:var(--paper-2);color:var(--ink-soft);text-align:center;padding:20px;box-sizing:border-box}
+.lly-slot b{font-family:var(--mono);font-size:13px;letter-spacing:.08em;color:var(--clay-ink)}
+.lly-slot span{font-size:13.5px;line-height:1.7;max-width:34em}
+.lly-slot.tall{aspect-ratio:4/5}.lly-slot.wide{aspect-ratio:21/9}
+.lly-slot-fig figcaption{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--muted)}
+.lly-slot-fig figcaption .mono{font-family:var(--mono);font-size:11px;letter-spacing:.1em}
+.lly-grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:22px}
+.lly-grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:22px}
+.lly-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:28px;border-top:1px solid var(--ink);padding-top:26px}
+.lly-kpis div{display:flex;flex-direction:column;gap:8px}
+.lly-kpis b{font-family:var(--mono);font-weight:600;font-size:clamp(28px,2.8vw,42px);letter-spacing:-0.02em;line-height:1.1}
+.lly-kpis span{font-size:13.5px;line-height:1.8;color:var(--ink-soft)}
+.dark-sec .lly-kpis{border-top-color:rgba(240,233,218,0.22)}
+.dark-sec .lly-kpis b{color:var(--cream-on-dark)}
+.dark-sec .lly-kpis span{color:rgba(240,233,218,0.68)}
+.lly-cando{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.lly-cando li{display:grid;grid-template-columns:56px minmax(0,1fr) minmax(0,1.6fr);gap:20px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline;font-size:14.5px;line-height:1.8}
+.lly-cando li span{font-family:var(--mono);font-size:12.5px;color:var(--clay-ink)}
+.lly-cando li b{font-family:var(--serif);font-weight:900;font-size:18px}
+.lly-cando li em{font-style:normal;color:var(--ink-soft)}
+.lly-issue{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.lly-issue li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;padding:14px 18px;background:var(--paper-2);font-size:14px;line-height:1.8}
+.lly-issue li span{font-family:var(--mono);font-size:12px;color:var(--clay-ink)}
+@media (max-width:760px){.lly-cando li{grid-template-columns:40px minmax(0,1fr)}.lly-cando li em{grid-column:2}.lly-issue li{grid-template-columns:1fr}}
+
+.lly-cursor{position:fixed;left:0;top:0;width:34px;height:34px;border:1.5px solid var(--clay-ink);border-radius:50%;pointer-events:none;z-index:9999;opacity:0;transition:width .35s cubic-bezier(.34,1.56,.64,1),height .35s cubic-bezier(.34,1.56,.64,1),background-color .3s,opacity .3s;mix-blend-mode:multiply}
+.lly-cursor.is-big{width:76px;height:76px;background:rgba(193,95,60,.14)}
+.lly-progress{position:fixed;left:0;top:0;right:0;height:3px;background:var(--clay-ink);transform-origin:0 50%;transform:scaleX(0);z-index:9998;pointer-events:none}
+.btn,.case-link{transition:translate .35s cubic-bezier(.34,1.56,.64,1),background-color .2s,color .2s,gap .2s}
+.hero-visual img.main,.hero-tag{transition:translate .6s cubic-bezier(.12,.23,.5,1)}
+
+</style>
+<script>
+(function () {
+  var id = window.location.hash.slice(1);
+  if (!id) return;
+  var jump = function () {
+    var target = document.getElementById(id);
+    if (!target || !target.getClientRects().length || window.location.hash.slice(1) !== id) return;
+    var top = window.scrollY + target.getBoundingClientRect().top - 92;
+    window.scrollTo({ top: top, behavior: 'instant' });
+  };
+  requestAnimationFrame(function () {
+    jump();
+    document.fonts.ready.then(function () { requestAnimationFrame(jump); });
+  });
+  if (document.readyState !== 'complete') {
+    window.addEventListener('load', function () { requestAnimationFrame(jump); }, { once: true });
+  }
+})();
+</script>
+</helmet>
+<div style="width: 100%; min-height: 100vh">
+<div class="lly-progress" aria-hidden="true"></div>
+<div class="lly-cursor" aria-hidden="true"></div>
+<header class="site-header">
+  <a class="brand" href="Main.dc.html">
+    <span class="mark">作</span>
+    <span class="name">林朗逸<span>作品集 · PORTFOLIO</span></span>
+  </a>
+  <nav class="site-nav">
+    <a href="Projects.dc.html" aria-current="page">项目</a>
+    <a href="Main.dc.html#capability">能力</a>
+    <a href="Resume.dc.html">简历</a>
+    <a href="Main.dc.html#contact">联系</a>
+  </nav>
+  <span class="header-status"><i></i>27 届 · 正在找 TA 校招</span>
+  <button class="menu-btn" type="button" onClick="{{toggleMenu}}">菜单</button>
+</header>
+<nav class="mobile-nav">
+  <a href="Projects.dc.html">项目</a>
+  <a href="Main.dc.html#capability">能力</a>
+  <a href="Resume.dc.html">简历</a>
+  <a href="Main.dc.html#contact">联系</a>
+</nav>
+
+<section class="intro" style="padding-bottom: clamp(48px, 7vh, 80px)">
+  <div class="wrap" style="display: flex; flex-direction: column; gap: 28px">
+    <span class="side-label" data-reveal>CASE · 个人实时渲染项目 · 场景与角色统一</span>
+    <h1 data-reveal style="margin: 0; font-family: var(--serif); font-weight: 900; font-size: clamp(36px, 5vw, 68px); line-height: 1.15">达妮娅导览<br>雨夜小巷到秋日庭院</h1>
+    <p class="big" style="margin: 0; max-width: 46em; font-family: var(--serif); font-size: clamp(19px, 1.7vw, 24px); line-height: 1.8"><span class="lly-sr">让角色真正站在场景里：雨夜小巷和会客厅两个场景用一扇双向门连通，穿门后是秋日庭院。灯光跟着场景走，雨和落叶会落到角色身上，进屋就不再淋雨，镜头不看的地方世界也在动。</span><sc-for list="{{pitch}}" as="c" hint-placeholder-count="40"><span aria-hidden="true" class="lly-hl" data-key="{{c.key}}">{{c.ch}}</span></sc-for></p>
+    <div class="case-facts" data-reveal style="max-width: 760px">
+      <div class="row"><span>角色</span><span>个人项目 · 效果方案、取舍与实机验证由本人完成 · Codex / Claude Code 辅助编码</span></div>
+      <div class="row"><span>引擎</span><span>Unreal Engine 5.8.3 · Substrate · Lumen 硬件光追</span></div>
+      <div class="row"><span>技术栈</span><span>材质 / HLSL · Niagara · C++ 运行时组件 · RenderTarget 模拟 · Editor Python</span></div>
+      <div class="row"><span>场景</span><span>雨夜小巷 → 双向传送门 → 秋日庭院 / 洋房会客厅</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="work" style="padding-top: clamp(64px, 9vh, 112px)">
+  <div class="wrap">
+    <div style="display: flex; flex-direction: column; gap: 40px">
+      <figure class="lly-slot-fig" data-reveal="">
+        <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/24e2e92ba46480560d09c8325e67629f.jpg" width="1600" height="900" alt="雨夜小巷中的新版达妮娅，共用风场下的发丝与冷色顶光" loading="lazy" style="display: block; width: 100%; height: auto;"></div>
+        <figcaption><span>雨夜小巷 · 共用风场下的发丝与冷色顶光（新版 KuroRe）</span><span class="mono">UE 5.8.3</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="cap" id="unity">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="no" data-reveal="">01 · 场景与角色统一</span>
+        <h2 data-reveal="">光跟着场景走，<br>角色才像站在里面。</h2>
+      </div>
+    </div>
+    <ul class="lly-cando" style="margin-bottom: 48px">
+      <li data-reveal=""><span>01</span><b>分区布光仲裁与亮暗对照</b><em>小巷暗区仅受冷月蓝环境光（Dom=0.00），走入暖灯区由局部暖灯正前接管（Dom=0.99），门内补光闭门 0 lm、开门 90 lm。</em></li>
+      <li data-reveal=""><span>02</span><b>一个角色只听一套灯</b><em>排查到庭院和小巷两个场景控制器每帧轮流改写角色灯光，脸色一闪一闪。改为只认当前世界的控制器后，逐帧闪烁从 6.63 降到 3.60。</em></li>
+      <li data-reveal=""><span>03</span><b>角色单独隔离</b><em>角色骨骼组件写 Stencil 10，门面写 Stencil 20，后处理描边和调色只作用在角色上，近景描边随景深衰减。</em></li>
+      <li data-reveal=""><span>04</span><b>内描边的纠错</b><em>角色衣服上出现大片紫线，同机位逐项关闭后定位到内描边的法线支路把衣料法线细节当成了边。撤回提升时加的四个参数后，胸前紫色像素从 4,300 降到 128。</em></li>
+    </ul>
+    <div style="display: flex; flex-direction: column; gap: 36px">
+      <div class="lly-grid2">
+        <figure class="lly-slot-fig" data-reveal="">
+          <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/eca881960c16cb4c84393766dd4379b8.jpg" width="1600" height="900" alt="夜巷暗区：Dom=0.00 纯冷月蓝环境受光" loading="lazy" style="display: block; width: 100%; height: auto;"></div>
+          <figcaption><span>冷巷暗区 · 蓝色环境光照在脸部与衣装上</span><span class="mono">新版 KuroRe</span></figcaption>
+        </figure>
+        <figure class="lly-slot-fig" data-reveal="">
+          <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/acfa4411ee14b5c44b6282d05f4ef483.jpg" width="1600" height="900" alt="夜巷暖灯：Dom=0.99 局部暖灯正前受光" loading="lazy" style="display: block; width: 100%; height: auto;"></div>
+          <figcaption><span>暖灯区 · 正面暖光照亮脸部与衣装，背景仍呈冷蓝色</span><span class="mono">新版 KuroRe</span></figcaption>
+        </figure>
+      </div>
+      <div class="lly-grid2">
+        <figure class="lly-slot-fig" data-reveal="">
+          <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/e52fb3125467c94c3729b8644662753f.jpg" width="1600" height="900" alt="秋日庭院夕阳暖光人像" loading="lazy" style="display: block; width: 100%; height: auto;"></div>
+          <figcaption><span>秋日庭院 · 夕阳下的角色受光</span><span class="mono">新版 KuroRe</span></figcaption>
+        </figure>
+        <figure class="lly-slot-fig" data-reveal="">
+          <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/efe8d91766a39e17a7c89c2eb766088d.jpg" width="1600" height="900" alt="会客厅窗边站立的达妮娅，窗光侧照" loading="lazy" style="display: block; width: 100%; height: auto;"></div>
+          <figcaption><span>会客厅 · 穿门后改取窗边主光</span><span class="mono">新版 KuroRe</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="work" id="interaction">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="no" data-reveal="">02 · 特效与角色的交互</span>
+        <h2 data-reveal="">雨落在她身上，<br>叶子被她推开。</h2>
+      </div>
+    </div>
+    <ul class="lly-cando" style="margin-bottom: 48px">
+      <li data-reveal=""><span>01</span><b>雨打在皮肤和衣服上</b><em>不是逐滴求交：按雨量每秒在角色蒙皮表面随机取候选点（雨量 × 58 个/秒），只保留朝上、没被遮挡的位置产生雨击。接触斑宽 2.86–3.88 cm，头侧飞滴 0.50 × 0.92 cm。</em></li>
+      <li data-reveal=""><span>02</span><b>身上的水会滴下来</b><em>双手、双小腿、下颌、左上臂、右发梢共 7 处低点（21 个网格插槽）先蓄水再滴落，落到湿地上触发涟漪；全身实拍记录 12 次落地。</em></li>
+      <li data-reveal=""><span>03</span><b>冷天嘴边的白气</b><em>视线穿过每个粒子包围球时沿弦采样 12 次，三维密度随粒子年龄扭转、侵蚀并淡出，受场景半透明光照。4&nbsp;°C 下从唇前飘出，最远 11.88 cm。</em></li>
+      <li data-reveal=""><span>04</span><b>脚步与地面</b><em>交互涟漪是 3 张 512² R16F 的波动方程 RenderTarget，达妮娅的脚步输入可写进模拟。庭院 2,000 片 GPU 落叶可贴在角色骨骼上随行再释放；指针拖过地面时，65 cm 内叶子离地从 1.8 cm 升到 23.5 cm。</em></li>
+      <li data-reveal=""><span>05</span><b>进屋就不淋雨</b><em>穿门进庭院或会客厅后第 3 帧起不再产生雨击，身上已有水珠 2–2.5 秒内消退；雨量和地面湿度 1.46 秒归零，雨声 1.50 秒归零，回到小巷再按同样时长恢复。</em></li>
+    </ul>
+    <div style="display: flex; flex-direction: column; gap: 36px">
+      <div class="lly-grid2">
+        <figure class="lly-slot-fig" data-reveal="">
+          <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/615018bfaf38607da0be2f6735214a85.jpg" width="1600" height="900" alt="雨夜小巷中新版达妮娅嘴边飘出的白色呼气" loading="lazy" style="display: block; width: 100%; height: auto;"></div>
+          <figcaption><span>嘴边呼气 · 4 °C 局部射线积分</span><span class="mono">新版 KuroRe</span></figcaption>
+        </figure>
+        <figure class="lly-slot-fig" data-reveal="">
+          <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/630611c27798d1c8ecba713e5c1bacbe.jpg" width="1600" height="900" alt="雨中新版达妮娅头侧与发梢的雨击与水珠" loading="lazy" style="display: block; width: 100%; height: auto;"></div>
+          <figcaption><span>头侧雨击与发梢蓄水</span><span class="mono">新版 KuroRe</span></figcaption>
+        </figure>
+      </div>
+      <div class="lly-grid2">
+        <figure class="lly-slot-fig" data-reveal="">
+          <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/502293357e17064d2b09a1b06d84a35d.jpg" width="1600" height="900" alt="左肩与衣领雨击飞沫" loading="lazy" style="display: block; width: 100%; height: auto;"></div>
+          <figcaption><span>左肩雨击 · 蒙皮随机采样与朝上遮挡剔除</span><span class="mono">新版 KuroRe</span></figcaption>
+        </figure>
+        <figure class="lly-slot-fig" data-reveal="">
+          <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/2f3be8186f7dab9797bbd3a03d656148.jpg" width="1600" height="900" alt="指针划过地面拨开落叶" loading="lazy" style="display: block; width: 100%; height: auto;"></div>
+          <figcaption><span>庭院指针拨叶 · 65 cm 内离地 1.8 → 23.5 cm</span><span class="mono">UE 5.8.3</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="cap" id="world">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="no" data-reveal="">03 · 真实可信、有活力的世界</span>
+        <h2 data-reveal="">镜头不看的地方，<br>世界也在动。</h2>
+      </div>
+    </div>
+    <ul class="lly-cando" style="margin-bottom: 48px">
+      <li data-reveal=""><span>01</span><b>会湿会积水的路面</b><em>高度图决定哪里先积水，五层湿度从干砖到水芯逐级过渡，屋檐下按遮雨高度图保持干燥；水洼倒影由 Lumen 反射，换机位也成立。</em></li>
+      <li data-reveal=""><span>02</span><b>雨不只是雨丝</b><em>地面雨花合成一套，由水面在当前视点前方采样，雨量 0.35 时 5 秒实录 105 次。屋檐滴水按随机相位离檐，同一种子可完整重放；水滴 2.4 × 8.5 cm，落地涟漪 9 cm。</em></li>
+      <li data-reveal=""><span>03</span><b>风和落叶</b><em>庭院分区阵风推动 2,000 片 GPU 落叶，两个区的叶片速度各不相同，风不再整片同步摆动。</em></li>
+      <li data-reveal=""><span>04</span><b>夕照体积雾</b><em>庭院用五个局部雾组件配 3350 K 夕阳与体积阴影，补出远近层次；反拍时绘景画布边缘的 RGB 跳变从 8.56/255 降到 0.59/255。</em></li>
+      <li data-reveal=""><span>05</span><b>一只神秘的猫</b><em>巷子里的黑猫视线跟着镜头，眼睛是风格化自发光的异色瞳，左眼偏暖、右眼偏冷，竖瞳和虹膜纹理保留，闭眼时不发光。</em></li>
+      <li data-reveal=""><span>06</span><b>会客厅的光</b><em>两扇窗的丁达尔光束交叉，光束里有闪烁的金尘；地毯配有 24 枚湿脚印贴花池。</em></li>
+    </ul>
+    <div style="display: flex; flex-direction: column; gap: 40px">
+<div class="lly-grid2">
+      <figure class="lly-slot-fig" data-reveal="">
+        <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/ac671185f1f7f5f828256538b611aba7.jpg" width="960" height="540" alt="雨夜小巷黑猫近景，左暖右冷的异色瞳自发光" loading="lazy" style="display: block; width: 100%; height: auto;"></div>
+        <figcaption><span>神秘黑猫 · 异色瞳</span><span class="mono">UE 5.8.3</span></figcaption>
+      </figure>
+      <figure class="lly-slot-fig" data-reveal="">
+        <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/38afecd6996d1fc8a7ef105c3a4dc27b.jpg" width="1600" height="900" alt="雨夜中巷的黑猫，冷色顶灯与贴地冷雾" loading="lazy" style="display: block; width: 100%; height: auto;"></div>
+        <figcaption><span>雨夜中巷 · 黑猫守门，贴地冷雾</span><span class="mono">UE 5.8.3</span></figcaption>
+      </figure>
+</div>
+<div class="lly-grid2">
+      <figure class="lly-slot-fig" data-reveal="">
+        <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/fc6d88d8244e051063b2d3fe1329519b.jpg" width="1600" height="900" alt="庭院砖地与阵风吹动的红色落叶" loading="lazy" style="display: block; width: 100%; height: auto;"></div>
+        <figcaption><span>秋日庭院 · 风吹落叶</span><span class="mono">UE 5.8.3</span></figcaption>
+      </figure>
+      <figure class="lly-slot-fig" data-reveal="">
+        <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/600e88b3e2d2bc7758d0375fba9204c6.jpg" width="1600" height="900" alt="会客厅夕照窗束与受光浮尘，新版达妮娅立于窗边" loading="lazy" style="display: block; width: 100%; height: auto;"></div>
+        <figcaption><span>会客厅 · 夕照窗束与金尘（新版 KuroRe）</span><span class="mono">UE 5.8.3</span></figcaption>
+      </figure>
+</div>
+      <h3 data-reveal="">场景全景</h3>
+      <div class="lly-grid2">
+        <figure class="lly-slot-fig" data-reveal="">
+          <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/39142a9378f91dc6d24644b83e7c5593.jpg" width="1920" height="1080" alt="夜巷 CAM_J" loading="lazy" style="display: block; width: 100%; height: auto;"></div>
+          <figcaption><span>夜巷</span><span class="mono">CAM_J</span></figcaption>
+        </figure>
+        <figure class="lly-slot-fig" data-reveal="">
+          <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/bf6e1910dbdfc19753f65d2b4e477dcf.jpg" width="1920" height="1080" alt="休息室 cam_wide" loading="lazy" style="display: block; width: 100%; height: auto;"></div>
+          <figcaption><span>休息室</span><span class="mono">cam_wide</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="work" id="portal">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="no" data-reveal="">04 · 双向传送门</span>
+        <h2 data-reveal="">门这边是雨夜，<br>门那边是夕阳。</h2>
+      </div>
+    </div>
+    <ul class="lly-cando" style="margin-bottom: 48px">
+      <li data-reveal=""><span>01</span><b>真正的双向门</b><em>两侧各一台映射相机，用斜截视锥裁掉门框前的几何；门洞内容用 Stencil 20 合成进画面，穿门时通过关卡流送保持两侧场景同时可见。</em></li>
+      <li data-reveal=""><span>02</span><b>门里门外是同一个世界</b><em>庭院穿门后发白，根因是预载的会客厅方向光照进了庭院，隔离后门洞画面与穿过去的真实画面同机位全幅色差 ΔE76：小巷 → 庭院 24.45 → 4.64，庭院 → 小巷 25.56 → 2.04，小巷 → 会客厅 19.80 → 3.83。</em></li>
+      <li data-reveal=""><span>03</span><b>穿门峰值明显下降</b><em>三个交付方向穿门峰值帧时从 50 / 41 / 64 ms 降到 27–31 / 24–39 / 46–48 ms。</em></li>
+    </ul>
+    <div style="display: flex; flex-direction: column; gap: 40px">
+      <figure class="lly-slot-fig" data-reveal="">
+        <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/fb887942fcd2acfabddedc140216e9d1.jpg" width="1600" height="900" alt="反向门洞：从门的另一侧看回雨巷" loading="lazy" style="display: block; width: 100%; height: auto;"></div>
+        <figcaption><span>反向门洞 · 门里看到的是雨巷（新版 KuroRe）</span><span class="mono">UE 5.8.3</span></figcaption>
+      </figure>
+      <figure class="lly-slot-fig" data-reveal="">
+        <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/e522d1fd9f1c85dd40198d5461ada8c8.jpg" width="1600" height="900" alt="穿门后的秋日庭院，夕照体积雾与落叶石径" loading="lazy" style="display: block; width: 100%; height: auto;"></div>
+        <figcaption><span>小巷 → 庭院 · 穿门后的秋日庭院（新版 KuroRe）</span><span class="mono">UE 5.8.3</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+<section class="cap" id="pipeline">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="no" data-reveal="">05 · 工程化</span>
+        <h2 data-reveal="">每次改动，<br>都能证明没碰坏别的。</h2>
+      </div>
+    </div>
+    <ul class="lly-cando">
+      <li data-reveal=""><span>01</span><b>零污染</b><em>新资产只放在独立目录；每次跑完引擎，对 1,104 项原始资产做 SHA-256 校验，要求改动 0、缺失 0。</em></li>
+      <li data-reveal=""><span>02</span><b>测试台先行</b><em>看不清的效果先在球和方块测试台上用夸张参数验证，再上角色；角色上的参数另审一次。</em></li>
+      <li data-reveal=""><span>03</span><b>通过即入正式版</b><em>核对 31 项已通过效果在两种进入方式下的实际参数，发现 6 项没进正式导览，按通过值补回。</em></li>
+      <li data-reveal=""><span>04</span><b>实时调试</b><em>21 项 tour.na.* 控制台变量与命令，加状态面板、两路 RenderTarget 画中画和 5 档通道拆解视图，现场就能关掉某个效果看差别。</em></li>
+    </ul>
+    <div class="lly-kpis" data-reveal="" style="margin-top: 48px">
+      <div><b>1,104</b><span>原始资产 SHA-256 每次复核 · 改动 0 / 缺失 0</span></div>
+      <div><b>21</b><span>tour.na.* 控制台变量与命令</span></div>
+      <div><b>3 × 512²</b><span>R16F 涟漪波动方程 RenderTarget</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="cap">
+  <div class="wrap">
+    <div style="display: flex; flex-wrap: wrap; gap: 14px" data-reveal="">
+      <a class="btn btn-ghost" href="Main.dc.html#case-demo2">回到首页 <span class="arr">→</span></a>
+      <a class="btn btn-ghost" href="Projects.dc.html">看其他项目 <span class="arr">→</span></a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <span>© 2026 <b>林朗逸</b></span>
+  <span>UE5 TECHNICAL ARTIST · 方案、取舍与实机验证由本人完成</span>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":10400}}'>
+class Component extends DCLogic {
+  toggleMenu() {
+    var nav = document.querySelector('.mobile-nav');
+    if (nav) nav.classList.toggle('open');
+  }
+  componentDidMount() {
+    var self = this;
+    this._cleanup = [];
+    this._t = setTimeout(function () { self._motion(); }, 30);
+  }
+  _motion() {
+    var self = this;
+    /* 不跟随系统“减少动态效果”：这是作品集的展示动效，由页面作者决定开启 */
+    var reduced = false;
+    var $ = function (q, r) { return Array.prototype.slice.call((r || document).querySelectorAll(q)); };
+    var docEl = document.scrollingElement || document.documentElement;
+    /* 页面是在自己内部滚动，还是整页铺开、由外层滚动（画布里两种都可能） */
+    var inner = docEl.scrollHeight > window.innerHeight + 40;
+    if (inner) document.documentElement.classList.add('lly-scroll');
+
+    /* ---- Zimon 弹簧：先模拟弹簧，烘焙成 linear() 缓动，再交给 element.animate ---- */
+    var spring = function (o) {
+      var k, c, m = 1;
+      if (o.duration != null) { var z = 1 - o.bounce, w = 2 * Math.PI / o.duration; k = w * w; c = 2 * z * Math.sqrt(k); }
+      else { k = o.stiffness; c = o.damping; }
+      var x = 0, v = 0, dt = 1 / 240, t = 0, pts = [0], i = 0;
+      while (t < 4) { var a = -k * (x - 1) - c * v; v += a * dt; x += v * dt; t += dt; i++; if (i % 4 === 0) pts.push(+x.toFixed(4)); if (Math.abs(1 - x) < 0.0005 && Math.abs(v) < 0.005) break; }
+      pts.push(1);
+      return { easing: 'linear(' + pts.join(',') + ')', duration: Math.round(t * 1000) };
+    };
+    var P = {
+      riseIn: { from: { opacity: 0, transform: 'translateY(64px)' }, s: { stiffness: 100, damping: 30 } },
+      blurIn: { from: { opacity: 0, transform: 'translateY(24px)', filter: 'blur(14px)' }, s: { stiffness: 100, damping: 30 } },
+      lift3d: { from: { opacity: 0, transform: 'perspective(1200px) translateY(40px) scale(.86) rotateX(8deg)' }, s: { stiffness: 220, damping: 30 } },
+      slideIn: { from: { opacity: 0, transform: 'translateX(150px)' }, s: { stiffness: 135, damping: 30 } },
+      spinPop: { from: { opacity: 0, transform: 'rotate(10deg) scale(.3)' }, s: { duration: 0.8, bounce: 0.4 } }
+    };
+    var to = function (from) { var r = {}; for (var p in from) r[p] = p === 'opacity' ? 1 : p === 'filter' ? 'blur(0px)' : 'none'; return r; };
+    var play = function (el, name, delay) {
+      var p = P[name], s = spring(p.s);
+      return el.animate([p.from, to(p.from)], { duration: s.duration, easing: s.easing, delay: (delay || 0) * 1000, fill: 'both' });
+    };
+    var presetOf = function (el) {
+      if (el.hasAttribute('data-anim')) return el.getAttribute('data-anim');
+      if (/^H[1-3]$/.test(el.tagName)) return 'blurIn';
+      if (el.tagName === 'FIGURE' || el.classList.contains('lly-slot-fig')) return 'lift3d';
+      if (el.classList.contains('story-item') || el.classList.contains('tl-item') || el.classList.contains('cap-item') || el.tagName === 'LI') return 'slideIn';
+      return 'riseIn';
+    };
+
+    /* 1. 入场：进入视口只播一次；同一批进入的元素按顺序交错 0.08s，最多 0.5s */
+    if (!reduced) {
+      var targets = $('[data-reveal]').filter(function (el) { return !el.closest('.hero'); });
+      targets.forEach(function (el) { var f = P[presetOf(el)].from; for (var k in f) el.style[k] = f[k]; });
+      var io = new IntersectionObserver(function (entries) {
+        var vis = entries.filter(function (e) { return e.isIntersecting; }).map(function (e) { return e.target; });
+        vis.sort(function (a, b) { return a.compareDocumentPosition(b) & 4 ? -1 : 1; });
+        vis.forEach(function (el, i) {
+          io.unobserve(el);
+          var a = play(el, presetOf(el), Math.min(i * 0.08, 0.5));
+          a.onfinish = function () { el.style.opacity = ''; el.style.transform = ''; el.style.filter = ''; a.cancel(); };
+        });
+      }, { threshold: 0.01 });
+      targets.forEach(function (el) { io.observe(el); });
+      this._cleanup.push(function () { io.disconnect(); });
+
+      var hero = document.querySelector('.hero');
+      if (hero) {
+        $('.hero-kicker, .hero h1, .hero-lede, .hero-actions, .hero-meta', hero).forEach(function (el, i) { play(el, i === 1 ? 'blurIn' : 'riseIn', 0.15 + i * 0.1); });
+        $('.hero-tag', hero).forEach(function (el, i) { play(el, 'spinPop', 0.9 + i * 0.25); });
+        var hi = hero.querySelector('img.main');
+        if (hi) hi.animate([{ opacity: 0, filter: 'grayscale(1) blur(10px)', transform: 'scale(1.18)' }, { opacity: 1, filter: 'grayscale(0) blur(0px)', transform: 'scale(1.04)' }], { duration: 1800, easing: 'cubic-bezier(.12,.23,.5,1)', fill: 'backwards' });
+      }
+    }
+
+    /* 2. 数字计数 */
+    var counters = $('[data-count]');
+    if (!reduced && counters.length) {
+      var cio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          cio.unobserve(e.target);
+          var el = e.target, end = parseFloat(el.getAttribute('data-count'));
+          var from = parseFloat(el.getAttribute('data-from') || '0'), dec = parseInt(el.getAttribute('data-dec') || '0', 10);
+          var t0 = performance.now(), dur = 1800;
+          (function tick(now) {
+            var t = Math.min(1, (now - t0) / dur), k = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+            el.textContent = (from + (end - from) * k).toFixed(dec);
+            if (t < 1) requestAnimationFrame(tick);
+          })(t0);
+        });
+      }, { threshold: 0.6 });
+      counters.forEach(function (c) { c.textContent = parseFloat(c.getAttribute('data-from') || '0').toFixed(parseInt(c.getAttribute('data-dec') || '0', 10)); cio.observe(c); });
+      this._cleanup.push(function () { cio.disconnect(); });
+    }
+
+    /* 3. 逐字点亮 */
+    var groups = [];
+    $('.lly-hl').forEach(function (s) { var g = s.parentElement; if (groups.indexOf(g) < 0) groups.push(g); });
+    if (reduced) $('.lly-hl').forEach(function (s) { s.classList.add('is-lit'); });
+    else if (!inner) {
+      /* 外层滚动时拿不到本页的滚动位置：进入视口后按阅读速度逐字点亮 */
+      var hio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting || e.intersectionRatio < 0.5) return;
+          hio.unobserve(e.target);
+          $('.lly-hl', e.target).forEach(function (s, i) { setTimeout(function () { s.classList.add('is-lit'); }, 300 + i * 38); });
+        });
+      }, { threshold: [0, 0.5, 1] });
+      groups.forEach(function (g) { hio.observe(g); });
+      this._cleanup.push(function () { hio.disconnect(); });
+    }
+
+    /* 4. 首屏：下面的内容滑上来盖住它（固定 + 变暗 + 视差） */
+    var heroEl = document.querySelector('.hero');
+    var dim = document.querySelector('[data-hero-dim]');
+    var heroImg = heroEl ? heroEl.querySelector('img.main') : null;
+    var header = document.querySelector('.site-header');
+    var applyHero = function (p) {
+      if (dim) dim.style.opacity = (p * 0.6).toFixed(3);
+      if (heroImg) heroImg.style.transform = 'translateY(' + (p * 8).toFixed(2) + '%) scale(' + (1.04 + 0.08 * p).toFixed(4) + ')';
+    };
+    if (heroEl && !reduced && !inner) {
+      /* 外层滚动：用可见比例推算滚出了多少，把首屏往下推，模拟“钉住” */
+      var th = []; for (var i = 0; i <= 50; i++) th.push(i / 50);
+      var pio = new IntersectionObserver(function (es) {
+        var e = es[es.length - 1], h = e.boundingClientRect.height || 1;
+        var leavingTop = e.intersectionRect.height < h && Math.abs(e.intersectionRect.bottom - e.boundingClientRect.bottom) < 2;
+        var out = leavingTop ? (h - e.intersectionRect.height) : 0;
+        heroEl.style.transform = 'translateY(' + (out * 0.82).toFixed(1) + 'px)';
+        applyHero(Math.min(1, out / h));
+      }, { threshold: th });
+      pio.observe(heroEl);
+      this._cleanup.push(function () { pio.disconnect(); });
+    }
+
+    /* 6. 鼠标反馈：跟随光标的圆环、首屏视差、卡片倾斜、按钮磁吸；顶部滚动进度条 */
+    var bar = document.querySelector('.lly-progress');
+    var fine = !window.matchMedia || window.matchMedia('(pointer: fine)').matches;
+    if (fine) {
+      var cur = document.querySelector('.lly-cursor');
+      var mx = -200, my = -200, cx = -200, cy = -200, alive = true;
+      var onMove = function (e) { mx = e.clientX; my = e.clientY; if (cur) cur.style.opacity = '1'; };
+      var onOver = function (e) {
+        var t = e.target && e.target.closest ? e.target.closest('a, button, figure, .story-item, .cap-item, .proj-row, .lly-kpis > div') : null;
+        if (cur) cur.classList.toggle('is-big', !!t);
+      };
+      var onOut = function (e) { if (!e.relatedTarget && cur) cur.style.opacity = '0'; };
+      document.addEventListener('mousemove', onMove);
+      document.addEventListener('mouseover', onOver);
+      document.addEventListener('mouseout', onOut);
+      (function loop() {
+        if (!alive) return;
+        cx += (mx - cx) * 0.2; cy += (my - cy) * 0.2;
+        if (cur) cur.style.transform = 'translate3d(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px,0) translate(-50%,-50%)';
+        requestAnimationFrame(loop);
+      })();
+      this._cleanup.push(function () { alive = false; document.removeEventListener('mousemove', onMove); document.removeEventListener('mouseover', onOver); document.removeEventListener('mouseout', onOut); });
+
+      var heroBox = document.querySelector('.hero-visual');
+      var heroPic = heroBox ? heroBox.querySelector('img.main') : null;
+      if (heroBox && heroPic) {
+        heroBox.addEventListener('mousemove', function (e) {
+          var r = heroBox.getBoundingClientRect(), dx = (e.clientX - r.left) / r.width - 0.5, dy = (e.clientY - r.top) / r.height - 0.5;
+          heroPic.style.translate = (dx * -28).toFixed(1) + 'px ' + (dy * -20).toFixed(1) + 'px';
+          $('.hero-tag', heroBox).forEach(function (t, i) { t.style.translate = (dx * (18 + i * 10)).toFixed(1) + 'px ' + (dy * (14 + i * 8)).toFixed(1) + 'px'; });
+        });
+        heroBox.addEventListener('mouseleave', function () { heroPic.style.translate = ''; $('.hero-tag', heroBox).forEach(function (t) { t.style.translate = ''; }); });
+      }
+
+      $('.case-figure, .lly-slot-fig, .story-item, .lly-kpis > div, .thumb-strip figure').forEach(function (el) {
+        el.style.transition = 'transform .5s cubic-bezier(.12,.23,.5,1)';
+        el.addEventListener('mousemove', function (e) {
+          var r = el.getBoundingClientRect(), dx = (e.clientX - r.left) / r.width - 0.5, dy = (e.clientY - r.top) / r.height - 0.5;
+          el.style.transition = 'transform .12s linear';
+          el.style.transform = 'perspective(900px) rotateX(' + (dy * -7).toFixed(2) + 'deg) rotateY(' + (dx * 9).toFixed(2) + 'deg) translateZ(0)';
+        });
+        el.addEventListener('mouseleave', function () { el.style.transition = 'transform .6s cubic-bezier(.34,1.56,.64,1)'; el.style.transform = ''; });
+      });
+
+      $('.btn, .case-link').forEach(function (b) {
+        b.addEventListener('mousemove', function (e) {
+          var r = b.getBoundingClientRect();
+          b.style.translate = ((e.clientX - r.left - r.width / 2) * 0.25).toFixed(1) + 'px ' + ((e.clientY - r.top - r.height / 2) * 0.35).toFixed(1) + 'px';
+        });
+        b.addEventListener('mouseleave', function () { b.style.translate = ''; });
+      });
+    }
+    var raf = 0;
+    var update = function () {
+      raf = 0;
+      if (bar) { var max = Math.max(1, docEl.scrollHeight - window.innerHeight); bar.style.transform = 'scaleX(' + Math.min(1, (window.scrollY || docEl.scrollTop || 0) / max).toFixed(4) + ')'; }
+      if (!inner) return;
+      var vh = window.innerHeight || 800;
+      if (heroEl && !reduced) {
+        var hh = header ? header.offsetHeight : 0;
+        heroEl.style.top = Math.min(hh, vh - heroEl.offsetHeight) + 'px';
+        applyHero(Math.max(0, Math.min(1, (window.scrollY || docEl.scrollTop || 0) / Math.max(1, heroEl.offsetHeight))));
+      }
+      if (!reduced) {
+        var line = vh * 0.62;
+        $('.lly-hl').forEach(function (s) { var lit = s.getBoundingClientRect().top < line; if (lit !== s.classList.contains('is-lit')) s.classList.toggle('is-lit', lit); });
+      }
+    };
+    var onScroll = function () { if (!raf) raf = requestAnimationFrame(update); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    this._cleanup.push(function () { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); if (raf) cancelAnimationFrame(raf); });
+    update();
+
+    /* 5. 项目列表悬停预览（原站功能） */
+    var list = document.getElementById('proj-list');
+    var preview = document.getElementById('hover-preview');
+    if (list && preview && window.matchMedia('(pointer: fine)').matches && !reduced) {
+      var pimg = preview.querySelector('img'), mx = 0, my = 0, pr = 0;
+      var place = function () { pr = 0; var w = preview.offsetWidth, h = preview.offsetHeight, x = mx + 28, y = my - h / 2; if (x + w > window.innerWidth - 16) x = mx - w - 28; y = Math.max(12, Math.min(window.innerHeight - h - 12, y)); preview.style.left = x + 'px'; preview.style.top = y + 'px'; };
+      list.querySelectorAll('.proj-row').forEach(function (row) {
+        row.addEventListener('mouseenter', function () { var src = row.getAttribute('data-preview'); if (src && pimg) pimg.setAttribute('src', src); preview.classList.add('on'); });
+        row.addEventListener('mouseleave', function () { preview.classList.remove('on'); });
+      });
+      list.addEventListener('mousemove', function (e) { mx = e.clientX; my = e.clientY; if (!pr) pr = requestAnimationFrame(place); });
+    }
+  }
+  componentWillUnmount() {
+    clearTimeout(this._t);
+    (this._cleanup || []).forEach(function (f) { f(); });
+  }
+  renderVals() {
+    var t = '让角色真正站在场景里：雨夜小巷和会客厅两个场景用一扇双向门连通，穿门后是秋日庭院。灯光跟着场景走，雨和落叶会落到角色身上，进屋就不再淋雨，镜头不看的地方世界也在动。';
+    var keys = ['站在场景里', '灯光跟着场景走', '落到角色身上', '世界也在动'], m = [];
+    for (var i = 0; i < t.length; i++) m.push('0');
+    keys.forEach(function (k) { for (var s = t.indexOf(k); s > -1; s = t.indexOf(k, s + 1)) for (var j = s; j < s + k.length; j++) m[j] = '1'; });
+    return { toggleMenu: this.toggleMenu, pitch: t.split('').map(function (ch, i) { return { ch: ch, key: m[i] }; }) };
+  }
+}
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="林朗逸的 UE5 技术美术项目列表：面部 SDF 光照、二次元角色渲染系统、Blender → UE5 资产工具链。">
+<meta name="description" content="林朗逸的 UE5 技术美术项目列表：UE5 角色渲染系统、达妮娅导览实时渲染、写实角色面部 SDF 光照与时域稳定、Blender → UE5 资产工具链。">
 <title>项目索引 · 林朗逸</title>
 <script src="./support.js"></script>
 <link rel="stylesheet" href="assets/971bf237c04f6bc4aef64f932ddf3231.css">
@@ -83,50 +83,59 @@ html body [data-reveal]{opacity:1;transform:none;transition:none}
 <section class="idx-intro">
   <div class="wrap">
     <h1 data-reveal>已发布项目</h1>
-    <p class="lede" data-reveal style="--rd:.08s">这个列表故意很短。<strong>只有证据链完整、可以公开验证的项目才会出现在这里</strong>——目前是一套 UE5 角色渲染系统、一条以确定性规则为核心的 DCC → UE5 工具链，以及公开头模上的面部 SDF 光照与角色时域稳定。鼠标悬停可以看到预览。</p>
+    <p class="lede" data-reveal style="--rd:.08s">这个列表故意很短。<strong>只有证据链完整、可以公开验证的项目才会出现在这里</strong>——目前是一套 UE5 角色渲染系统、一个三站实时导览 Demo、角色时域稳定、写实角色面部 SDF 光照，以及一条以确定性规则为核心的 DCC → UE5 工具链。鼠标悬停可以看到预览。</p>
   </div>
 </section>
 
 <div class="wrap">
   <div class="proj-list" id="proj-list">
 
-    <a class="proj-row" href="Case-CelShading.dc.html" data-preview="assets/92790af4e92c30676160936b2399cfa0.jpg" data-reveal>
+    <a class="proj-row" href="Case-CelShading.dc.html" data-preview="assets/8866db4c8bea9b3790c2b6a65961130a.jpg" data-reveal>
       <span class="no">01</span>
       <div>
         <h2>UE5 PBR × NPR 角色渲染系统</h2>
         <div class="sub">渲染 · 运行时 · 调试工具　/　UE 5.7 → 5.8　/　个人项目，持续迭代</div>
-        <p class="desc">31 个材质函数组成的复用库、数据驱动运行时、光照仲裁、分部位自阴影策略、RDG 自定义 Pass 与调试视图。原生 1080P 实测 52.3 → 60.2 FPS，全过程留有实测记录。另逐部位搭建一名角色的全套渲染。</p>
+        <p class="desc">目标是让二次元角色在 UE5 里换灯光、换场景都保持手绘感，并且跑得动。做了 31 个材质函数组成的 NPR 材质库、C++ 运行时（每帧从多盏灯里选出一盏主光下发给角色，并给角色单独做自阴影）、渲染管线插件和调试视图。效果是脸上的阴影不破碎，走近点光时光向平滑转过去。原来多盏灯同时影响角色会让明暗乱跳，硬件光追让帧率掉到 52 FPS；现在角色只认一盏主光，原生 1080p 回到 60 FPS。</p>
       </div>
       <span class="go">→</span>
     </a>
 
-    <a class="proj-row" href="Case-DCC.dc.html" data-preview="assets/2223c9ea547822c17aeafbfe677ce8c6.png" data-reveal style="--rd:.08s">
+    <a class="proj-row" href="Case-Demo2.dc.html" data-preview="assets/24e2e92ba46480560d09c8325e67629f.jpg" data-reveal style="--rd:.04s">
       <span class="no">02</span>
       <div>
-        <h2>AI-DCC → UE5 美术资产流水线</h2>
-        <div class="sub">DCC · 工具 · 管线　/　开源　/　Blender → UE5</div>
-        <p class="desc">共享契约 + 确定性规则，把 Blender 预检导出、UE 5.8 原生规则库与资源审查（C++ 插件，已人工验收）、JSON/CSV 报告串成可追溯链路；离线回归 640 项，628 通过、12 跳过、0 失败。合成演示 9 / 9。</p>
+        <h2>达妮娅导览 · 雨夜小巷到秋日庭院</h2>
+        <div class="sub">实时渲染 · 天气 · 交互　/　UE 5.8.3 · Substrate · Lumen 硬件光追　/　个人项目</div>
+        <p class="desc">目标是让角色真正站在场景里：雨夜小巷和会客厅两个场景，用一扇双向门连通，穿门后是秋日庭院。做了会积水的湿路面、雨花、檐滴、贴地冷雾、风吹落叶、窗束金尘，以及角色身上的雨击、蓄水滴落和呼气白气。效果是灯光跟着场景走，雨和落叶会落到角色身上，进屋就不再淋雨。原来两个场景抢着控制角色灯光导致脸色闪烁、穿门后庭院发白，都已查到根因并逐项修复。</p>
       </div>
       <span class="go">→</span>
     </a>
 
-    <a class="proj-row" href="Work-SDF.dc.html" data-preview="assets/cdd60eb2a7f25ce2ca2a7b0fbc764883.png" data-reveal style="--rd:.16s">
+    <a class="proj-row" href="Work-SDF.dc.html#temporal" data-preview="assets/98a83e8756c228a41081a52b0e4e462f.jpg" data-reveal style="--rd:.08s">
       <span class="no">03</span>
-      <div>
-        <h2>个人面部 SDF 光照</h2>
-        <div class="sub">渲染 · Blender Cycles / UE 5.8.3　/　CC0 公开头模</div>
-        <p class="desc">先烘焙可见性，再做局部清理。鼻口保护区 97,116 个像素，三档清理改动均为 0。UE 六光向和三档分屏擦除可对照。</p>
-      </div>
-      <span class="go">→</span>
-    </a>
-
-
-    <a class="proj-row" href="Work-SDF.dc.html#temporal" data-preview="assets/98a83e8756c228a41081a52b0e4e462f.jpg" data-reveal="" style="--rd:.24s">
-      <span class="no">04</span>
       <div>
         <h2>角色时域稳定</h2>
         <div class="sub">渲染 · 抗锯齿 · 描边　/　CC0 公开头模</div>
         <p class="desc">静态头模、移动相机，32 帧对照 4 倍边长参考。3° 默认软边下，眼鼻嘴误差闪烁在关闭引擎 AA 时下降 10.53%，TSR 下上升 5.64%，已改为自动关闭加宽、与基线持平。三条描边路径均有真实视口证据。</p>
+      </div>
+      <span class="go">→</span>
+    </a>
+
+    <a class="proj-row" href="Work-SDF.dc.html" data-preview="assets/ebf2d8da6f7631b64598bd55eaf2d0a3.jpg" data-reveal style="--rd:.16s">
+      <span class="no">04</span>
+      <div>
+        <h2>写实角色面部 SDF 光照</h2>
+        <div class="sub">渲染 · 定制 UE 5.8.3 / Blender 插件　/　写实角色 + CC0 公开头模</div>
+        <p class="desc">目标是写实脸在动态主光下保留写实皮肤，又能像手绘一样控制明暗交界。改 UE 5.8.3 引擎新增面部着色模型，只让主光交界跟随美术绘制的角度图；脸部投影单独一张虚拟阴影贴图，眉睫、发片、头部内部网格分开控制；另写 Blender 插件画角度图。效果是鼻翼、眼窝的横伸硬边收回，皮肤底色、高光和次表面散射保持原样；原生 PBR 的五类投影问题逐一定位并修复。开源实验：鼻口保护区 97,116 个像素改动为 0。</p>
+      </div>
+      <span class="go">→</span>
+    </a>
+
+    <a class="proj-row" href="Case-DCC.dc.html" data-preview="assets/473a6f77a96c00d84fd8d5bcceca1eaf.jpg" data-reveal style="--rd:.24s">
+      <span class="no">05</span>
+      <div>
+        <h2>AI-DCC → UE5 美术资产流水线</h2>
+        <div class="sub">DCC · 工具 · 管线　/　开源　/　Blender → UE5</div>
+        <p class="desc">目标是让 Blender 做的模型在进 UE5 之前就符合项目规范。Blender 导出插件在导出前检查命名、缩放、材质槽和 UV，UE5 C++ 编辑器插件按同一份 JSON 规则复检，每次检查都留下报告。原来这些问题要进 UE 摆进场景才看得出，只靠 UE 的话 5 处问题只能发现 2 处；现在导出前全部列出，没通过就不写出 FBX。离线回归 640 项 0 失败。</p>
       </div>
       <span class="go">→</span>
     </a>
@@ -137,7 +146,7 @@ html body [data-reveal]{opacity:1;transform:none;transition:none}
   </p>
 </div>
 
-<div class="hover-preview" id="hover-preview" aria-hidden="true"><img src="assets/92790af4e92c30676160936b2399cfa0.jpg" alt=""></div>
+<div class="hover-preview" id="hover-preview" aria-hidden="true"><img src="assets/8866db4c8bea9b3790c2b6a65961130a.jpg" alt=""></div>
 
 <footer class="footer">
   <span>© 2026 <b>林朗逸</b></span>

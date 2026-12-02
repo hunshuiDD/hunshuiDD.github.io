@@ -55,7 +55,7 @@
       <ul style="margin: 2.5mm 0 0; padding-left: 5mm; font-size: 10pt; line-height: 1.5; display: grid; gap: 1mm;">
         <li>独立负责方案设计、UE 5.8 引擎源码改造与测试数据采集；公司角色仅作测试样本，按原项目问题迭代。</li>
         <li>UE 5.8.3 源码版延迟管线新增着色模型，SDF 只替换主光漫反射；主光打分仲裁，所有效果滑杆归 0 即原生。</li>
-        <li>阴影按投射者身份拆分：外部投影全保留，自阴影按美术遮罩保留；自阴影可去除约 99%，颈部保留 92–100%，开销在噪声内。</li>
+        <li>阴影按投射者身份拆分：外部投影误删压至 1% 以内，自阴影按美术遮罩保留；自阴影可去除约 99%，颈部保留 92–100%，开销在噪声内。</li>
       </ul>
     </section>
 
@@ -73,43 +73,54 @@
 
     <section style="margin-top: 6mm; padding-top: 4.5mm; border-top: 1px solid #a7aaa2;">
       <h2 style="margin: 0 0 3mm; font: 800 10pt 'Geist Mono', monospace; letter-spacing: .14em; color: #f06432; font-family: 'Noto Sans SC';">项目经历 02</h2>
-      <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10mm;"><strong style="font-family: 'Noto Sans SC', Geist, sans-serif; font-size: 13pt;">UE5 数据驱动二次元角色渲染系统</strong><span style="font: 700 9.5pt 'Geist Mono', monospace; color: #40443e; white-space: nowrap; font-family: 'Noto Sans SC';">2026.05 — 至今</span></div>
+      <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10mm;"><strong style="font-family: 'Noto Sans SC', Geist, sans-serif; font-size: 13pt;">UE5 PBR × NPR 角色渲染系统</strong><span style="font: 700 9.5pt 'Geist Mono', monospace; color: #40443e; white-space: nowrap; font-family: 'Noto Sans SC';">2026.05 — 至今</span></div>
       <p style="margin: 1.5mm 0 0; font-size: 10pt; font-weight: 700; color: #40443e;">个人项目 · UE 5.7 → 5.8 · 无引擎源码改动</p>
       <ul style="margin: 2.5mm 0 0; padding-left: 5mm; font-size: 10pt; line-height: 1.5; display: grid; gap: 1mm;">
-        <li>31 套材质函数组成 PBR / NPR 复用库，第二形态只建材质实例、未新增 master。</li>
+        <li>31 个材质函数组成 PBR / NPR 复用库，第二形态只建材质实例、未新增 master。</li>
         <li>C++ 运行时把画质参数抽成 Data Asset，美术调分档不用开材质图，缺省走项目默认值。</li>
-        <li>RenderDoc 定位渲染线程瓶颈，改软件光追后帧时间 −13.2%；内描边迁入 RDG 自定义 Pass 实测持平，保留原实现。</li>
+        <li>RenderDoc 定位渲染线程瓶颈，改软件光追后帧时间 −13.2%；内描边迁入 RDG 自定义 Pass，融合单趟后与原版持平。</li>
       </ul>
     </section>
   </section>
 
-  <section class="page" style="box-sizing: border-box; padding: 14mm 16mm 12mm; background: #ffffff; color: #121310; font-family: Geist, 'Noto Sans SC', sans-serif;">
+  <section class="page" style="box-sizing: border-box; padding: 11mm 16mm 10mm; background: #ffffff; color: #121310; font-family: Geist, 'Noto Sans SC', sans-serif;">
 
 
     <section>
       <h2 style="margin: 0 0 3mm; font: 800 10pt 'Geist Mono', monospace; letter-spacing: .14em; color: #f06432; font-family: 'Noto Sans SC';">项目经历 03</h2>
-      <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10mm;"><strong style="font-family: 'Noto Sans SC', Geist, sans-serif; font-size: 13pt;">个人面部 SDF 光照与角色时域稳定</strong><span style="font: 700 9.5pt 'Geist Mono', monospace; color: #40443e; white-space: nowrap; font-family: 'Noto Sans SC';">2026.11 — 至今</span></div>
-      <p style="margin: 1.5mm 0 0; font-size: 10pt; font-weight: 700; color: #40443e;">个人项目 · 开源 · github.com/hunshuiDD/face-sdf-lab · UE 5.8.3 · CC0 公开头模</p>
+      <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10mm;"><strong style="font-family: 'Noto Sans SC', Geist, sans-serif; font-size: 13pt;">达妮娅导览 · 雨夜小巷到秋日庭院实时渲染</strong><span style="font: 700 9.5pt 'Geist Mono', monospace; color: #40443e; white-space: nowrap; font-family: 'Noto Sans SC';">2026.11 — 至今</span></div>
+      <p style="margin: 1.5mm 0 0; font-size: 10pt; font-weight: 700; color: #40443e;">个人项目 · UE 5.8.3 · Substrate · Lumen 硬件光追 · 场景与角色统一</p>
       <ul style="margin: 2.5mm 0 0; padding-left: 5mm; font-size: 10pt; line-height: 1.5; display: grid; gap: 1mm;">
-        <li>多光向 Cycles 可见性烘焙 35 次生成面部 SDF；局部去碎只清颈根碎块，鼻口保护区与耳内阴影改动为 0。</li>
-        <li>UE 5.8.3 材质层按主光方向读 SDF：六光向与三档分屏擦除对照，8 点 GPU 抽查相对源贴图最大归一化 RGB 误差 7.4×10⁻⁶；六光向＋三档擦除共 9 组静态配置下，自动选主光与材质回读逐组一致。</li>
-        <li>用 32 帧对照 4 倍边长超采样参考（4×4 下采样）量化闪烁：基本几何硬边夹具（无 AA）上解析式抗锯齿降低 66%；CC0 头模移动相机下 TSR 反升 5.6%，改为按抗锯齿方式自动关闭加宽，与基线 32/32 帧同哈希。</li>
+        <li>场景与角色统一：分区布光仲裁，角色取所在区域主光；定位两套场景控制器轮流改写角色灯光，逐帧闪烁 6.63 → 3.60；Stencil 隔离角色描边与调色。</li>
+        <li>特效与角色交互：雨击按雨量在角色蒙皮表面采样，7 处低点（21 插槽）蓄水滴落；嘴边呼气用局部射线积分；波动方程 RT 接入脚步输入；2,000 片 GPU 落叶可贴附角色并被推开。</li>
+        <li>世界与工程化：双向传送门门内外同机位 ΔE76 24.45 → 4.64，穿门后雨湿 1.46 秒归零；每次运行校验 1,104 项原始资产 SHA-256 零改动。</li>
       </ul>
     </section>
 
-    <section style="margin-top: 6mm; padding-top: 4.5mm; border-top: 1px solid #a7aaa2;">
+    <section style="margin-top: 4mm; padding-top: 3mm; border-top: 1px solid #a7aaa2;">
+      <h2 style="margin: 0 0 3mm; font: 800 10pt 'Geist Mono', monospace; letter-spacing: .14em; color: #f06432; font-family: 'Noto Sans SC';">项目经历 04</h2>
+      <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10mm;"><strong style="font-family: 'Noto Sans SC', Geist, sans-serif; font-size: 13pt;">写实角色面部 SDF 光照与时域稳定</strong><span style="font: 700 9.5pt 'Geist Mono', monospace; color: #40443e; white-space: nowrap; font-family: 'Noto Sans SC';">2026.10 — 至今</span></div>
+      <p style="margin: 1.5mm 0 0; font-size: 10pt; font-weight: 700; color: #40443e;">个人项目 · 延续实习研究方向的个人实现 · 定制 UE 5.8.3 引擎改动 · Blender 插件 · 开源 face-sdf-lab</p>
+      <ul style="margin: 2.5mm 0 0; padding-left: 5mm; font-size: 10pt; line-height: 1.5; display: grid; gap: 1mm;">
+        <li>引擎：新增面部 Shading Model，主光按美术角度图塑形；脸部投影体单独建 VSM 并按区域保留自影。</li>
+        <li>问题修复：眉、睫毛、发片、内部网格、角度场五类投影问题单变量归因修复；真实发片改走 Screen/RT 遮罩并隔离副本间接光，绿边 2,474 → 0。</li>
+        <li>工具与时域：自制 Blender 插件 Face SDF Paint（起稿、扫光预览、分通道绘制）；32 帧对照 4 倍参考量化闪烁，TSR 下反升 5.64% 后改为按 AA 方式自动关闭加宽。</li>
+      </ul>
+    </section>
+
+    <section style="margin-top: 4mm; padding-top: 3mm; border-top: 1px solid #a7aaa2;">
       <h2 style="margin: 0 0 3mm; font: 800 10pt 'Geist Mono', monospace; letter-spacing: .14em; color: #f06432; font-family: 'Noto Sans SC';">教育经历</h2>
       <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10mm;"><strong style="font-family: 'Noto Sans SC', Geist, sans-serif; font-size: 13pt;">哈尔滨师范大学 · 数字媒体技术（本科）</strong><span style="font: 700 9.5pt 'Geist Mono', monospace; color: #40443e; white-space: nowrap; font-family: 'Noto Sans SC';">2023.09 — 2027.06</span></div>
       <p style="margin: 2mm 0 0; font-size: 10pt; line-height: 1.55; color: #40443e;">GPA 3.6 / 4.0，专业前 15%。主修计算机图形学、三维动画、游戏引擎、数据结构与程序设计。</p>
     </section>
 
-    <section style="margin-top: 6mm; padding-top: 4.5mm; border-top: 1px solid #a7aaa2;">
+    <section style="margin-top: 4mm; padding-top: 3mm; border-top: 1px solid #a7aaa2;">
       <h2 style="margin: 0 0 3mm; font: 800 10pt 'Geist Mono', monospace; letter-spacing: .14em; color: #f06432; font-family: 'Noto Sans SC';">社团经历</h2>
       <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10mm;"><strong style="font-family: 'Noto Sans SC', Geist, sans-serif; font-size: 13pt;">校游戏开发社 · UE5 技术美术 / 渲染负责</strong><span style="font: 700 9.5pt 'Geist Mono', monospace; color: #40443e; white-space: nowrap; font-family: 'Noto Sans SC';">2024.05 — 2026.02</span></div>
-      <p style="margin: 2mm 0 0; font-size: 10pt; line-height: 1.55; color: #40443e;">负责校内游戏 Demo 的 UE5 材质、灯光与风格化渲染，与程序、美术配合解决资产导入与材质参数不统一的问题。</p>
+      <p style="margin: 2mm 0 0; font-size: 10pt; line-height: 1.55; color: #40443e;">负责校内游戏 Demo 的 UE5 材质、灯光与风格化渲染，与程序、美术统一资产导入和材质参数。</p>
     </section>
 
-    <section style="margin-top: 6mm; padding-top: 4.5mm; border-top: 1px solid #a7aaa2;">
+    <section style="margin-top: 4mm; padding-top: 3mm; border-top: 1px solid #a7aaa2;">
       <h2 style="margin: 0 0 3mm; font: 800 10pt 'Geist Mono', monospace; letter-spacing: .14em; color: #f06432; font-family: 'Noto Sans SC';">掌握技能</h2>
       <div style="display: grid; gap: 2mm;">
         <div style="display: grid; grid-template-columns: 24mm 1fr; gap: 5mm; align-items: baseline;"><strong style="font-family: 'Noto Sans SC', Geist, sans-serif; font-size: 10.5pt;">渲染</strong><span style="font-size: 10pt; line-height: 1.5; color: #40443e;">Material / Custom HLSL · PBR / NPR · Face SDF · 自阴影 · 描边 · 延迟管线与 GBuffer · SceneViewExtension + RDG</span></div>
@@ -119,7 +130,7 @@
       </div>
     </section>
 
-    <section style="margin-top: 6mm; padding-top: 4.5mm; border-top: 1px solid #a7aaa2;">
+    <section style="margin-top: 4mm; padding-top: 3mm; border-top: 1px solid #a7aaa2;">
       <h2 style="margin: 0 0 3mm; font: 800 10pt 'Geist Mono', monospace; letter-spacing: .14em; color: #f06432; font-family: 'Noto Sans SC';">个人优势</h2>
       <ul style="margin: 2.5mm 0 0; padding-left: 5mm; font-size: 10pt; line-height: 1.5; display: grid; gap: 1mm;">
         <li>对 UE5 渲染与二次元表现持续投入，能围绕具体问题搭建测试场景、完成技术验证。</li>
@@ -127,13 +138,12 @@
       </ul>
     </section>
 
-    <section style="margin-top: 6mm; padding-top: 4.5mm; border-top: 2.5px solid #121310;">
+    <section style="margin-top: 4mm; padding-top: 3mm; border-top: 2.5px solid #121310;">
       <h2 style="margin: 0 0 3.5mm; font: 800 10pt 'Geist Mono', monospace; letter-spacing: .14em; color: #f06432; font-family: Noto Sans SC;">公开链接</h2>
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3mm 10mm; font-size: 9.5pt; line-height: 1.55;">
-        <span><strong style="font: 700 9.5pt &quot;Geist Mono&quot;, monospace; color: rgb(98, 102, 95);">通用三渲二渲染系统</strong><br><a href="https://bilibili.com/video/BV1yp3x6kEuH">bilibili.com/video/BV1yp3x6kEuH</a></span>
-        <span><strong style="font: 700 9.5pt &quot;Geist Mono&quot;, monospace; color: rgb(98, 102, 95);">Github仓库</strong><br><a href="https://github.com/hunshuiDD">https://github.com/hunshuiDD</a></span>
+      <div style="display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 3mm 8mm; font-size: 9.5pt; line-height: 1.55;">
+        <span><strong style="font: 700 9.5pt &quot;Geist Mono&quot;, monospace; color: rgb(98, 102, 95);">PBR × NPR 角色渲染系统</strong><br><a href="https://bilibili.com/video/BV1yp3x6kEuH">bilibili.com/video/BV1yp3x6kEuH</a></span>
+        <span><strong style="font: 700 9.5pt &quot;Geist Mono&quot;, monospace; color: rgb(98, 102, 95);">GitHub 仓库</strong><br><a href="https://github.com/hunshuiDD">https://github.com/hunshuiDD</a></span>
         <span><strong style="font: 700 9.5pt &quot;Geist Mono&quot;, monospace; color: rgb(98, 102, 95);">作品集网页</strong><br><a href="https://hunshuiDD.github.io" style="display: block; overflow-wrap: anywhere; text-align: left">hunshuiDD.github.io</a></span>
-        <span><strong style="font: 700 9.5pt 'Geist Mono', monospace; color: #62665f;">联系方式</strong><br>18107714647 · 2357312074@qq.com</span>
       </div>
     </section>
   </section>

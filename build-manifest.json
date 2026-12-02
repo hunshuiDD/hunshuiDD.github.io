@@ -2,6 +2,11 @@
   "pages": [
     "Case-CelShading.dc.html",
     "Case-DCC.dc.html",
+    "Case-Demo2.dc.html",
+    "Dossier-CelShading.dc.html",
+    "Dossier-DCC.dc.html",
+    "Dossier-Demo2.dc.html",
+    "Dossier-SDF.dc.html",
     "Main.dc.html",
     "NotFound.dc.html",
     "Projects.dc.html",
@@ -10,7 +15,7 @@
     "Resume.dc.html",
     "Work-SDF.dc.html"
   ],
-  "assets": 58,
+  "assets": 100,
   "runtime": "current",
   "runtime_source_sha256": "c4929939a4fa0ff409afd395a75cd87a7a7412d26bf4cf34d7292a94c05ea482",
   "runtime_url_replacements": {

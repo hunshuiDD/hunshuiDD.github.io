@@ -123,7 +123,7 @@ html, body { overflow-x: clip; }
       <span style="color: #62665f;">简历版本</span>
       <button type="button" onClick="{{ setTa }}" style="min-height: 42px; padding: 0 18px; border: 1px solid #121310; font: inherit; cursor: pointer; background: {{ taBg }}; color: {{ taFg }};">TA 版</button>
       <button type="button" onClick="{{ setTd }}" style="min-height: 42px; padding: 0 18px; border: 1px solid #121310; font: inherit; cursor: pointer; background: {{ tdBg }}; color: {{ tdFg }};">技术策划版</button>
-      <span style="color: #62665f; letter-spacing: .04em;">切换会调整抹头、摘要与项目顺序</span>
+      <span style="color: #62665f; letter-spacing: .04em;">切换会调整抬头、摘要与项目顺序</span>
     </div>
 
     <section data-grid="row" style="display: grid; grid-template-columns: 180px 1fr; gap: 38px; padding: 34px 0; border-bottom: 1px solid #a7aaa2;">
@@ -150,7 +150,7 @@ html, body { overflow-x: clip; }
         <ul style="margin: 12px 0 0; padding-left: 20px; line-height: 1.75;">
           <li>负责：独立 Technical Artist · Rendering / Runtime / Tools</li>
           <li>技术：Unreal Engine 5 · Material · HLSL / USH · C++ · Blueprint · Editor Utility Widget · FSceneViewExtension + RDG</li>
-          <li>证据：公开 Demo、真实编辑器截图、运行架构与明确的待验证边界。</li>
+          <li>证据：公开 Demo、真实编辑器截图、运行架构与逐项实测数据。</li>
         </ul>
         <a href="Case-CelShading.dc.html" data-print="hide" style="display: inline-block; margin-top: 14px; padding-bottom: 4px; border-bottom: 1px solid #121310; font: 700 12px 'Geist Mono', monospace;">查看项目证据 <b style="margin-left: 10px; color: #f06432;">→</b></a>
       </article>
@@ -172,24 +172,42 @@ html, body { overflow-x: clip; }
           <li>技术：Python · Blender Add-on · UE5 Editor Python · JSON Schema · FBX · GitHub</li>
           <li>规模：六类指标共 11 条确定性主规则，UE5 侧另有 2 条导入后复检规则，13 个唯一 rule_id。</li>
           <li>边界：设计了独立的 Agent 操作安全边界模块，AI 只解释报告，不修改资产。</li>
-          <li>UE 插件：自研 UE 5.8 C++ 编辑器插件，规则库与资源审查已在编辑器内人工验收，导入检查已编译待验收。</li>
-          <li>证据：公开仓库含 Blender 插件、UE5 Python 工作流、C++ 编辑器插件源码、文档与 54 项离线测试；完整 640 项回归（628 通过、12 跳过）与 MCP 管线在本地工程，宿主验收待办已列明。</li>
+          <li>UE 插件：自研 UE 5.8 C++ 编辑器插件，规则库与资源审查已在编辑器内人工验收，导入检查模块已完成编译。</li>
+          <li>证据：公开仓库含 Blender 插件、UE5 Python 工作流、C++ 编辑器插件源码、文档与 54 项离线测试；完整 640 项回归（628 通过、12 跳过、0 失败）与 MCP 管线运行于本地工程。</li>
         </ul>
         <a href="Case-DCC.dc.html" data-print="hide" style="display: inline-block; margin-top: 14px; padding-bottom: 4px; border-bottom: 1px solid #121310; font: 700 12px 'Geist Mono', monospace;">查看项目证据 <b style="margin-left: 10px; color: #f06432;">→</b></a>
       </article>
       <article style="grid-column: 2; order: 3; margin-top: 32px; padding-top: 32px; border-top: 1px solid #a7aaa2;">
         <header style="display: flex; justify-content: space-between; gap: 20px;">
           <div>
-            <h3 style="margin: 0; font-family: 'Noto Sans SC', Geist, sans-serif; font-size: 23px;">个人面部 SDF 光照与角色时域稳定</h3>
-            <p style="margin: 6px 0 0; color: #62665f; font: 700 11px 'Geist Mono', monospace; letter-spacing: .06em;">Personal Face SDF Lighting &amp; Temporal Stability</p>
+            <h3 style="margin: 0; font-family: 'Noto Sans SC', Geist, sans-serif; font-size: 23px;">达妮娅导览 · 雨夜小巷到秋日庭院</h3>
+            <p style="margin: 6px 0 0; color: #62665f; font: 700 11px 'Geist Mono', monospace; letter-spacing: .06em;">Real-time Tour · Rainy Alley to Autumn Courtyard</p>
           </div>
           <time style="color: #40443e; font: 700 11px 'Geist Mono', monospace; white-space: nowrap;">2026.11 — 至今</time>
         </header>
-        <p style="margin: 14px 0 0; line-height: 1.75;">个人项目 · 开源 · UE 5.8.3 · CC0 公开头模 · 个人重写版。</p>
+        <p style="margin: 14px 0 0; line-height: 1.75;">个人项目 · UE 5.8.3 · Substrate · Lumen 硬件光追 · 雨夜小巷经双向传送门通往秋日庭院与会客厅，重点做场景与角色统一、特效与角色交互。</p>
         <ul style="margin: 12px 0 0; padding-left: 20px; line-height: 1.75;">
-          <li>多光向 Cycles 可见性烘焙 35 次生成面部 SDF；局部去碎只清颈根碎块，鼻口保护区与耳内阴影改动为 0。</li>
-          <li>UE 5.8.3 材质层按主光方向读 SDF：六光向与三档分屏擦除对照，8 点 GPU 抽查相对源贴图最大归一化 RGB 误差 7.4×10⁻⁶；六光向＋三档擦除共 9 组静态配置下，自动选主光与材质回读逐组一致。</li>
-          <li>用 32 帧对照 4 倍边长超采样参考（4×4 下采样）量化闪烁：基本几何硬边夹具（无 AA）上解析式抗锯齿降低 66%；CC0 头模移动相机下 TSR 反升 5.6%，改为按抗锯齿方式自动关闭加宽，与基线 32/32 帧同哈希。</li>
+          <li>场景与角色统一：分区布光仲裁，角色位于哪个区就取哪个区的主光；定位到两套场景控制器轮流改写角色灯光，逐帧闪烁 6.63 → 3.60；Stencil 隔离角色的描边与调色。</li>
+          <li>特效与角色交互：雨击按雨量在角色蒙皮表面采样、只留朝上未遮挡处，7 处低点（21 插槽）蓄水滴落并触发湿地涟漪；嘴边呼气用局部射线积分；3 张 512² R16F 波动方程 RT 接入角色脚步输入；2,000 片 GPU 落叶可贴附角色并被推开。</li>
+          <li>有活力的世界：双向传送门门内外同机位色差 ΔE76 24.45 → 4.64；穿门进屋后雨量与湿度 1.46 秒归零；庭院夕照体积雾、分区阵风、屋檐随机滴水与神秘黑猫。</li>
+          <li>工程化：新资产与原工程隔离，每次运行校验 1,104 项原始资产 SHA-256 改动 0；21 项实时控制台变量与命令调试面板；看不清的效果先上几何体测试台验证再上角色。</li>
+        </ul>
+        <a href="Case-Demo2.dc.html" data-print="hide" style="display: inline-block; margin-top: 14px; padding-bottom: 4px; border-bottom: 1px solid #121310; font: 700 12px 'Geist Mono', monospace;">查看项目证据 <b style="margin-left: 10px; color: #f06432;">→</b></a>
+      </article>
+      <article style="grid-column: 2; order: 4; margin-top: 32px; padding-top: 32px; border-top: 1px solid #a7aaa2;">
+        <header style="display: flex; justify-content: space-between; gap: 20px;">
+          <div>
+            <h3 style="margin: 0; font-family: 'Noto Sans SC', Geist, sans-serif; font-size: 23px;">写实角色面部 SDF 光照与时域稳定</h3>
+            <p style="margin: 6px 0 0; color: #62665f; font: 700 11px 'Geist Mono', monospace; letter-spacing: .06em;">Realistic Face SDF Lighting &amp; Temporal Stability</p>
+          </div>
+          <time style="color: #40443e; font: 700 11px 'Geist Mono', monospace; white-space: nowrap;">2026.10 — 至今</time>
+        </header>
+        <p style="margin: 14px 0 0; line-height: 1.75;">个人项目 · 延续实习研究方向的个人实现 · 定制 UE 5.8.3 引擎改动 · Blender 工具插件 · 开源 face-sdf-lab。</p>
+        <ul style="margin: 12px 0 0; padding-left: 20px; line-height: 1.75;">
+          <li>引擎：新增面部 Shading Model，主光按美术角度图塑形；脸部投影体单独建 VSM 并按区域保留自影。</li>
+          <li>问题修复：眉、睫毛、发片、内部网格、角度场五类投影问题，逐项单变量归因修复。</li>
+          <li>工具：自制 Blender 插件 Face SDF Paint（起稿、扫光预览、分通道绘制）；开源实验中多光向 Cycles 烘焙生成 SDF，鼻口保护区与耳内阴影改动为 0。</li>
+          <li>用 32 帧对照 4 倍边长超采样参考（4×4 下采样）量化闪烁：基本几何硬边夹具（无 AA）上解析式抗锯齿降低 66%；CC0 头模移动相机下 TSR 反升 5.64%，改为按抗锯齿方式自动关闭加宽，与基线 32/32 帧同哈希。</li>
         </ul>
         <a href="Work-SDF.dc.html" data-print="hide" style="display: inline-block; margin-top: 14px; padding-bottom: 4px; border-bottom: 1px solid #121310; font: 700 12px 'Geist Mono', monospace;">查看项目证据 <b style="margin-left: 10px; color: #f06432;">→</b></a>
       </article>
@@ -227,10 +245,10 @@ html, body { overflow-x: clip; }
         <div>
           <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;">
             <h3 style="margin: 0; font-family: 'Noto Sans SC', Geist, sans-serif; font-size: 19px;">西山居 · 技术美术（渲染方向）实习生 · 珠海</h3>
-            <span style="color: #40443e; font: 700 11px 'Geist Mono', monospace;">2026.10 入职</span>
+            <span style="color: #40443e; font: 700 11px 'Geist Mono', monospace;">2026.10 — 至今</span>
           </div>
-          <p style="margin: 10px 0 0; color: #40443e; font-size: 15px; line-height: 1.75;">项目：写实 PBR 角色风格化 SDF 脸部光照（独立负责）。不加角色补光，在 UE 5.8.3 源码版延迟管线新增着色模型，SDF 只替换主光漫反射；阴影按投射者身份拆分，外部投影全保留、自阴影按美术遮罩保留。自阴影可去除约 99%，颈部保留 92–100%，开销在噪声内。</p>
-          <a href="Work-SDF.dc.html" data-print="hide" style="display: inline-block; margin-top: 10px; padding-bottom: 4px; border-bottom: 1px solid #121310; font: 700 12px 'Geist Mono', monospace;">另见个人面部 SDF 案例 <b style="margin-left: 10px; color: #f06432;">→</b></a>
+          <p style="margin: 10px 0 0; color: #40443e; font-size: 15px; line-height: 1.75;">项目：写实 PBR 角色风格化 SDF 脸部光照（独立负责）。不加角色补光，在 UE 5.8.3 源码版延迟管线新增着色模型，SDF 只替换主光漫反射；阴影按投射者身份拆分，外部投影误删压至 1% 以内、自阴影按美术遮罩保留。自阴影可去除约 99%，颈部保留 92–100%，开销在噪声内。</p>
+          <a href="Work-SDF.dc.html" data-print="hide" style="display: inline-block; margin-top: 10px; padding-bottom: 4px; border-bottom: 1px solid #121310; font: 700 12px 'Geist Mono', monospace;">另见写实角色面部 SDF 案例 <b style="margin-left: 10px; color: #f06432;">→</b></a>
         </div>
         <div style="padding-top: 20px; border-top: 1px solid #a7aaa2;">
           <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;">

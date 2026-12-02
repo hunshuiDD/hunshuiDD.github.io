@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>作品分册 · 写实角色面部 SDF 光照与时域稳定 · 林朗逸</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700;800;900&amp;family=Geist+Mono:wght@400;500;700&amp;family=Noto+Sans+SC:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+<script src="assets/39288f865b2da599bba4e4febd9b7d82.js"></script>
+<style>
+  doc-page:not(:defined) { visibility: hidden; }
+  a { color: #121310; text-decoration: none; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  * { animation-delay: -99s !important; animation-duration: .001s !important;
+      animation-iteration-count: 1 !important; animation-fill-mode: both !important;
+      animation-play-state: running !important; transition-duration: 0s !important; }
+  .pg { box-sizing: border-box; padding: 12mm 14.5mm 10.5mm; background: #fff; color: #121310; font-family: Geist, 'Noto Sans SC', sans-serif; display: flex; flex-direction: column; }
+  .hd { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 10mm; padding-bottom: 3.2mm; border-bottom: 2.5px solid #121310; }
+  .hd h1 { margin: 0; font-family: 'Noto Sans SC', Geist, sans-serif; font-size: 21pt; font-weight: 900; line-height: 1.1; letter-spacing: -.02em; }
+  .kick { margin: 0 0 1.8mm; font: 700 8.5pt 'Geist Mono', monospace; letter-spacing: .16em; color: #f06432; }
+  .meta { margin: 1.6mm 0 0; font-size: 9.2pt; line-height: 1.45; color: #40443e; }
+  .who { text-align: right; font: 500 8.8pt 'Geist Mono', monospace; color: #40443e; display: grid; gap: 1mm; }
+  .run { display: flex; justify-content: space-between; padding-bottom: 2.2mm; border-bottom: 1px solid #a7aaa2; font: 700 7.8pt 'Geist Mono', monospace; letter-spacing: .12em; color: #62665f; }
+  h2 { margin: 0 0 1.8mm; font: 800 9.8pt 'Noto Sans SC', sans-serif; letter-spacing: .12em; color: #f06432; }
+  h3 { margin: 0 0 1.4mm; font: 800 11.5pt 'Noto Sans SC', Geist, sans-serif; }
+  .sec { margin-top: 4.4mm; padding-top: 3.6mm; border-top: 1px solid #a7aaa2; }
+  .sec.first { border-top: 0; padding-top: 0; }
+  p, li { font-size: 9.2pt; line-height: 1.5; }
+  p { margin: 0; }
+  ul { margin: 1.4mm 0 0; padding-left: 4.2mm; display: grid; gap: .7mm; }
+  .nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.8mm; margin-top: 3.5mm; }
+  .num { border-top: 2px solid #121310; padding-top: 1.8mm; }
+  .num b { display: block; font: 800 14pt Geist, 'Noto Sans SC', sans-serif; letter-spacing: -.02em; }
+  .num span { font-size: 8pt; line-height: 1.38; color: #40443e; display: block; margin-top: .7mm; }
+  .hl { margin-top: 3.4mm; padding: 2.6mm 3.8mm 3mm; background: #fdf1ea; border-left: 3px solid #f06432; }
+  .hl h2 { margin-bottom: 1.6mm; }
+  .hl ol { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 5.5mm; }
+  .hl li { font-size: 8.5pt; line-height: 1.45; color: #40443e; }
+  .hl li b { display: block; font: 800 10pt 'Noto Sans SC', sans-serif; color: #121310; margin-bottom: .4mm; }
+  .row { display: grid; gap: 3mm; margin-top: 2.2mm; }
+  .c2 { grid-template-columns: 1fr 1fr; }
+  .c3 { grid-template-columns: 1fr 1fr 1fr; }
+  figure { margin: 0; }
+  figure img { display: block; width: 100%; height: auto; border: 1px solid #d9dbd5; }
+  figcaption { margin-top: .9mm; font: 500 7.6pt 'Noto Sans SC', sans-serif; color: #62665f; line-height: 1.38; }
+  .note { margin-top: 1.8mm; font-size: 8.2pt; color: #62665f; line-height: 1.42; }
+  .foot { margin-top: auto; padding-top: 2.6mm; border-top: 2.5px solid #121310; display: flex; justify-content: space-between; font: 500 8.2pt 'Geist Mono', monospace; color: #40443e; }
+  table.fx { width: 100%; border-collapse: collapse; margin-top: 1.6mm; font-size: 8.3pt; line-height: 1.4; }
+  table.fx th { text-align: left; font: 700 7.8pt 'Noto Sans SC', sans-serif; color: #62665f; border-bottom: 1.5px solid #121310; padding: 1mm 2mm 1mm 0; }
+  table.fx td { vertical-align: top; border-bottom: 1px solid #d9dbd5; padding: 1.2mm 2mm 1.2mm 0; }
+  table.fx td:first-child { font-weight: 700; width: 27mm; }
+  table.fx td:last-child { width: 52mm; color: #40443e; }
+</style>
+</helmet>
+
+<doc-page size="a4">
+  <!-- 第 1 页：概述、核心指标、首图与引擎改动 -->
+  <section class="page pg">
+    <header class="hd">
+      <div>
+        <p class="kick">作品 03 · 作品分册</p>
+        <h1>写实角色面部 SDF 光照与时域稳定</h1>
+        <p class="meta">个人项目 · 定制 UE 5.8.3 源码改动 · Blender 插件 Face SDF Paint 0.6.9 · 2026.10 — 至今</p>
+        <p class="meta">西山居技术美术（渲染方向）实习期间的研究方向 · 本册均使用 12-01 最新实拍母片</p>
+      </div>
+      <div class="who"><span style="font-family: 'Noto Sans SC'; font-weight: 700; color: #121310;">林朗逸</span><span>hunshuiDD.github.io</span><span>github.com/hunshuiDD</span></div>
+    </header>
+
+    <section class="sec first" style="margin-top: 4.2mm;">
+      <h2>项目概述</h2>
+      <p><b>目标：</b>让写实 PBR 角色在动态主光下保留皮肤质感与次表面散射，同时像手绘一样可控地塑造面部明暗交界。<b>实现：</b>在定制 UE 5.8.3 源码中新增面部 Shading Model（ID 14）与脸部独立 VSM 投影分离；用真实发片采集副本构建屏幕空间 Screen/RT 发影并隔离间接光渗绿；自研 Blender 插件 Face SDF Paint 闭环起稿、扫光与局部通道绘制。<b>结果：</b>侧前光下鼻翼、眼窝的横伸硬边收回，五类投影问题单变量归因定位；独立开源 CC0 头模完成 32 帧 4× 参考时域量化与 TSR 自动回退验证。</p>
+      <div class="hl">
+        <h2>核心亮点</h2>
+        <ol>
+          <li><b>保留写实皮肤，交界可手绘</b>新增 ID 14 着色模型复用原生皮肤 SubsurfaceProfile BxDF，仅对标记主光按角度图塑形漫反射与高光（跟随权重各 0.5）。</li>
+          <li><b>投影按来源拆分，单变量归因</b>脸部独立 VSM（Split=1、8° 半影柔化）分离自影与外部投影，眉、睫毛、发片、内部网格、角度场五类缺陷逐项隔离验证。</li>
+          <li><b>真实发片 Screen/RT 与渗绿排障</b>发片与黑脸副本写入 800×960 RT，沿光偏移 1 cm（UV 上限 0.25）；关闭副本间接光/反射参与，清除 2,474 绿像素至全量 794 帧 0 污染。</li>
+          <li><b>Blender 插件闭环与量化边界</b>Face SDF Paint 0.6.9 支持起稿、扫光预览、单通道局部自影与 RGBA16 导出；写实片与 CC0 头模实验口径严格区分，不混报。</li>
+        </ol>
+      </div>
+      <div class="nums">
+        <div class="num"><b>ID 14</b><span>新增面部 Shading Model，复用皮肤 SSS BxDF</span></div>
+        <div class="num"><b>6 向 · 360°</b><span>同机位、同曝光与原生 PBR 逐项对照</span></div>
+        <div class="num"><b>2,474 → 0</b><span>发影采集副本防绿边隔离，794 帧全量 0 污染</span></div>
+        <div class="num"><b>−10.53%</b><span>CC0 测试头模无 AA 时域误差（TSR 32/32 同哈希）</span></div>
+      </div>
+    </section>
+
+    <figure style="margin-top: 3mm;"><img src="assets/ebf2d8da6f7631b64598bd55eaf2d0a3.jpg" alt="侧前光同机位对照" style="height: 76mm; object-fit: contain; background: #121310;"><figcaption>侧前光同机位（12-01 最新实拍）：左原生 PBR 与直接投影，鼻翼向面颊拉出硬边；右面部 SDF v009 与 Screen/RT 发影，阴影贴近鼻侧，皮肤高光与鼻尖形体保留</figcaption></figure>
+
+    <section class="sec" style="margin-top: 3.2mm; padding-top: 2.8mm;">
+      <h2>定制 UE 5.8.3 引擎侧 · 核心改动</h2>
+      <ul>
+        <li><b>着色模型（ID 14）：</b>注册并分派至原生 <code>SubsurfaceProfileBxDF</code>；明暗值写 GBuffer <code>CustomData.g</code>，权重、自影保留与间接光区域打包进 <code>.b</code>。</li>
+        <li><b>主光塑形：</b>主光标志由 <code>LightComponent</code> 传入 <code>DeferredLightingCommon.ush</code>，仅对标记主光、ID 14 且权重大于零的像素执行（实拍总权重 1、漫反射与高光跟随各 0.5）。</li>
+        <li><b>投影分离与 RT 发影：</b>脸部独立方向光 VSM（<code>Split=1</code>、<code>SoftAngle=8°</code>）拆分自影与外投影；发影改由真实发片+黑脸遮挡采集 800×960 RT（模糊 0.6 cm、偏移 1 cm，实拍最大 0.01881 UV）。</li>
+      </ul>
+    </section>
+
+    <div class="foot"><span>林朗逸 · UE5 Technical Artist</span><span>1 / 3</span></div>
+  </section>
+
+  <!-- 第 2 页：六光向、五类投影单变量归因与 12-01 分项特写 -->
+  <section class="page pg">
+    <div class="run"><span>作品 03 · 写实角色面部 SDF 光照与时域稳定</span><span>六光向 · 五类投影单变量归因</span></div>
+
+    <section class="sec first" style="margin-top: 3.6mm;">
+      <h2>六个光向 · 原生 PBR 与面部 SDF 同曝光对照</h2>
+      <p>固定机位与手动曝光，主光依次置于正前 0°、侧前 45°、侧 90°、侧逆 135°、顶 60° 与底 −30°（每格左原生 PBR 与直接投影，右面部 SDF v009 与 Screen/RT 发影）。侧前 45° 鼻翼投影收回、顶光 60° 眼窝与唇周变干净；正光与底光保持自然写实过渡。</p>
+      <figure style="margin-top: 2mm;"><img src="assets/34f8182de8f68e617bed9d344973e5b6.jpg" alt="六个光向同曝光对照"><figcaption>六个光照方向（12-01 最新重拍，零绿边）：每格左原生 PBR、右面部 SDF v009 与 RT 发影</figcaption></figure>
+    </section>
+
+    <section class="sec">
+      <h2>五类投影问题 · 单变量归因与实测证据</h2>
+      <table class="fx">
+        <tr><th>缺陷部位</th><th>根因定位 → 修复方案</th><th>修前 / 修后量化证据</th></tr>
+        <tr><td>发片投影过重</td><td>真实发片直接投影易在额头产生多条杂乱暗纹。可见发片不变，投影改走真实发片+黑脸遮挡采集的 800×960 Screen/RT 遮罩并关闭副本间接光/反射参与。</td><td>额头 17,002 px 独立开关 RT 差 3.64 / 1.94 / 4.95 色阶（同态重拍 0.44）；副本隔离后全幅绿边 2,474 → 0（794 帧全量 0）</td></tr>
+        <tr><td>内眼角下方暗弧</td><td>顶光下眉毛组件作为外部投影体向内眼角投出暗弧。保持眉毛可见与原睫毛投影，仅关眉毛投影。</td><td>60° 顶光，左右内眼角区域变化 18.85 / 18.12 色阶；同状态重拍仅 0.16 / 0.17</td></tr>
+        <tr><td>下眼睑外侧竖影</td><td>关头发投影仍在、关睫毛投影即消。保留可见睫毛几何，关闭其投影。</td><td>以关闭投影为参照，两处眼下区域原投影相差 10.37 / 9.02 色阶</td></tr>
+        <tr><td>顶光下脸颊硬三角</td><td>头部内侧眼眶/口腔网格被当成外部投影体，绕开脸部自影许可。仅关内部 8 个分区投影，保留几何。</td><td>84° 顶光，仅处理 3 个分区仍有残留，扩至 8 个分区后硬块消失</td></tr>
+        <tr><td>嘴角旁交界折线</td><td>原角度场零平滑烘焙导致局部折角。按有效覆盖归一化做高斯平滑，设鼻、口、上眼周保护图。</td><td>阈值平均改 0.32°（最大 6°）；51 光位补测左颊 220×36 px 差 2.18/255（复拍 0.35），原曝光下变化仍轻微</td></tr>
+      </table>
+      <div class="row c2" style="margin-top: 2.6mm;">
+        <figure><img src="assets/11655e2c0cb17e9f6d62250219291c63.jpg" alt="投影与明暗交界分项特写"><figcaption>12-01 最新分项特写（每格左修前、右修后）：发片 RT、眉毛暗弧、睫毛竖影、嘴角折线</figcaption></figure>
+        <figure><img src="assets/ec36fa282f960228ab75bab053dbe3e9.jpg" alt="正面抬高主光 35 度鼻影系统对照"><figcaption>正面抬高主光 35° 整套配置对照：左鼻底暗影连成块，右中间减弱、双侧鼻孔仍保留层次</figcaption></figure>
+      </div>
+    </section>
+
+    <div class="foot"><span>林朗逸 · UE5 Technical Artist</span><span>2 / 3</span></div>
+  </section>
+
+  <!-- 第 3 页：Blender 工具链、运动与时域稳定、跨模型迁移 -->
+  <section class="page pg">
+    <div class="run"><span>作品 03 · 写实角色面部 SDF 光照与时域稳定</span><span>制作工具 · 时域稳定 · 迁移边界</span></div>
+
+    <section class="sec first" style="margin-top: 3.6mm;">
+      <h2>制作工具 · Face SDF Paint 0.6.9（Blender 5.2.2 LTS）</h2>
+      <ul>
+        <li><b>起稿与扫光预览：</b>选中头部网格与脸部材质槽建立工作副本，支持模型起稿或 Cycles 烘焙起稿；拖动光向或时间轴连续检查交界经过眼、鼻、嘴是否跳变，四通道模式可切单通道与最终合成。</li>
+        <li><b>分通道局部自影：</b>载入已有 PNG 在 3D 工作副本或 UV 画布单独编辑一个通道；实录仅改鼻底 G 通道，导出前后逐像素核对 R / B / A 差异均为 0。</li>
+        <li><b>导出与 UE 同路径刷新：</b>支持旧左右阈值 1024² RGBA16、局部自影 2048² RGBA8 及四通道 RGBA16（R 基础形 / G 细节 / B 柔化 / A 背光）；覆盖同路径后 UE 刷新并保持另一槽绑定，130×127 px 鼻区水平换图差 4.94/255。</li>
+      </ul>
+      <div class="row c2">
+        <figure><img src="assets/8a16f4abe80c607f83f80fef5249023e.jpg" alt="Face SDF Paint 起稿与扫光预览"><figcaption>模型起稿与扫光预览：连续扫过正侧与背光，实时检查眼鼻嘴明暗交界</figcaption></figure>
+        <figure><img src="assets/83e03d6adfacb23186f00a7807f1835e.jpg" alt="Face SDF Paint 局部自影通道编辑"><figcaption>局部自影通道编辑：UV 与 3D 视图联动调整鼻底 G 通道，其余通道零改动</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2>运动镜头与角色时域稳定（写实片与 CC0 量化分栏口径）</h2>
+      <figure><img src="assets/4670622f8746df2a85e8e705d08bafb5.jpg" alt="写实角色运动镜头 96 机位对照"><figcaption>写实角色运动镜头（12-01 最新母片）：同轨 96 机位、两栏均启用 TSR，4 秒常速 + 8 秒 0.5× 放大眼鼻嘴</figcaption></figure>
+      <ul style="margin-top: 2mm;">
+        <li><b>写实角色运动对照（上图）：</b>两侧同时切换面部配置且均启用 TSR（方法 4），用于审阅运动中睫缘、鼻侧与唇线的阴影连贯性；未单测 AA 开关，不将降闪比例归因于写实片。</li>
+        <li><b>独立 CC0 头模量化（<code>face-sdf-lab</code>）：</b>静态头模相机每帧平移 0.055 cm 采 32 帧，384² 对照 1536² 无 AA 参考（4× 降采样）。默认 3° 软边下，材质解析滤波使无 AA 眼鼻嘴误差从 <code>0.008106</code> 降至 <code>0.007253</code>（<b>−10.53%</b>）；硬边夹具下降 <b>−66.10%</b>。</li>
+        <li><b>TSR 纠错与自动回退：</b>同一滤波在 TSR 下误差反升 5.64%；改为按 <code>r.AntiAliasingMethod</code> 自动关闭额外加宽，TSR 下 32/32 帧与基线逐帧同哈希，整帧 GPU 差 +0.15%（低于 2% 判定线）。</li>
+      </ul>
+      <p class="note"><b>跨模型迁移与工程边界：</b>面部空间角度查询、投影按身份分离、真实发片 Screen/RT 三项运算可跨角色复用；新角色需重绑 UV、头部三轴、网格分件及发片槽。当前单角色未含同硬件配对 GPU 计时与多角色并发 RT 调度，已如实标明。</p>
+    </section>
+
+    <div class="foot"><span>完整实拍、工具图与开源实验：hunshuiDD.github.io/Work-SDF.dc.html</span><span>3 / 3</span></div>
+  </section>
+</doc-page>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3600}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="林朗逸，27 届 UE5 技术美术：角色渲染（PBR / NPR、面部 SDF）、性能优化与 Blender → UE5 资产工具链。每个案例附实测数据与公开源码。">
+<meta name="description" content="林朗逸，27 届 UE5 技术美术：角色渲染（PBR / NPR、面部 SDF）、性能优化与 Blender → UE5 资产工具链。每个案例附实测数据与验证证据。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="林朗逸 · UE5 技术美术作品集">
-<meta property="og:description" content="林朗逸，27 届 UE5 技术美术：角色渲染（PBR / NPR、面部 SDF）、性能优化与 Blender → UE5 资产工具链。每个案例附实测数据与公开源码。">
+<meta property="og:description" content="林朗逸，27 届 UE5 技术美术：角色渲染（PBR / NPR、面部 SDF）、性能优化与 Blender → UE5 资产工具链。每个案例附实测数据与验证证据。">
 <meta property="og:url" content="https://hunshuidd.github.io/">
 <title>林朗逸 · UE5 技术美术</title>
 <script src="./support.js"></script>
@@ -45,7 +45,7 @@ html.lly-scroll .hero{position:sticky;top:0}
 .lly-layers li{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1.4fr);gap:14px;padding:11px 0;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.7;align-items:baseline}
 .lly-layers li span{font-family:var(--mono);font-size:12px;color:var(--clay-ink)}
 .lly-layers li em{font-style:normal;color:var(--ink-soft)}
-@media (max-width:700px){.lly-layers li{grid-template-columns:36px minmax(0,1fr)}.lly-layers li em{grid-column:2}}
+@media (max-width:700px){.sec-head{flex-direction:column;align-items:stretch;gap:16px}.sec-head p{max-width:none}.lly-layers li{grid-template-columns:36px minmax(0,1fr)}.lly-layers li em{grid-column:2}}
 
 .lly-cursor{position:fixed;left:0;top:0;width:34px;height:34px;border:1.5px solid var(--clay-ink);border-radius:50%;pointer-events:none;z-index:9999;opacity:0;transition:width .35s cubic-bezier(.34,1.56,.64,1),height .35s cubic-bezier(.34,1.56,.64,1),background-color .3s,opacity .3s;mix-blend-mode:multiply}
 .lly-cursor.is-big{width:76px;height:76px;background:rgba(193,95,60,.14)}
@@ -111,12 +111,12 @@ html.lly-scroll .hero{position:sticky;top:0}
     <div class="hero-meta">
       <span>方向 <b>角色渲染与工具管线</b></span>
       <span>求职 <b>27 届 · 技术美术校招</b></span>
-      <span>产出 <b><span data-count="31">31</span> 套材质函数 · <span data-count="3">3</span> 个自研插件</b></span>
+      <span>产出 <b><span data-count="31">31</span> 个材质函数 · <span data-count="3">3</span> 个自研插件</b></span>
     </div>
   </div>
 
   <div class="hero-visual">
-    <img class="main" src="assets/92790af4e92c30676160936b2399cfa0.jpg" alt="角色渲染 · 室内布光成片" fetchpriority="high" decoding="async">
+    <img class="main" src="assets/8866db4c8bea9b3790c2b6a65961130a.jpg" alt="角色渲染 · 室内布光主视觉" fetchpriority="high" decoding="async">
     <svg class="badge-rot" viewBox="0 0 100 100" aria-hidden="true">
       <defs><path id="circ" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"></path></defs>
       <circle class="core" cx="50" cy="50" r="27"></circle>
@@ -190,9 +190,14 @@ html.lly-scroll .hero{position:sticky;top:0}
             <a class="case-link" href="Case-CelShading.dc.html">阅读完整案例 <span>→</span></a>
             <span class="evidence-count"><b>IN-PAGE EVIDENCE</b>4 / 10 STUDIES</span>
           </div>
+          <ul class="ledger" data-reveal="" style="--rd:.16s">
+            <li><span class="lv ok">实测</span><b>环境稳定性：不反、不吃黑、不发灰</b><code>室内阴影 ÷ 亮面 1.15 → 0.78；无环境光脸部暗区 62 → 149</code></li>
+            <li><span class="lv ok">实测</span><b>128 盏带阴影灯：MegaLights 3.0–3.8 ms</b><code>同场景 VSM 14.7–17.4 ms，且灯多时丢阴影</code></li>
+          </ul>
+          <a class="case-link" href="Case-CelShading.dc.html#stability" data-reveal="" style="--rd:.2s">看环境稳定性前后对照 <span>→</span></a>
         </div>
         <div>
-          <p class="case-desc" data-reveal="">二次元渲染最难的不是「像」，而是「稳」：转头时脸部阴影不能跳变，主光、局部光、环境光同时存在时画面不能打架。这套系统用 31 个材质函数组成复用库，配一层 C++ 数据驱动运行时做逐帧光照仲裁和两套自阴影通路，再加引擎层 RDG 自定义 Pass 和一套调试视图——目标只有一个：效果可解释，问题可归因。</p>
+          <p class="case-desc" data-reveal="">目标是让二次元角色在 UE5 里换灯光、换场景都保持手绘感，并且跑得动。做了 31 个材质函数组成的 NPR 材质库、C++ 运行时（每帧从多盏灯里选出一盏主光下发给角色，并给角色单独做自阴影）、渲染管线插件和调试视图。效果是脸上的阴影不破碎，走近点光时光向平滑转过去。原来多盏灯同时影响角色会让明暗乱跳，硬件光追让帧率掉到 52 FPS；现在角色只认一盏主光，原生 1080p 回到 60 FPS。</p>
           <figure class="case-figure" data-reveal="" style="--rd:.08s; margin-top: 26px;">
             <div class="frame"><img src="assets/2d745e0cb27ec2a6d04520173c447005.jpg" alt="Face SDF 脸部渲染特写" loading="lazy"></div>
             <figcaption><span>Face SDF：任意光向下，脸部阴影分区保持二次元观感</span><span class="mono">FACE SDF</span></figcaption>
@@ -205,11 +210,11 @@ html.lly-scroll .hero{position:sticky;top:0}
 
         <div class="form-pair">
           <figure class="case-figure" data-reveal="" style="--rd:.06s">
-            <div class="frame"><img src="assets/09e8416285d635c3987d313b0ff69b00.jpg" alt="形态 A · 基础配色与配件组" loading="lazy" decoding="async"></div>
+            <div class="frame"><img src="assets/a2d458499fbf00dbbd7bd01eb6c73ea9.jpg" alt="形态 A · 基础配色与配件组" loading="lazy" decoding="async"></div>
             <figcaption><span>形态 A ／ 基础配色与配件组</span><span class="mono">FORM A</span></figcaption>
           </figure>
           <figure class="case-figure" data-reveal="" style="--rd:.12s">
-            <div class="frame"><img src="assets/4604e13f2da6db495bc3530c46b2ea59.jpg" alt="形态 B · 只换实例参数，未新增任何 master" loading="lazy" decoding="async"></div>
+            <div class="frame"><img src="assets/ed33c15f5c78564e04124dd24b83e34b.jpg" alt="形态 B · 只换实例参数，未新增任何 master" loading="lazy" decoding="async"></div>
             <figcaption><span>形态 B ／ 只换实例参数，未新增任何 master</span><span class="mono">FORM B</span></figcaption>
           </figure>
         </div>
@@ -226,7 +231,7 @@ html.lly-scroll .hero{position:sticky;top:0}
         </figure>
         <figure data-reveal="" style="--rd:.12s">
           <div class="ph"><img src="assets/9e788c4f352d95d745662ba6a6dd8090.jpg" alt="绒毛渲染特写" loading="lazy"></div>
-          <figcaption><b>FUR</b>POM 假体积绒毛，一眼体积感，不开壳层层高。</figcaption>
+          <figcaption><b>FUR</b>POM 假体积绒毛，一眼体积感，无需堆叠几何壳层。</figcaption>
         </figure>
         <figure data-reveal="" style="--rd:.18s">
           <div class="ph"><img src="assets/975c79b6f6c425958a2db82dbb5db9cd.webp" alt="统一材质调试视图" loading="lazy"></div>
@@ -235,7 +240,86 @@ html.lly-scroll .hero{position:sticky;top:0}
       </div>
     </article>
 
-    
+    <!-- 项目二：达妮娅导览（11-29 新增） -->
+    <article class="case" id="case-demo2">
+      <div class="case-top">
+        <div>
+          <h3 class="case-title" data-reveal="">达妮娅导览 · 雨夜小巷到秋日庭院
+            <span class="en">REAL-TIME TOUR · RAINY ALLEY TO AUTUMN COURTYARD</span>
+          </h3>
+          <div class="case-facts" data-reveal="" style="--rd:.06s">
+            <div class="row"><span>角色</span><span>个人项目 · 方案、取舍与实机验证由本人完成</span></div>
+            <div class="row"><span>引擎</span><span>Unreal Engine 5.8.3 · Substrate · Lumen 硬件光追</span></div>
+            <div class="row"><span>技术栈</span><span>材质 / HLSL · Niagara · C++ 运行时组件 · RT 模拟 · Editor Python</span></div>
+          </div>
+          <div class="case-chips" data-reveal="" style="--rd:.1s">
+            <span class="chip">WET GROUND</span>
+            <span class="chip">RIPPLE RT</span>
+            <span class="chip">NIAGARA RAIN</span>
+            <span class="chip">DUAL PORTAL</span>
+            <span class="chip">LEVEL STREAMING</span>
+            <span class="chip hot">三站实时导览</span>
+          </div>
+          <div class="case-foot" data-reveal="" style="--rd:.12s">
+            <a class="case-link" href="Case-Demo2.dc.html">阅读完整案例 <span>→</span></a>
+            <span class="evidence-count"><b>校验</b>1,104 项资产零改动</span>
+          </div>
+          <ul class="ledger" data-reveal="" style="--rd:.16s">
+            <li><span class="lv ok">实测</span><b>分区布光仲裁与角色交互</b><code>多控制器闪烁 6.63 → 3.60；7 处低点蓄水滴落，穿门 1.46 秒雨湿归零</code></li>
+            <li><span class="lv ok">实测</span><b>双向门内外全幅色差对齐</b><code>ΔE76：小巷 → 庭院 24.45 → 4.64；庭院 → 小巷 25.56 → 2.04</code></li>
+          </ul>
+        </div>
+        <div>
+          <p class="case-desc" data-reveal="">目标是让角色真正站在场景里：雨夜小巷和会客厅两个场景，用一扇双向门连通，穿门后是秋日庭院。做了会积水的湿路面、雨花、檐滴、贴地冷雾、风吹落叶、窗束金尘，以及角色身上的雨击、蓄水滴落和呼气白气。效果是灯光跟着场景走，雨和落叶会落到角色身上，进屋就不再淋雨。原来两个场景抢着控制角色灯光导致脸色闪烁、穿门后庭院发白，都已查到根因并逐项修复。</p>
+          <figure class="case-figure" data-reveal="" style="--rd:.08s; margin-top: 26px;">
+            <div class="frame"><img src="assets/24e2e92ba46480560d09c8325e67629f.jpg" alt="雨夜小巷中的新版达妮娅，共用风场下的发丝与冷色顶光" loading="lazy"></div>
+            <figcaption><span>雨夜小巷：共用风场下的发丝与冷色顶光（新版 KuroRe）</span><span class="mono">UE 5.8.3</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+
+    <!-- 项目三：个人面部 SDF 光照 -->
+    <article class="case" id="case-sdf">
+      <div class="case-top">
+        <div>
+          <h3 class="case-title" data-reveal="">写实角色面部 SDF 光照与时域稳定
+            <span class="en">REALISTIC FACE SDF LIGHTING</span>
+          </h3>
+          <div class="case-facts" data-reveal="" style="--rd:.06s">
+            <div class="row"><span>资产</span><span>写实角色头模 · CC0 公开头模（开源实验）</span></div>
+            <div class="row"><span>引擎</span><span>定制 Unreal Engine 5.8.3 源码 · DX12 / SM6</span></div>
+            <div class="row"><span>技术栈</span><span>面部 Shading Model · 脸部 VSM · Blender 插件 Face SDF Paint</span></div>
+            <div class="row"><span>仓库</span><span>github.com/hunshuiDD/face-sdf-lab</span></div>
+          </div>
+          <div class="case-chips" data-reveal="" style="--rd:.1s">
+            <span class="chip">定制引擎</span>
+            <span class="chip">FACE SDF</span>
+            <span class="chip hot">六光向实拍</span>
+          </div>
+          <div class="case-foot" data-reveal="" style="--rd:.12s">
+            <a class="case-link" href="Work-SDF.dc.html">阅读完整案例 <span>→</span></a>
+            <span class="evidence-count"><b>验证</b>GPU 抽样 · 双灯自动化</span>
+          </div>
+          <ul class="ledger" data-reveal="" style="--rd:.16s">
+            <li><span class="lv ok">实测</span><b>五类投影归因与 RT 发影排障</b><code>额头 17,002 px 独立验证 1.94–4.95 色阶；采集副本绿边 2,474 → 0（794 帧全量 0）</code></li>
+            <li><span class="lv ok">实测</span><b>开源复现：鼻口零改动与缺口修复</b><code>鼻口保护区 97,116 px 改动为 0；正面 ±135° 交界凸出 35 → 7 px</code></li>
+            <li><span class="lv">UE 验证</span><b>主光选择与工具链闭环</b><code>9 组静态配置回读一致（双灯 1/1）；Face SDF Paint 0.6.9 导出与 UE 同路径刷新</code></li>
+          </ul>
+          <a class="case-link" href="Work-SDF.dc.html#notch" data-reveal="" style="--rd:.2s">看眼部缺口前后对照 <span>→</span></a>
+        </div>
+        <div>
+          <p class="case-desc" data-reveal="">目标是写实脸在动态主光下保留写实皮肤，又能像手绘一样控制明暗交界。改 UE 5.8.3 引擎新增面部着色模型，只让主光交界跟随美术绘制的角度图；脸部投影单独一张虚拟阴影贴图，眉睫、发片、头部内部网格分开控制；另写 Blender 插件画角度图。效果是鼻翼、眼窝的横伸硬边收回，皮肤底色、高光和次表面散射保持原样；原生 PBR 的五类投影问题逐一定位并修复。</p>
+          <figure class="case-figure" data-reveal="" style="margin: 0">
+            <div class="frame"><img src="assets/ebf2d8da6f7631b64598bd55eaf2d0a3.jpg" alt="写实角色侧前光同机位：左原生 PBR 与原始投影，右面部 SDF 与 RT 发影" style="object-fit: contain"></div>
+          </figure>
+          <p class="case-desc" data-reveal="">角色时域稳定也做了对照：静态头模、移动相机、3° 默认软边。关闭引擎 AA 时，眼鼻嘴区域误差闪烁下降 10.53%；TSR 下上升 5.64%，改为按抗锯齿方式自动关闭加宽后与基线持平（32/32 帧同哈希）。</p>
+          <a class="case-link" href="Work-SDF.dc.html#temporal" data-reveal="">看角色时域稳定 <span>→</span></a>
+        </div>
+      </div>
+    </article>
+
+    <!-- 项目四：AI-DCC → UE5（方案 A 放最后） -->
     <article class="case" id="case-dcc">
       <div class="case-top">
         <div>
@@ -269,59 +353,26 @@ html.lly-scroll .hero{position:sticky;top:0}
               <code>规则库与资源审查已在编辑器内人工验收</code>
             </li>
             <li>
+              <span class="lv ok">实录</span>
+              <b>导出前拦截：5 处问题全部列出，FBX 不写出</b>
+              <code>不检查时 UE 照常导入 3 个网格，5 处里只看得出 2 处，没有任何提示</code>
+            </li>
+            <li>
               <span class="lv ok">已验证</span>
               <b>真实 Blender / FBX / UE5 静态网格导入结果</b>
-              <code>已按人工验收清单核对宿主版本、日志与截图；导入检查钩子待验收</code>
+              <code>规则库与资源审查已在编辑器内人工验收，按清单核对宿主版本、日志与截图</code>
             </li>
           </ul>
         </div>
         <div>
-          <p class="case-desc" data-reveal="">美术资产从 Blender 到 UE5 的路上，问题大多不是「导不进去」，而是「导进去两周后才发现错了」。这条流水线用共享 metadata/report 契约把预检、导出、导入前发现、复检串成可追溯链路，每一步都留下 JSON/CSV 证据。AI 在里面的角色被刻意限制：只解释证据，不碰资产，修复方案必须人工批准。</p>
+          <p class="case-desc" data-reveal="">让 Blender 做的模型在进 UE5 之前就符合项目规范：Blender 导出插件在导出前检查命名、缩放、材质槽和 UV，UE5 C++ 编辑器插件按同一份 JSON 规则复检，每次检查都留下 JSON / CSV 报告。AI 只解释报告，修不修由人决定。</p>
           <figure class="case-figure" data-reveal="" style="--rd:.08s; margin-top: 26px;">
-            <div class="frame" style="background:#fff;"><img src="assets/2223c9ea547822c17aeafbfe677ce8c6.png" alt="ai-dcc-ue5-pipeline 仓库预览" loading="lazy" style="object-fit:contain;"></div>
-            <figcaption><span>公开 Blender 插件、UE 5.8 C++ 插件与离线测试</span><span class="mono">OPEN SOURCE</span></figcaption>
+            <div class="frame" style="background:#1f1f1f;"><img src="assets/41e802d21eb8476e79fec82f385dc451.jpg" alt="同一组 3 个物体、5 处问题：不做检查与导出前 Validate 的对比" loading="lazy" style="object-fit:contain;"></div>
+            <figcaption><span>同一组 3 个物体、5 处问题：不检查 vs 导出前 Validate（Blender 5.2.5 / UE 5.8 实录画面）</span><span class="mono">DCC-1 R2</span></figcaption>
           </figure>
         </div>
       </div>
         </article>
-
-    <!-- 项目三：个人面部 SDF 光照 -->
-    <article class="case" id="case-sdf">
-      <div class="case-top">
-        <div>
-          <h3 class="case-title" data-reveal="">个人面部 SDF 光照
-            <span class="en">PERSONAL FACE SDF LIGHTING</span>
-          </h3>
-          <div class="case-facts" data-reveal="" style="--rd:.06s">
-            <div class="row"><span>资产</span><span>CC0 公开头模 · GEO-head_stylized</span></div>
-            <div class="row"><span>引擎</span><span>Unreal Engine 5.8.3 · DX12 / SM6</span></div>
-            <div class="row"><span>技术栈</span><span>Cycles 可见性烘焙 · RGBA16 · UE 材质 / UMG</span></div>
-            <div class="row"><span>仓库</span><span>github.com/hunshuiDD/face-sdf-lab</span></div>
-          </div>
-          <div class="case-chips" data-reveal="" style="--rd:.1s">
-            <span class="chip">FACE SDF</span>
-            <span class="chip">局部清理</span>
-            <span class="chip hot">六光向实拍</span>
-          </div>
-          <div class="case-foot" data-reveal="" style="--rd:.12s">
-            <a class="case-link" href="Work-SDF.dc.html">阅读完整案例 <span>→</span></a>
-            <span class="evidence-count"><b>验证</b>GPU 抽样 · 双灯自动化</span>
-          </div>
-          <ul class="ledger" data-reveal="" style="--rd:.16s">
-            <li><span class="lv ok">实测</span><b>鼻口保住了</b><code>保护区 97,116 个像素，三档改动均为 0</code></li>
-            <li><span class="lv">UE 验证</span><b>主光方向与选灯一致</b><code>9 组静态配置（六光向＋三档擦除）回读一致，双灯切换 1/1</code></li>
-          </ul>
-        </div>
-        <div>
-          <p class="case-desc" data-reveal="">用公开头模分离烘焙、清理和引擎验证。耳内保留原始，颈根强清理。在 UE 中用六光向和 UMG 分屏擦除看差异。</p>
-          <figure class="case-figure" data-reveal="" style="margin: 0">
-            <div class="frame"><img src="assets/cdd60eb2a7f25ce2ca2a7b0fbc764883.png" alt="UE 5.8.3 面部 SDF 六光向" style="object-fit: contain"></div>
-          </figure>
-          <p class="case-desc" data-reveal="">角色时域稳定也做了对照：静态头模、移动相机、3° 默认软边。关闭引擎 AA 时，眼鼻嘴区域误差闪烁下降 10.53%；TSR 下上升 5.64%，改为按抗锯齿方式自动关闭加宽后与基线持平（32/32 帧同哈希）。</p>
-          <a class="case-link" href="Work-SDF.dc.html#temporal" data-reveal="">看角色时域稳定 <span>→</span></a>
-        </div>
-      </div>
-    </article>
   </div>
 </section>
 
@@ -339,8 +390,8 @@ html.lly-scroll .hero{position:sticky;top:0}
     <div class="story">
       <div class="story-item" data-reveal="">
         <span class="step">STEP 01 · 现象</span>
-        <h3>帧时间无故多出 3ms</h3>
-        <p>原生 1080P、固定机位、独立进程下，帧时间从 16.6ms 涨到 19.1ms。stat unit 显示压力在渲染线程，不在 GPU。</p>
+        <h3>帧时间无故多出 3 ms</h3>
+        <p>原生 1080p、固定机位、独立进程下，帧时间从 16.6 ms 涨到 19.1 ms。stat unit 显示压力在渲染线程，不在 GPU。</p>
       </div>
       <div class="story-item" data-reveal="">
         <span class="step">STEP 02 · 证伪</span>
@@ -361,8 +412,22 @@ html.lly-scroll .hero{position:sticky;top:0}
 
     <div class="story-result" data-reveal="">
       <span class="num">52.3 <em>→</em> <span data-count="60.2" data-from="52.3" data-dec="1">60.2</span> <small style="font-size:0.4em; color:rgba(240,233,218,0.6);">FPS</small></span>
-      <span class="note">Frame 19.12 → 16.60 ms · 原生 1080P · 固定机位 · 独立进程实测，非编辑器 PIE 数据。</span>
+      <span class="note">Frame 19.12 → 16.60 ms · 原生 1080p · 固定机位 · 独立进程实测，非编辑器 PIE 数据。</span>
     </div>
+
+    <div class="lly-more" data-reveal="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:36px;margin-top:56px;padding-top:28px;border-top:1px solid rgba(240,233,218,.22);color:rgba(240,233,218,.78)">
+      <div>
+        <span class="step" style="display:block;margin-bottom:10px;font:700 11px var(--mono);letter-spacing:.14em;color:var(--clay)">再一次 · 保留投影的阴影降档</span>
+        <h3 style="margin:0 0 10px;color:var(--cream-on-dark)">投影不关，整帧 GPU −4.02%</h3>
+        <p style="margin:0;font-size:14.5px;line-height:1.8">关掉角色投影能省更多，但地面影子会消失，不接受。改为只在 Epic 阴影档降低 VSM 分辨率偏置与软阴影采样：5.659 → 5.431 ms，A/B 三对同向，地面影子轮廓不变。</p>
+      </div>
+      <div>
+        <span class="step" style="display:block;margin-bottom:10px;font:700 11px var(--mono);letter-spacing:.14em;color:var(--clay)">性能表 · 带阴影灯数与整帧 GPU（ms）</span>
+        <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font:500 14px/1.5 var(--mono)"><thead><tr><th style="padding:8px 10px;border-bottom:1px solid rgba(240,233,218,.5);text-align:right;font:700 11px var(--mono);letter-spacing:.06em;color:rgba(240,233,218,.68);white-space:nowrap;text-align:left">灯数 N</th><th style="padding:8px 10px;border-bottom:1px solid rgba(240,233,218,.5);text-align:right;font:700 11px var(--mono);letter-spacing:.06em;color:rgba(240,233,218,.68);white-space:nowrap">VSM</th><th style="padding:8px 10px;border-bottom:1px solid rgba(240,233,218,.5);text-align:right;font:700 11px var(--mono);letter-spacing:.06em;color:rgba(240,233,218,.68);white-space:nowrap">MegaLights</th></tr></thead><tbody><tr><td style="padding:8px 10px;border-bottom:1px solid rgba(240,233,218,.18);text-align:right;white-space:nowrap;text-align:left">8</td><td style="padding:8px 10px;border-bottom:1px solid rgba(240,233,218,.18);text-align:right;white-space:nowrap">3.18</td><td style="padding:8px 10px;border-bottom:1px solid rgba(240,233,218,.18);text-align:right;white-space:nowrap">3.06</td></tr><tr><td style="padding:8px 10px;border-bottom:1px solid rgba(240,233,218,.18);text-align:right;white-space:nowrap;text-align:left">32</td><td style="padding:8px 10px;border-bottom:1px solid rgba(240,233,218,.18);text-align:right;white-space:nowrap">7.06</td><td style="padding:8px 10px;border-bottom:1px solid rgba(240,233,218,.18);text-align:right;white-space:nowrap"><b style="color:var(--cream-on-dark)">2.68</b></td></tr><tr><td style="padding:8px 10px;border-bottom:1px solid rgba(240,233,218,.18);text-align:right;white-space:nowrap;text-align:left">128</td><td style="padding:8px 10px;border-bottom:1px solid rgba(240,233,218,.18);text-align:right;white-space:nowrap">16.03</td><td style="padding:8px 10px;border-bottom:1px solid rgba(240,233,218,.18);text-align:right;white-space:nowrap"><b style="color:var(--cream-on-dark)">2.98</b></td></tr></tbody></table></div>
+        <p style="margin:10px 0 0;font-size:13px;line-height:1.7;color:rgba(240,233,218,.6)">走廊 128 盏可移动局部灯，1280×720，3 次重复取中位数。8 盏以内没有优势；灯很多时 MegaLights 局部偏暗，见案例页。</p>
+      </div>
+    </div>
+    <a class="case-link" href="Case-CelShading.dc.html#perf" data-reveal="" style="margin-top:22px;color:var(--cream-on-dark)">看性能实测细节 <span>→</span></a>
   </div>
 </section>
 
@@ -424,7 +489,7 @@ html.lly-scroll .hero{position:sticky;top:0}
       </div><div class="tl-item" data-reveal="" style="--rd:.1s">
         <time>2026.05 — 至今</time>
         <div>
-          <h3>UE5 数据驱动二次元角色渲染系统</h3>
+          <h3>UE5 PBR × NPR 角色渲染系统</h3>
           <p>以 31 个材质函数为复用单元的 PBR/NPR 角色渲染系统，C++ 运行时控制层，逐帧灯光仲裁，脸与身体分走两套自阴影通路。</p>
         </div>
       </div><div class="tl-item" data-reveal="" style="--rd:.05s">
@@ -458,7 +523,7 @@ html.lly-scroll .hero{position:sticky;top:0}
       <a href="https://github.com/hunshuiDD" target="_blank" rel="noreferrer">GitHub · hunshuiDD ↗</a>
       <a href="https://www.bilibili.com/video/BV1yp3x6kEuH/" target="_blank" rel="noreferrer">B 站 Demo ↗</a>
       <a href="Resume.dc.html">完整简历 →</a>
-      <a href="assets/6d537fbb72044aae9187259124884863.pdf" download="">最新简历 PDF ↓</a>
+      <a href="assets/1bb6f4adca427446d29c74590c9b9a31.pdf" download="">最新简历 PDF ↓</a>
     </div>
   </div>
 </section>

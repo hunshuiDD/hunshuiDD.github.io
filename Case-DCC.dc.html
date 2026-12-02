@@ -87,7 +87,7 @@ html body [data-reveal]{opacity:1;transform:none;transition:none}
   <div class="wrap" style="display: flex; flex-direction: column; gap: 28px">
     <span class="side-label" data-reveal>CASE · 个人工具项目 · 开源 · 2026.06 — 至今</span>
     <h1 data-reveal style="margin: 0; font-family: var(--serif); font-weight: 900; font-size: clamp(36px, 5vw, 68px); line-height: 1.15">AI-DCC → UE5<br>美术资产流水线</h1>
-    <p class="big" style="margin: 0; max-width: 46em; font-family: var(--serif); font-size: clamp(19px, 1.7vw, 24px); line-height: 1.8"><span class="lly-sr">资产从 Blender 到 UE5 的路上，问题大多不是导不进去，而是导进去两周后才发现错了。这条流水线让每个问题在导出前、导入时就暴露出来，并且每一步都留下证据。</span><sc-for list="{{pitch}}" as="c" hint-placeholder-count="40"><span aria-hidden="true" class="lly-hl" data-key="{{c.key}}">{{c.ch}}</span></sc-for></p>
+    <p class="big" style="margin: 0; max-width: 46em; font-family: var(--serif); font-size: clamp(19px, 1.7vw, 24px); line-height: 1.8"><span class="lly-sr">让 Blender 做的模型在进 UE5 之前就符合项目规范。导出前在 Blender 里查一遍，导入后在 UE 里按同一份规则再查一遍，问题定位到具体对象，每次检查都留下报告。</span><sc-for list="{{pitch}}" as="c" hint-placeholder-count="40"><span aria-hidden="true" class="lly-hl" data-key="{{c.key}}">{{c.ch}}</span></sc-for></p>
     <div class="case-top" style="margin: 0">
       <div>
         <div class="case-facts" data-reveal>
@@ -114,7 +114,7 @@ html body [data-reveal]{opacity:1;transform:none;transition:none}
     </div>
     <ul class="lly-cando">
       <li data-reveal><span>01</span><b>规范靠人记</b><em>命名前缀、单位缩放、材质槽、法线和 UV，每次导出都靠美术自己检查，漏一项就带着错进工程。</em></li>
-      <li data-reveal><span>02</span><b>错了很久才发现</b><em>资产进内容库两周后才在场景里暴露问题，这时已经被引用，改起来牵一发动全身。</em></li>
+      <li data-reveal><span>02</span><b>错了很久才发现</b><em>资产进了工程、被场景引用之后才看出问题，改一处要连带改引用它的地方。</em></li>
       <li data-reveal><span>03</span><b>两端各说各话</b><em>Blender 导出时检查过什么、UE 导入时又该检查什么，没有共同的记录，出了问题追不到是哪一步。</em></li>
       <li data-reveal><span>04</span><b>AI 直接改资产不可控</b><em>让 AI 自己写脚本修模型，改了什么、为什么改都说不清，也没法回退。</em></li>
     </ul>
@@ -200,6 +200,38 @@ html body [data-reveal]{opacity:1;transform:none;transition:none}
   </div>
 </section>
 
+<section class="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="no" data-reveal="">AI 生成工作流 · MCP 工具</span>
+        <h2 data-reveal="">AI 生成的模型，<br>逐级过关才进工程。</h2>
+      </div>
+    </div>
+      <figure class="lly-slot-fig" data-reveal="">
+        <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/0439ef4e682163d20647144e15ed6af3.jpg" width="1600" height="589" alt="原人设图与 AI 分件生成装配后的四视角静态展示" style="display: block; width: 100%; height: auto;"></div>
+        <figcaption>左：原人设图；右：AI 分件生成并装配后的静态展示，正 / 侧 / 背 / 3/4（Blender Cycles）</figcaption>
+      </figure>
+
+    <ul class="lly-cando" style="margin-top: 40px">
+      <li data-reveal=""><span>01</span><b>11 个阶段，7 处人工签字</b><em>生成 → 选定 → 入库清理 → 减面 / 重拓扑 → 装配冻结 → UV → 绑骨 → 顶点色 / 形态键 / 贴图 → 导出回读 → UE 导入回执 → 终验。每阶段先跑自动检查；S5 起拓扑冻结，改动冻结哈希即被拦下。</em></li>
+      <li data-reveal=""><span>02</span><b>35 个 MCP 工具</b><em>门禁与规格、网格与装配、脸部 / UV / 绑骨检查、审片出图、Blender 写入、UE 导入规划与生成服务调用，全部封装成 AI 代理可调用的工具。</em></li>
+      <li data-reveal=""><span>03</span><b>权限在人手里</b><em>授权与签字写在人维护的 manifest 里，MCP 只读不写；每阶段限定写入轮数和允许的操作；写入前后输入文件哈希必须一致，输出只新建不覆盖；付费生成先估算积分，超预算直接拒绝。</em></li>
+    </ul>
+
+    <div class="lly-grid2" style="margin-top: 40px">
+      <figure class="lly-slot-fig" data-reveal="">
+        <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/1d21676e600428446f46e5b05c1e39d9.jpg" width="1536" height="1120" alt="减面轮廓检查前后对比" style="display: block; width: 100%; height: auto;"></div>
+        <figcaption>轮廓检查（合成夹具）：保形减面偏差 0 mm 通过；过度减面偏差 17.89 mm 超过 3 mm 阈值，拦下返工</figcaption>
+      </figure>
+      <figure class="lly-slot-fig" data-reveal="">
+        <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/b70b7ce78c126e5d7f02cb21eab8eca1.jpg" width="700" height="965" alt="头部与耳部重拓扑多视角审片图" style="display: block; width: 100%; height: auto;"></div>
+        <figcaption>头部与耳部重拓扑多视角审片图</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
 <section class="dark-sec">
   <div class="wrap">
     <div class="sec-head">
@@ -238,30 +270,11 @@ html body [data-reveal]{opacity:1;transform:none;transition:none}
     </div>
   </div>
 </section>
-
-<section class="timeline">
-  <div class="wrap">
-    <div class="sec-head">
-      <div>
-        <span class="no" data-reveal>05 · 有什么问题</span>
-        <h2 data-reveal>还没证明的，<br>就不往外说。</h2>
-      </div>
-    </div>
-    <ul class="lly-issue">
-      <li data-reveal><span>待验收</span><div>导入检查（拖入 FBX 时自动检查；违规的新导入资产按规则弹窗、可确认删除）和管线 Tab 已编译、自动化测试通过，但还没在编辑器里人工验收。</div></li>
-      <li data-reveal><span>插件加载</span><div>插件从工程 Plugins 目录加载的证据还要在目标工程里补一次；早期验收是把仓库加进 Python 路径做的，不能算数。</div></li>
-      <li data-reveal><span>范围</span><div>受控导入目前只覆盖静态网格；材质、骨骼、动画、视觉效果和运行时性能还没有宿主验收。</div></li>
-      <li data-reveal><span>没有提效数字</span><div>人工流程的基线还没测，所以只证明“拦得住”，不写节省了多少时间。</div></li>
-      <li data-reveal><span>AI 与安全</span><div>报告解释调用外部 API，离线时只能看原始报告；Agent 的网络出口还没接入安全层，写入、删除、命令目前一律拒绝。</div></li>
-    </ul>
-  </div>
-</section>
-
 <section class="cap">
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <span class="no" data-reveal>06 · 怎么做的</span>
+        <span class="no" data-reveal>05 · 怎么做的</span>
         <h2 data-reveal>四层，各管一段。</h2>
       </div>
     </div>
@@ -513,8 +526,8 @@ class Component extends DCLogic {
     (this._cleanup || []).forEach(function (f) { f(); });
   }
   renderVals() {
-    var t = '资产从 Blender 到 UE5 的路上，问题大多不是导不进去，而是导进去两周后才发现错了。这条流水线让每个问题在导出前、导入时就暴露出来，并且每一步都留下证据。';
-    var keys = ['两周后才发现错了', '导出前、导入时', '留下证据'], m = [];
+    var t = '让 Blender 做的模型在进 UE5 之前就符合项目规范。导出前在 Blender 里查一遍，导入后在 UE 里按同一份规则再查一遍，问题定位到具体对象，每次检查都留下报告。';
+    var keys = ['进 UE5 之前', '同一份规则', '留下报告'], m = [];
     for (var i = 0; i < t.length; i++) m.push('0');
     keys.forEach(function (k) { for (var s = t.indexOf(k); s > -1; s = t.indexOf(k, s + 1)) for (var j = s; j < s + k.length; j++) m[j] = '1'; });
     return { toggleMenu: this.toggleMenu, pitch: t.split('').map(function (ch, i) { return { ch: ch, key: m[i] }; }) };

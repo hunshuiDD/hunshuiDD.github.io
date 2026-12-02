@@ -48,19 +48,20 @@
       <p style="margin: 2mm 0 0; font-size: 9.5pt; font-weight: 700; color: #40443e;">31 个材质函数复用库 · 帧时间 −13.2% · 脸部自阴影可去除约 99% · UE C++ 规则审查插件 · 640 项离线测试（628 通过、12 跳过）</p>
     </section>
 
-    <section style="margin-top: 6mm; padding-top: 4.5mm; border-top: 1px solid #a7aaa2;">
+    <section style="margin-top: 4.5mm; padding-top: 3.5mm; border-top: 1px solid #a7aaa2;">
       <h2 style="margin: 0 0 3mm; font: 800 10pt 'Geist Mono', monospace; letter-spacing: .14em; color: #f06432; font-family: 'Noto Sans SC';">实习经历</h2>
       <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10mm;"><strong style="font-family: 'Noto Sans SC', Geist, sans-serif; font-size: 13pt;">西山居 · 技术美术（渲染方向）实习生 · 珠海</strong><span style="font: 700 9.5pt 'Geist Mono', monospace; color: #40443e; white-space: nowrap; font-family: 'Noto Sans SC';">2026.10 — 至今</span></div>
-      <p style="margin: 1.5mm 0 0; font-size: 10pt; font-weight: 700; color: #40443e;">项目：写实 PBR 角色风格化 SDF 脸部光照（独立负责）</p>
+      <p style="margin: 1.5mm 0 0; font-size: 10pt; font-weight: 700; color: #40443e;">项目：写实角色面部 SDF 光照与时域稳定（独立负责）</p>
       <ul style="margin: 2.5mm 0 0; padding-left: 5mm; font-size: 10pt; line-height: 1.5; display: grid; gap: 1mm;">
         <li>独立负责方案设计、UE 5.8 引擎源码改造与测试数据采集；公司角色仅作测试样本，按原项目问题迭代。</li>
-        <li>目标：不加角色补光，让写实脸部阴影干净、可由美术控制，同时保留立体感和皮肤散射。</li>
         <li>UE 5.8.3 源码版延迟管线新增着色模型，SDF 只替换主光漫反射；主光打分仲裁，所有效果滑杆归 0 即原生。</li>
         <li>阴影按投射者身份拆分：外部投影误删由按距离判别时的约 40% 降到 1% 以内，自阴影按美术遮罩可去除约 99%，颈部保留 92–100%，额外开销 ≤0.11 ms（均为实习项目测试）。</li>
+        <li>问题修复：眉、睫毛、发片、内部网格、角度场五类投影问题逐项修复；发影改走屏幕空间，绿边 2,474 → 0。</li>
+        <li>工具与时域：自制 Blender 插件 Face SDF Paint（起稿、扫光预览、分通道绘制）；运动镜头加抗闪烁滤波，无 AA 时面部闪烁误差 −10.53%，TSR 下自动回退。</li>
       </ul>
     </section>
 
-    <section style="margin-top: 6mm; padding-top: 4.5mm; border-top: 1px solid #a7aaa2;">
+    <section style="margin-top: 4.5mm; padding-top: 3.5mm; border-top: 1px solid #a7aaa2;">
       <h2 style="margin: 0 0 3mm; font: 800 10pt 'Geist Mono', monospace; letter-spacing: .14em; color: #f06432; font-family: 'Noto Sans SC';">项目经历 01</h2>
       <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10mm;"><strong style="font-family: 'Noto Sans SC', Geist, sans-serif; font-size: 13pt;">UE5 PBR × NPR 角色渲染系统</strong><span style="font: 700 9.5pt 'Geist Mono', monospace; color: #40443e; white-space: nowrap; font-family: 'Noto Sans SC';">2026.05 — 至今</span></div>
       <p style="margin: 1.5mm 0 0; font-size: 10pt; font-weight: 700; color: #40443e;">个人项目 · UE 5.7 → 5.8 · 无引擎源码改动</p>
@@ -69,18 +70,18 @@
         <li>RenderDoc 定位 Lumen 硬件光追每帧重建 BVH、压在渲染线程；改软件光追后 19.12 → 16.60 ms（−13.2%），GI 完整保留。</li>
         <li>每帧仲裁出唯一主光经 MPC 下发，进出局部光时平滑过渡；脸与身体分走两套自阴影通路，配七个调试视图。</li>
         <li>C++ 运行时把画质参数抽成 Data Asset，美术调分档不用开材质图；缺省走项目默认值。</li>
-        <li>逐部位搭建角色全套渲染。</li>
       </ul>
     </section>
 
-    <section style="margin-top: 6mm; padding-top: 4.5mm; border-top: 1px solid #a7aaa2;">
+    <section style="margin-top: 4.5mm; padding-top: 3.5mm; border-top: 1px solid #a7aaa2;">
       <h2 style="margin: 0 0 3mm; font: 800 10pt 'Geist Mono', monospace; letter-spacing: .14em; color: #f06432; font-family: 'Noto Sans SC';">项目经历 02</h2>
-      <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10mm;"><strong style="font-family: 'Noto Sans SC', Geist, sans-serif; font-size: 13pt;">Blender → UE5 美术资产验证与导入工具链</strong><span style="font: 700 9.5pt 'Geist Mono', monospace; color: #40443e; white-space: nowrap; font-family: 'Noto Sans SC';">2026.06 — 至今</span></div>
-      <p style="margin: 1.5mm 0 0; font-size: 10pt; font-weight: 700; color: #40443e;">个人项目 · 开源（MCP 管线除外） · github.com/hunshuiDD/ai-dcc-ue5-pipeline</p>
+      <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10mm;"><strong style="font-family: 'Noto Sans SC', Geist, sans-serif; font-size: 13pt;">达妮娅导览 · 雨夜小巷到秋日庭院实时渲染</strong><span style="font: 700 9.5pt 'Geist Mono', monospace; color: #40443e; white-space: nowrap; font-family: 'Noto Sans SC';">2026.11 — 至今</span></div>
+      <p style="margin: 1.5mm 0 0; font-size: 10pt; font-weight: 700; color: #40443e;">个人项目 · UE 5.8.3 · Substrate · Lumen 硬件光追 · 场景与角色统一</p>
       <ul style="margin: 2.5mm 0 0; padding-left: 5mm; font-size: 10pt; line-height: 1.5; display: grid; gap: 1mm;">
-        <li>Blender 导出前拦截、UE 导入后复检：命名、Transform、UV、材质槽、面数、骨骼数共 13 条确定性规则，问题定位到对象。</li>
-        <li>自研 UE 5.8 C++ 编辑器插件：规则库（12 种比较算子、组合规则、豁免）与资源审查，已在编辑器内人工验收。</li>
-        <li>MCP 封装管线阶段，写入需授权、关卡需人工签字；AI 只解释报告、不改资产；640 项离线测试（628 通过、12 跳过）。</li>
+        <li>场景：雨夜小巷的积水路面与 Lumen 倒影、雨花檐滴、贴地冷雾；庭院阵风落叶与夕照体积雾；会客厅窗束与金尘。</li>
+        <li>角色融入场景：分区布光让角色在冷巷、暖灯、夕照、窗光间自然切换主光；修复两套控制器争抢灯光导致的脸色闪烁；Stencil 隔离角色描边与调色。</li>
+        <li>特效与角色交互：雨点在皮肤和衣服上溅开，衣服淋湿后变深发亮，水在手、下颌、发梢蓄起滴落；嘴边呼出白气；脚步激起涟漪，落叶会被带走或拨开；进屋后停雨、身上的水逐渐退去。</li>
+        <li>双向传送门：映射相机加 Stencil 合成，穿门时两侧场景同时存在；隔离方向光串扰后，门内外色差 ΔE 24.45 → 4.64。</li>
       </ul>
     </section>
   </section>
@@ -88,25 +89,15 @@
   <section class="page" style="box-sizing: border-box; padding: 11mm 16mm 10mm; background: #ffffff; color: #121310; font-family: Geist, 'Noto Sans SC', sans-serif;">
 
 
+
     <section>
       <h2 style="margin: 0 0 3mm; font: 800 10pt 'Geist Mono', monospace; letter-spacing: .14em; color: #f06432; font-family: 'Noto Sans SC';">项目经历 03</h2>
-      <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10mm;"><strong style="font-family: 'Noto Sans SC', Geist, sans-serif; font-size: 13pt;">达妮娅导览 · 雨夜小巷到秋日庭院实时渲染</strong><span style="font: 700 9.5pt 'Geist Mono', monospace; color: #40443e; white-space: nowrap; font-family: 'Noto Sans SC';">2026.11 — 至今</span></div>
-      <p style="margin: 1.5mm 0 0; font-size: 10pt; font-weight: 700; color: #40443e;">个人项目 · UE 5.8.3 · Substrate · Lumen 硬件光追 · 场景与角色统一</p>
+      <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10mm;"><strong style="font-family: 'Noto Sans SC', Geist, sans-serif; font-size: 13pt;">Blender → UE5 美术资产验证与导入工具链</strong><span style="font: 700 9.5pt 'Geist Mono', monospace; color: #40443e; white-space: nowrap; font-family: 'Noto Sans SC';">2026.06 — 至今</span></div>
+      <p style="margin: 1.5mm 0 0; font-size: 10pt; font-weight: 700; color: #40443e;">个人项目 · 开源（MCP 管线除外） · github.com/hunshuiDD/ai-dcc-ue5-pipeline</p>
       <ul style="margin: 2.5mm 0 0; padding-left: 5mm; font-size: 10pt; line-height: 1.5; display: grid; gap: 1mm;">
-        <li>场景与角色统一：分区布光仲裁，角色取所在区域主光；定位两套场景控制器轮流改写角色灯光，逐帧闪烁 6.63 → 3.60；Stencil 隔离角色描边与调色。</li>
-        <li>特效与角色交互：雨击按雨量在角色蒙皮表面采样，7 处低点（21 插槽）蓄水滴落；嘴边呼气用局部射线积分；波动方程 RT 接入脚步输入；2,000 片 GPU 落叶可贴附角色并被推开。</li>
-        <li>世界与工程化：双向传送门门内外同机位 ΔE76 24.45 → 4.64，穿门后雨湿 1.46 秒归零；每次运行校验 1,104 项原始资产 SHA-256 零改动。</li>
-      </ul>
-    </section>
-
-    <section style="margin-top: 4mm; padding-top: 3mm; border-top: 1px solid #a7aaa2;">
-      <h2 style="margin: 0 0 3mm; font: 800 10pt 'Geist Mono', monospace; letter-spacing: .14em; color: #f06432; font-family: 'Noto Sans SC';">项目经历 04</h2>
-      <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10mm;"><strong style="font-family: 'Noto Sans SC', Geist, sans-serif; font-size: 13pt;">写实角色面部 SDF 光照与时域稳定</strong><span style="font: 700 9.5pt 'Geist Mono', monospace; color: #40443e; white-space: nowrap; font-family: 'Noto Sans SC';">2026.10 — 至今</span></div>
-      <p style="margin: 1.5mm 0 0; font-size: 10pt; font-weight: 700; color: #40443e;">个人项目 · 延续实习研究方向的个人实现 · 定制 UE 5.8.3 引擎改动 · Blender 插件 · 开源 face-sdf-lab</p>
-      <ul style="margin: 2.5mm 0 0; padding-left: 5mm; font-size: 10pt; line-height: 1.5; display: grid; gap: 1mm;">
-        <li>引擎：新增面部 Shading Model，主光按美术角度图塑形；脸部投影体单独建 VSM 并按区域保留自影。</li>
-        <li>问题修复：眉、睫毛、发片、内部网格、角度场五类投影问题单变量归因修复；真实发片改走 Screen/RT 遮罩并隔离副本间接光，绿边 2,474 → 0。</li>
-        <li>工具与时域：自制 Blender 插件 Face SDF Paint（起稿、扫光预览、分通道绘制）；32 帧对照 4 倍参考量化闪烁，TSR 下反升 5.64% 后改为按 AA 方式自动关闭加宽。</li>
+        <li>Blender 导出前拦截、UE 导入后复检：命名、Transform、UV、材质槽、面数、骨骼数共 13 条确定性规则，问题定位到对象。</li>
+        <li>自研 UE 5.8 C++ 编辑器插件：规则库（12 种比较算子、组合规则、豁免）与资源审查，已在编辑器内人工验收。</li>
+        <li>MCP 封装管线阶段，写入需授权、关卡需人工签字；AI 只解释报告、不改资产；640 项离线测试 0 失败。</li>
       </ul>
     </section>
 

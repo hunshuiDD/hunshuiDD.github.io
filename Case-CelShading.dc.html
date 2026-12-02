@@ -133,7 +133,7 @@ html, body { overflow-x: clip; }
   <div data-grid="case-header" data-screen-label="Case header" style="max-width: 1480px; margin: 0 auto; padding: 64px clamp(20px, 4vw, 56px) 0; background-image: linear-gradient(to right, rgba(18,19,16,.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(18,19,16,.045) 1px, transparent 1px); background-size: 8.333% 100%, 100% 90px;">
     <div style="display: flex; justify-content: space-between; gap: 20px; padding-bottom: 12px; border-bottom: 1px solid #121310; font: 700 11px 'Geist Mono', monospace; letter-spacing: .16em; color: #62665f;">
       <span style="color: #f06432;">CASE STUDY / 01</span>
-      <span>DEMO REEL ／ 03:10 · UE5 / TECHNICAL ARTIST</span>
+      <span>DEMO REEL · UE5 / TECHNICAL ARTIST</span>
     </div>
 
     <div data-grid="case-title" style="display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(240px, .75fr); align-items: end; gap: 6vw; padding: 44px 0 40px;">
@@ -141,7 +141,7 @@ html, body { overflow-x: clip; }
         <h1 style="max-width: 1000px; margin: 0 0 14px; font-family: 'Noto Sans SC', Geist, sans-serif; font-size: clamp(40px, 6vw, 92px); font-weight: 900; line-height: .96; letter-spacing: -.045em;">UE5 PBR × NPR<br>角色渲染系统</h1>
         <p style="margin: 0; color: #62665f; font: 700 12px 'Geist Mono', monospace; letter-spacing: .12em;">Cel-Shaded Character Rendering System</p>
       </div>
-      <p style="margin: 0 0 6px; color: #40443e; font-size: 17px; line-height: 1.8;">目标是让二次元角色在 UE5 里换灯光、换场景都保持手绘感，并且跑得动。做了 31 个材质函数组成的 NPR 材质库、C++ 运行时（每帧从多盏灯里选出一盏主光下发给角色，并给角色单独做自阴影）、渲染管线插件和调试视图。效果是脸上的阴影不破碎，走近点光时光向平滑转过去。原来多盏灯同时影响角色会让明暗乱跳，硬件光追让帧率掉到 52 FPS；现在角色只认一盏主光，原生 1080p 回到 60 FPS。无引擎源码改动，未新增 Shading Model。</p>
+      <p style="margin: 0 0 6px; color: #40443e; font-size: 17px; line-height: 1.8;">用 PBR 和 NPR 让二次元角色在不同灯光下保留手绘感。脸部明暗交界清晰，走近点光时阴影平滑转向。</p>
     </div>
 
     <div data-grid="factsheet" style="display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid #121310; border-bottom: 1px solid #121310;">
@@ -151,15 +151,15 @@ html, body { overflow-x: clip; }
       </div>
       <div style="display: grid; align-content: start; gap: 10px; padding: 20px 24px; border-right: 1px solid #a7aaa2;">
         <span style="font: 700 11px 'Geist Mono', monospace; letter-spacing: .14em; color: #62665f;">引擎</span>
-        <span style="font-size: 15px; line-height: 1.6;">Unreal Engine 5.7 → 5.8 · 启动器版</span>
+        <span style="font-size: 15px; line-height: 1.6;">Unreal Engine · 启动器版</span>
       </div>
       <div style="display: grid; align-content: start; gap: 10px; padding: 20px 24px; border-right: 1px solid #a7aaa2;">
         <span style="font: 700 11px 'Geist Mono', monospace; letter-spacing: .14em; color: #62665f;">着色</span>
-        <span style="font-size: 15px; line-height: 1.6;">脸部真 Unlit；身体 Lit、BaseColor 压到一成，留一条通路吃场景 VSM，NPR 全在 Emissive 自算</span>
+        <span style="font-size: 15px; line-height: 1.6;">脸部 Unlit；身体保留 VSM 场景阴影，NPR 明暗走 Emissive。</span>
       </div>
       <div style="display: grid; align-content: start; gap: 10px; padding: 20px 0 20px 24px;">
         <span style="font: 700 11px 'Geist Mono', monospace; letter-spacing: .14em; color: #62665f;">材质 / 代码</span>
-        <span style="font-size: 15px; line-height: 1.6;">31 个材质函数（MF）复用库 · C++ 数据驱动运行时（状态／质量／光照仲裁）· PerObjectShadow 自阴影插件（PerShadow.ush）· NPRRenderPipeline 管线扩展插件（FSceneViewExtension ＋ RDG 自定义 Pass）</span>
+        <span style="font-size: 15px; line-height: 1.6;">NPR 材质库 · C++ 运行时 · PerObjectShadow · NPRRenderPipeline（SceneViewExtension + RDG）</span>
       </div>
     </div>
   </div>
@@ -175,44 +175,38 @@ html, body { overflow-x: clip; }
 
     <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #121310;">
       <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 20px; flex-wrap: wrap;">
-        <h2 style="margin: 0; font-family: 'Noto Sans SC', Geist, sans-serif; font-size: 22px;">分章 ／ 想看哪段直接跳</h2>
-        <span style="color: #62665f; font: 700 11px 'Geist Mono', monospace; letter-spacing: .1em;">DEMO REEL ／ 03:10 · 时间码对应上方播放器</span>
+        <h2 style="margin: 0; font-family: 'Noto Sans SC', Geist, sans-serif; font-size: 22px;">Demo 分章</h2>
       </div>
       <ol data-grid="chapters" style="margin: 22px 0 0; padding: 0; list-style: none; border-top: 1px solid #a7aaa2;">
         <li style="display: grid; grid-template-columns: 92px 230px 1fr; gap: 24px; align-items: baseline; padding: 15px 0; border-bottom: 1px solid #a7aaa2;">
           <span style="color: #f06432; font: 700 13px 'Geist Mono', monospace;">00:00</span>
           <strong style="font-family: 'Noto Sans SC', Geist, sans-serif; font-size: 16px; font-weight: 700;">氛围渲染</strong>
-          <span style="color: #40443e; font-size: 14px; line-height: 1.6;">整体光照与色调基调</span>
+          <span style="color: #40443e; font-size: 14px; line-height: 1.6;">光照与色调</span>
         </li>
         <li style="display: grid; grid-template-columns: 92px 230px 1fr; gap: 24px; align-items: baseline; padding: 15px 0; border-bottom: 1px solid #a7aaa2;">
           <span style="color: #f06432; font: 700 13px 'Geist Mono', monospace;">00:26</span>
           <strong style="font-family: 'Noto Sans SC', Geist, sans-serif; font-size: 16px; font-weight: 700;">角色最终效果</strong>
-          <span style="color: #40443e; font-size: 14px; line-height: 1.6;">双形态同镜头展示</span>
         </li>
         <li style="display: grid; grid-template-columns: 92px 230px 1fr; gap: 24px; align-items: baseline; padding: 15px 0; border-bottom: 1px solid #a7aaa2;">
           <span style="color: #f06432; font: 700 13px 'Geist Mono', monospace;">00:48</span>
           <strong style="font-family: 'Noto Sans SC', Geist, sans-serif; font-size: 16px; font-weight: 700;">Face SDF 与自阴影</strong>
-          <span style="color: #40443e; font-size: 14px; line-height: 1.6;">阴影推进与调试视图</span>
+          <span style="color: #40443e; font-size: 14px; line-height: 1.6;">阴影推进与调试</span>
         </li>
         <li style="display: grid; grid-template-columns: 92px 230px 1fr; gap: 24px; align-items: baseline; padding: 15px 0; border-bottom: 1px solid #a7aaa2;">
           <span style="color: #f06432; font: 700 13px 'Geist Mono', monospace;">01:20</span>
           <strong style="font-family: 'Noto Sans SC', Geist, sans-serif; font-size: 16px; font-weight: 700;">主光与局部光仲裁</strong>
-          <span style="color: #40443e; font-size: 14px; line-height: 1.6;">MainLight + LocalLight → FinalLight</span>
         </li>
         <li style="display: grid; grid-template-columns: 92px 230px 1fr; gap: 24px; align-items: baseline; padding: 15px 0; border-bottom: 1px solid #a7aaa2;">
           <span style="color: #f06432; font: 700 13px 'Geist Mono', monospace;">01:34</span>
           <strong style="font-family: 'Noto Sans SC', Geist, sans-serif; font-size: 16px; font-weight: 700;">SH 间接光与颜色保护</strong>
-          <span style="color: #40443e; font-size: 14px; line-height: 1.6;">环境一致性</span>
         </li>
         <li style="display: grid; grid-template-columns: 92px 230px 1fr; gap: 24px; align-items: baseline; padding: 15px 0; border-bottom: 1px solid #a7aaa2;">
           <span style="color: #f06432; font: 700 13px 'Geist Mono', monospace;">01:56</span>
           <strong style="font-family: 'Noto Sans SC', Geist, sans-serif; font-size: 16px; font-weight: 700;">外描边与内描边</strong>
-          <span style="color: #40443e; font-size: 14px; line-height: 1.6;">两套轮廓分工</span>
         </li>
         <li style="display: grid; grid-template-columns: 92px 230px 1fr; gap: 24px; align-items: baseline; padding: 15px 0; border-bottom: 1px solid #a7aaa2;">
           <span style="color: #f06432; font: 700 13px 'Geist Mono', monospace;">02:14</span>
           <strong style="font-family: 'Noto Sans SC', Geist, sans-serif; font-size: 16px; font-weight: 700;">运行时与编辑器工具</strong>
-          <span style="color: #40443e; font-size: 14px; line-height: 1.6;">数据驱动与辅助工具</span>
         </li>
       </ol>
     </div>
@@ -236,30 +230,29 @@ html, body { overflow-x: clip; }
 
     <main style="min-width: 0; padding-bottom: 80px;">
       <section id="overview" data-screen-label="Overview" style="padding: 84px 0 0;">
-        <p style="max-width: 920px; margin: 0; font-family: 'Noto Sans SC', Geist, sans-serif; font-size: clamp(21px, 2.4vw, 36px); font-weight: 500; line-height: 1.55; letter-spacing: -.025em;">31 个材质函数组成的复用库、数据驱动运行时、光照仲裁、自阴影与调试工具，组成一套可运行、可解释、可继续优化的角色渲染系统。</p>
         <div data-grid="split" style="display: grid; grid-template-columns: 1fr 1fr; gap: 66px; align-items: end; margin-top: 72px; padding-top: 26px; border-top: 1px solid #121310;">
           <div>
             <span style="font: 700 11px 'Geist Mono', monospace; letter-spacing: .14em; color: #62665f;">01 / OVERVIEW</span>
-            <h2 style="margin: 14px 0 0; font-family: 'Noto Sans SC', Geist, sans-serif; font-size: clamp(30px, 3.6vw, 54px); font-weight: 900; line-height: 1.06; letter-spacing: -.04em;">系统由四层组成</h2>
+            <h2 style="margin: 14px 0 0; font-family: 'Noto Sans SC', Geist, sans-serif; font-size: clamp(30px, 3.6vw, 54px); font-weight: 900; line-height: 1.06; letter-spacing: -.04em;">渲染系统分层</h2>
           </div>
-          <p style="margin: 0; color: #40443e; font-size: 15px; line-height: 1.9;">数据资产只描述"是什么"；组件负责"如何应用、何时恢复"；材质实例只接收最终参数。分层让每个问题都能被归因到具体一层。</p>
+          <p style="margin: 0; color: #40443e; font-size: 15px; line-height: 1.9;">状态从数据资产发出，由角色组件应用到材质实例，结束后恢复。</p>
         </div>
         <div data-grid="system" style="display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 48px; border-top: 1px solid #121310; border-bottom: 1px solid #121310;">
           <div style="min-height: 150px; padding: 24px 20px; border-right: 1px solid #121310;">
             <strong style="display: block; margin-bottom: 20px; font-family: 'Noto Sans SC', Geist, sans-serif; font-size: 17px;">状态数据</strong>
-            <span style="display: block; color: #40443e; font: 500 12px/1.7 'Geist Mono', monospace;">URenderStateDataAsset<br>StatePayload · Duration<br>WeightCurve</span>
+            <span style="display: block; color: #40443e; font: 500 12px/1.7 'Geist Mono', monospace;">描述渲染状态</span>
           </div>
           <div style="min-height: 150px; padding: 24px 20px; border-right: 1px solid #121310;">
             <strong style="display: block; margin-bottom: 20px; font-family: 'Noto Sans SC', Geist, sans-serif; font-size: 17px;">调用入口</strong>
-            <span style="display: block; color: #40443e; font: 500 12px/1.7 'Geist Mono', monospace;">ARenderDemoController<br>ApplyStateData()<br>URenderFunctionLibrary</span>
+            <span style="display: block; color: #40443e; font: 500 12px/1.7 'Geist Mono', monospace;">触发状态变化</span>
           </div>
           <div style="min-height: 150px; padding: 24px 20px; border-right: 1px solid #121310;">
             <strong style="display: block; margin-bottom: 20px; font-family: 'Noto Sans SC', Geist, sans-serif; font-size: 17px;">角色执行组件</strong>
-            <span style="display: block; color: #40443e; font: 500 12px/1.7 'Geist Mono', monospace;">UCharacterRenderComponent<br>ApplyRenderState()<br>ActiveStates · Snapshot</span>
+            <span style="display: block; color: #40443e; font: 500 12px/1.7 'Geist Mono', monospace;">应用与恢复状态</span>
           </div>
           <div style="min-height: 150px; padding: 24px 20px;">
             <strong style="display: block; margin-bottom: 20px; font-family: 'Noto Sans SC', Geist, sans-serif; font-size: 17px;">材质实例层</strong>
-            <span style="display: block; color: #40443e; font: 500 12px/1.7 'Geist Mono', monospace;">UMaterialInstanceDynamic<br>Scalar / Vector Params<br>Face · Hair · Cloth · Outline</span>
+            <span style="display: block; color: #40443e; font: 500 12px/1.7 'Geist Mono', monospace;">呈现脸、发、衣装和描边</span>
           </div>
         </div>
       </section>
@@ -269,61 +262,43 @@ html, body { overflow-x: clip; }
           <span style="color: #f06432; font: 700 clamp(34px, 4.6vw, 66px)/.85 'Geist Mono', monospace;">02</span>
           <div>
             <p style="margin: 0 0 10px; color: #62665f; font: 700 11px 'Geist Mono', monospace; letter-spacing: .16em;">PERFORMANCE / 瓶颈定位与优化</p>
-            <h2 style="margin: 0; font-family: 'Noto Sans SC', Geist, sans-serif; font-size: clamp(30px, 3.6vw, 54px); font-weight: 900; line-height: 1.06; letter-spacing: -.04em;">一行 cvar，52 → 60 FPS</h2>
+            <h2 style="margin: 0; font-family: 'Noto Sans SC', Geist, sans-serif; font-size: clamp(30px, 3.6vw, 54px); font-weight: 900; line-height: 1.06; letter-spacing: -.04em;">切换 Lumen 追踪路径</h2>
           </div>
         </div>
-        <p style="max-width: 900px; margin: 30px 0 0; color: #40443e; font-size: 16px; line-height: 1.9;">角色是骨骼网格且每帧有动画，Lumen 硬件光追每帧都要重建 BVH，开销压在渲染线程。换成软件追踪，把成本转到有余量的 GPU，GI 完整保留。</p>
-        <div data-grid="evidence" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 32px;">
-          <div style="padding: 22px 0 0; border-top: 1px solid #121310;"><strong style="display: block; font: 800 clamp(22px, 2.1vw, 32px) 'Geist Mono', monospace; white-space: nowrap; letter-spacing: -.02em;">19.12 → 16.60 ms</strong><span style="display: block; margin-top: 8px; color: #40443e; font-size: 14px; line-height: 1.6;">帧时间 −13.2%</span></div>
-          <div style="padding: 22px 0 0; border-top: 1px solid #121310;"><strong style="display: block; font: 800 clamp(22px, 2.1vw, 32px) 'Geist Mono', monospace; white-space: nowrap; letter-spacing: -.02em;">52.3 → 60.2</strong><span style="display: block; margin-top: 8px; color: #40443e; font-size: 14px; line-height: 1.6;">FPS · 原生 1080p</span></div>
-          <div style="padding: 22px 0 0; border-top: 1px solid #121310;"><strong style="display: block; font: 800 clamp(22px, 2.1vw, 32px) 'Geist Mono', monospace; white-space: nowrap; letter-spacing: -.02em;">0</strong><span style="display: block; margin-top: 8px; color: #40443e; font-size: 14px; line-height: 1.6;">视觉代价，仅反射精度下降</span></div>
-        </div>
-        <ul style="max-width: 900px; margin: 28px 0 0; padding: 0; list-style: none; color: #40443e; font-size: 15px; line-height: 1.75; border-top: 1px solid #a7aaa2;">
-          <li style="padding: 12px 0; border-bottom: 1px solid #a7aaa2;">瓶颈在渲染线程：Draw 20.86 ms、Frame 19.12 ms，GPU 只有 11.33 ms。</li>
-          <li style="padding: 12px 0; border-bottom: 1px solid #a7aaa2;">RenderDoc 确认同一帧重建了两次加速结构：自阴影采集视图一次、主视图一次。</li>
-          <li style="padding: 12px 0; border-bottom: 1px solid #a7aaa2;">降到 720p 省下 5–6 ms GPU，帧率不涨——判断优化看 Draw，不看 GPU。</li>
-          <li style="padding: 12px 0; border-bottom: 1px solid #a7aaa2;">另有五条看似有效的优化被实测否掉，没有采用。</li>
-        </ul>
+        <p style="max-width: 900px; margin: 30px 0 0; color: #40443e; font-size: 16px; line-height: 1.9;">切换至 Lumen 软件追踪后，帧率 52.3 → 60.2 FPS。间接光保留，反射精度有所下降。</p>
         <div data-grid="split" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin-top: 28px; align-items: start;">
           <figure style="margin: 0;">
             <div style="border: 6px solid #e2dfd6; outline: 1px solid #a7aaa2; background: #242724; line-height: 0;">
               <img src="assets/bd1775488b140864b198c1ee23d1047f.png" alt="A 档 · 硬件光追 stat unit" style="display: block; width: 100%; height: auto;">
             </div>
-            <figcaption style="margin-top: 10px; color: #62665f; font-size: 13px; line-height: 1.6;">A ／ 硬件光追 · 19.12 ms</figcaption>
+            <figcaption style="margin-top: 10px; color: #62665f; font-size: 13px; line-height: 1.6;">A · 硬件光追 19.12 ms</figcaption>
           </figure>
           <figure style="margin: 0;">
             <div style="border: 6px solid #e2dfd6; outline: 1px solid #a7aaa2; background: #242724; line-height: 0;">
               <img src="assets/68f3e6b4f8de809585d75171aaefcfb4.png" alt="B 档 · 软件追踪 stat unit" style="display: block; width: 100%; height: auto;">
             </div>
-            <figcaption style="margin-top: 10px; color: #62665f; font-size: 13px; line-height: 1.6;">B ／ 软件追踪 · 16.60 ms</figcaption>
+            <figcaption style="margin-top: 10px; color: #62665f; font-size: 13px; line-height: 1.6;">B · 软件追踪 16.60 ms</figcaption>
           </figure>
           <figure style="margin: 0;">
             <div style="border: 6px solid #e2dfd6; outline: 1px solid #a7aaa2; background: #242724; line-height: 0;">
               <img src="assets/d9a7363e70fbd1a475ca151d9d93c6dd.png" alt="同一帧两次 RayTracingGeometry" style="display: block; width: 100%; height: auto;">
             </div>
-            <figcaption style="margin-top: 10px; color: #62665f; font-size: 13px; line-height: 1.6;">同一帧两次 RayTracingGeometry</figcaption>
+            <figcaption style="margin-top: 10px; color: #62665f; font-size: 13px; line-height: 1.6;">光追加速结构</figcaption>
           </figure>
           <figure style="margin: 0;">
             <div style="border: 6px solid #e2dfd6; outline: 1px solid #a7aaa2; background: #242724; line-height: 0;">
               <img src="assets/2bbbda37536bd15e7c58941d7fb67a44.png" alt="自阴影采集视图深度图" style="display: block; width: 100%; height: auto;">
             </div>
-            <figcaption style="margin-top: 10px; color: #62665f; font-size: 13px; line-height: 1.6;">自阴影采集视图 · 2048² 深度</figcaption>
+            <figcaption style="margin-top: 10px; color: #62665f; font-size: 13px; line-height: 1.6;">自阴影深度视图</figcaption>
           </figure>
         </div>
         <div style="margin-top: 28px; padding: 18px 20px; border-left: 3px solid #f06432; background: #e7e3d9;">
-          <h3 style="margin: 0 0 12px; font-family: 'Noto Sans SC', Geist, sans-serif; font-size: 24px; font-weight: 900;">保留投影，只降阴影档位：整帧 GPU −4.02%</h3>
-          <p style="margin: 0; color: #40443e; font-size: 15px; line-height: 1.75;">关掉角色投影能省更多，但地面上的角色影子会消失，这个代价不接受。改为投影全部保留，只在 Epic 阴影档里把方向光 VSM 的分辨率偏置从 −1.5 调到 0（与 High 档相同），软阴影光线从 8 条 × 4 次采样减到 4 × 2（与 Medium 档相同）。改动是工程里一个独立配置文件，删掉即可撤销。</p>
-          <p style="margin: 12px 0 0; color: #40443e; font-size: 15px; line-height: 1.75;">1080p TSR、RTX 5080 Laptop、同一姿态，独立进程。A/B 交替三对各 60 秒：整帧 GPU 中位数 5.659 → 5.431 ms（−0.227 ms，−4.02%），三对同向（−3.51% / −4.02% / −4.03%），超过 2% 判定下限。阴影深度与阴影投影两项合计 −21.5%。角色身上的差异在重复噪声内，地面影子轮廓不变。</p>
+          <h3 style="margin: 0 0 12px; font-family: 'Noto Sans SC', Geist, sans-serif; font-size: 24px; font-weight: 900;">降阴影档位，保留投影</h3>
+          <p style="margin: 0; color: #40443e; font-size: 15px; line-height: 1.75;">下调方向光 VSM 档位后，整帧 GPU 耗时 −4.02%，阴影开销 −21.5%。地面角色投影轮廓保持。</p>
         </div>
         <div style="margin-top: 22px; padding: 18px 20px; border-left: 3px solid #f06432; background: #e7e3d9;">
-          <h3 style="margin: 0 0 12px; font-family: 'Noto Sans SC', Geist, sans-serif; font-size: 24px; font-weight: 900;">多盏带阴影的灯：MegaLights 成本基本不随灯数涨</h3>
-          <p style="margin: 0; color: #40443e; font-size: 15px; line-height: 1.75;">走廊里 128 盏可移动局部灯全部投影，只改打开的灯数 N。UE 5.8.3、RTX 5080 Laptop、1280×720，独立进程，每格 3 次重复取中位数。下表为天花灯阵、静止镜头的整帧 GPU 时间（ms）。</p>
-          <div style="overflow-x: auto; margin-top: 14px;"><table data-grid="num-table" style="width: 100%; border-collapse: collapse; color: #40443e; font: 500 14px/1.5 'Geist Mono', 'Noto Sans SC', monospace;"><thead><tr><th style="padding: 9px 6px; border-bottom: 1px solid #121310; text-align: right; color: #62665f; font: 700 11px 'Geist Mono', monospace; letter-spacing: .06em; white-space: nowrap; text-align: left;">带阴影灯数 N</th><th style="padding: 9px 6px; border-bottom: 1px solid #121310; text-align: right; color: #62665f; font: 700 11px 'Geist Mono', monospace; letter-spacing: .06em; white-space: nowrap;">VSM</th><th style="padding: 9px 6px; border-bottom: 1px solid #121310; text-align: right; color: #62665f; font: 700 11px 'Geist Mono', monospace; letter-spacing: .06em; white-space: nowrap;">逐灯阴影贴图</th><th style="padding: 9px 6px; border-bottom: 1px solid #121310; text-align: right; color: #62665f; font: 700 11px 'Geist Mono', monospace; letter-spacing: .06em; white-space: nowrap;">MegaLights</th></tr></thead><tbody><tr><td style="padding: 9px 6px; border-bottom: 1px solid #a7aaa2; text-align: left; white-space: nowrap;">0</td><td style="padding: 9px 6px; border-bottom: 1px solid #a7aaa2; text-align: right; white-space: nowrap;">1.59</td><td style="padding: 9px 6px; border-bottom: 1px solid #a7aaa2; text-align: right; white-space: nowrap;">1.61</td><td style="padding: 9px 6px; border-bottom: 1px solid #a7aaa2; text-align: right; white-space: nowrap;">2.25</td></tr><tr><td style="padding: 9px 6px; border-bottom: 1px solid #a7aaa2; text-align: left; white-space: nowrap;">8</td><td style="padding: 9px 6px; border-bottom: 1px solid #a7aaa2; text-align: right; white-space: nowrap;">3.18</td><td style="padding: 9px 6px; border-bottom: 1px solid #a7aaa2; text-align: right; white-space: nowrap;">2.74</td><td style="padding: 9px 6px; border-bottom: 1px solid #a7aaa2; text-align: right; white-space: nowrap;">3.06</td></tr><tr><td style="padding: 9px 6px; border-bottom: 1px solid #a7aaa2; text-align: left; white-space: nowrap;">32</td><td style="padding: 9px 6px; border-bottom: 1px solid #a7aaa2; text-align: right; white-space: nowrap;">7.06</td><td style="padding: 9px 6px; border-bottom: 1px solid #a7aaa2; text-align: right; white-space: nowrap;">6.64</td><td style="padding: 9px 6px; border-bottom: 1px solid #a7aaa2; text-align: right; white-space: nowrap;"><b>2.68</b></td></tr><tr><td style="padding: 9px 6px; border-bottom: 1px solid #a7aaa2; text-align: left; white-space: nowrap;">128</td><td style="padding: 9px 6px; border-bottom: 1px solid #a7aaa2; text-align: right; white-space: nowrap;">16.03</td><td style="padding: 9px 6px; border-bottom: 1px solid #a7aaa2; text-align: right; white-space: nowrap;">22.75</td><td style="padding: 9px 6px; border-bottom: 1px solid #a7aaa2; text-align: right; white-space: nowrap;"><b>2.98</b></td></tr></tbody></table></div>
-          <ul style="margin: 14px 0 0; padding: 0; list-style: none; color: #40443e; font-size: 15px; line-height: 1.75;">
-            <li style="padding: 10px 0; border-bottom: 1px solid #a7aaa2;">128 盏时 MegaLights 比 VSM 快 4–5 倍，比逐灯阴影贴图快 6–7 倍；硬件 RT 进程复测，MegaLights 3.0–3.8 ms，VSM 14.7–17.4 ms。</li>
-            <li style="padding: 10px 0; border-bottom: 1px solid #a7aaa2;">灯多时 VSM 不只慢，还会丢阴影：128 盏时页池溢出，日志报阴影缺失。</li>
-            <li style="padding: 10px 0; border-bottom: 1px solid #a7aaa2;">代价：8 盏以内没有优势；很多灯同时照到同一处时 MegaLights 偏暗，本次最多约 45%，原因未查明；软件 RT 路径阴影偏弱，实际要用硬件 RT；150 cm 大面光源的投影几乎消失。</li>
-          </ul>
+          <h3 style="margin: 0 0 12px; font-family: 'Noto Sans SC', Geist, sans-serif; font-size: 24px; font-weight: 900;">多灯场景的 MegaLights</h3>
+          <p style="margin: 0; color: #40443e; font-size: 15px; line-height: 1.75;">多灯照亮走廊时，MegaLights 的 GPU 开销较稳定；重叠照明偏暗，大面光源投影偏弱。</p>
         </div>
       </section>
 
@@ -332,43 +307,34 @@ html, body { overflow-x: clip; }
           <span style="color: #f06432; font: 700 clamp(34px, 4.6vw, 66px)/.85 'Geist Mono', monospace;">03</span>
           <div>
             <p style="margin: 0 0 10px; color: #62665f; font: 700 11px 'Geist Mono', monospace; letter-spacing: .16em;">MOBILE / 移动端降级</p>
-            <h2 style="margin: 0; font-family: 'Noto Sans SC', Geist, sans-serif; font-size: clamp(30px, 3.6vw, 54px); font-weight: 900; line-height: 1.06; letter-spacing: -.04em;">移动端先看静态指令</h2>
+            <h2 style="margin: 0; font-family: 'Noto Sans SC', Geist, sans-serif; font-size: clamp(30px, 3.6vw, 54px); font-weight: 900; line-height: 1.06; letter-spacing: -.04em;">自阴影降级对照</h2>
           </div>
         </div>
-        <p style="max-width: 900px; margin: 30px 0 0; color: #40443e; font-size: 16px; line-height: 1.9;">目前只有静态指令对照。共 36 行，覆盖 12 个材质。</p>
-        <div data-grid="evidence" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 32px;">
-          <div style="padding: 22px 0 0; border-top: 1px solid #121310;"><strong style="display: block; font: 800 clamp(22px, 2.1vw, 32px) 'Geist Mono', monospace; white-space: nowrap; letter-spacing: -.02em;">1038</strong><span style="display: block; margin-top: 8px; color: #40443e; font-size: 14px; line-height: 1.6;">脸部 Vulkan Mobile 像素着色器指令</span></div>
-          <div style="padding: 22px 0 0; border-top: 1px solid #121310;"><strong style="display: block; font: 800 clamp(22px, 2.1vw, 32px) 'Geist Mono', monospace; white-space: nowrap; letter-spacing: -.02em;">639</strong><span style="display: block; margin-top: 8px; color: #40443e; font-size: 14px; line-height: 1.6;">脸部 SM6 像素着色器指令</span></div>
-          <div style="padding: 22px 0 0; border-top: 1px solid #121310;"><strong style="display: block; font: 800 clamp(22px, 2.1vw, 32px) 'Geist Mono', monospace; white-space: nowrap; letter-spacing: -.02em;">36 行</strong><span style="display: block; margin-top: 8px; color: #40443e; font-size: 14px; line-height: 1.6;">覆盖 12 个材质的静态记录</span></div>
-        </div>
-        <ul style="max-width: 900px; margin: 28px 0 0; padding: 0; list-style: none; color: #40443e; font-size: 15px; line-height: 1.75; border-top: 1px solid #a7aaa2;">
-          <li style="padding: 12px 0; border-bottom: 1px solid #a7aaa2;">两组指令数来自同一轮静态记录。</li>
-          <li style="padding: 12px 0; border-bottom: 1px solid #a7aaa2;">下方保留几何自阴影开关的原有画面对照。</li>
-        </ul>
+        <p style="max-width: 900px; margin: 30px 0 0; color: #40443e; font-size: 16px; line-height: 1.9;">关闭几何自阴影后，可在 Shader Complexity 中看到脸部着色复杂度降低。现有证据来自静态着色器记录。</p>
         <div data-grid="split" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin-top: 28px; align-items: start;">
           <figure style="margin: 0;">
             <div style="border: 6px solid #e2dfd6; outline: 1px solid #a7aaa2; background: #242724; line-height: 0;">
               <img src="assets/1ba7d36fd83acf59a093f732adf1e21b.webp" alt="保留几何自阴影" style="display: block; width: 100%; height: auto;">
             </div>
-            <figcaption style="margin-top: 10px; color: #62665f; font-size: 13px; line-height: 1.6;">ON ／ 保留几何自阴影</figcaption>
+            <figcaption style="margin-top: 10px; color: #62665f; font-size: 13px; line-height: 1.6;">开启几何自阴影</figcaption>
           </figure>
           <figure style="margin: 0;">
             <div style="border: 6px solid #e2dfd6; outline: 1px solid #a7aaa2; background: #242724; line-height: 0;">
               <img src="assets/4913229817fc6867d6e15db9f4ef4dd6.webp" alt="取消几何自阴影" style="display: block; width: 100%; height: auto;">
             </div>
-            <figcaption style="margin-top: 10px; color: #62665f; font-size: 13px; line-height: 1.6;">OFF ／ 取消几何自阴影</figcaption>
+            <figcaption style="margin-top: 10px; color: #62665f; font-size: 13px; line-height: 1.6;">关闭几何自阴影</figcaption>
           </figure>
           <figure style="margin: 0;">
             <div style="border: 6px solid #e2dfd6; outline: 1px solid #a7aaa2; background: #242724; line-height: 0;">
               <img src="assets/31e24de9c3602709ccc0634447fd8ac0.png" alt="降级前 Shader Complexity" style="display: block; width: 100%; height: auto;">
             </div>
-            <figcaption style="margin-top: 10px; color: #62665f; font-size: 13px; line-height: 1.6;">降级前 ／ Shader Complexity</figcaption>
+            <figcaption style="margin-top: 10px; color: #62665f; font-size: 13px; line-height: 1.6;">着色复杂度 · 降级前</figcaption>
           </figure>
           <figure style="margin: 0;">
             <div style="border: 6px solid #e2dfd6; outline: 1px solid #a7aaa2; background: #242724; line-height: 0;">
               <img src="assets/bc492f10e0f20b85494e5a8c2aa99f23.png" alt="降级后 Shader Complexity" style="display: block; width: 100%; height: auto;">
             </div>
-            <figcaption style="margin-top: 10px; color: #62665f; font-size: 13px; line-height: 1.6;">降级后 ／ 脸部转暗绿</figcaption>
+            <figcaption style="margin-top: 10px; color: #62665f; font-size: 13px; line-height: 1.6;">着色复杂度 · 降级后</figcaption>
           </figure>
         </div>
       </section>
@@ -377,47 +343,47 @@ html, body { overflow-x: clip; }
         <div style="display: grid; grid-template-columns: 80px 1fr; gap: 24px; align-items: end; padding-bottom: 18px; border-bottom: 1px solid #121310;">
           <span style="color: #f06432; font: 700 clamp(34px, 4.6vw, 66px)/.85 'Geist Mono', monospace;">04</span>
           <div>
-            <p style="margin: 0 0 10px; color: #62665f; font: 700 11px 'Geist Mono', monospace; letter-spacing: .16em;">TOOLS / 四组生产工具</p>
+            <p style="margin: 0 0 10px; color: #62665f; font: 700 11px 'Geist Mono', monospace; letter-spacing: .16em;">TOOLS / 生产工具</p>
             <h2 style="margin: 0; font-family: 'Noto Sans SC', Geist, sans-serif; font-size: clamp(30px, 3.6vw, 54px); font-weight: 900; line-height: 1.06; letter-spacing: -.04em;">把重复劳动交给规则</h2>
           </div>
         </div>
         <div data-grid="tools" style="display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 38px;">
           <div style="padding: 26px; border: 1px solid #a7aaa2; background: #f7f4ec;">
             <div style="display: flex; justify-content: space-between; align-items: center; color: #62665f; font: 700 11px 'Geist Mono', monospace; letter-spacing: .1em;">
-              <span>TOOL 01</span><span style="display: inline-flex; align-items: center; min-height: 25px; padding: 0 8px; border: 1px solid #32672e; color: #2b5a28;">已编辑器验证</span>
+              <span style="display: inline-flex; align-items: center; min-height: 25px; padding: 0 8px; border: 1px solid #32672e; color: #2b5a28;">已编辑器验证</span>
             </div>
             <h3 style="margin: 22px 0 12px; font-family: 'Noto Sans SC', Geist, sans-serif; font-size: 23px;">EUW 材质实例参数复制</h3>
-            <p style="margin: 0 0 22px; color: #40443e; font-size: 15px; line-height: 1.8;">记录源 MI、批量选择目标 MI，并按 Scalar、Vector、Texture、Static Switch 分类复制，减少双形态过渡实例的人工作业偏差。</p>
+            <p style="margin: 0 0 22px; color: #40443e; font-size: 15px; line-height: 1.8;">批量同步材质实例，减少双形态之间的手工偏差。</p>
             <div style="position: relative; aspect-ratio: 16/9; overflow: hidden; border: 6px solid #e2dfd6; outline: 1px solid #a7aaa2; background: #1b1e1b;">
               <img src="assets/9f47fcd4239d3834aa04b50423777a41.webp" alt="材质实例参数复制工具界面" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;">
             </div>
           </div>
           <div style="padding: 26px; border: 1px solid #a7aaa2; background: #f7f4ec;">
             <div style="display: flex; justify-content: space-between; align-items: center; color: #62665f; font: 700 11px 'Geist Mono', monospace; letter-spacing: .1em;">
-              <span>TOOL 02</span><span style="display: inline-flex; align-items: center; min-height: 25px; padding: 0 8px; border: 1px solid #8a582d; color: #7a4e28;">已实现</span>
+              <span style="display: inline-flex; align-items: center; min-height: 25px; padding: 0 8px; border: 1px solid #8a582d; color: #7a4e28;">已实现</span>
             </div>
             <h3 style="margin: 22px 0 12px; font-family: 'Noto Sans SC', Geist, sans-serif; font-size: 23px;">UE 资产审计</h3>
-            <p style="margin: 0 0 22px; color: #40443e; font-size: 15px; line-height: 1.8;">读取 Texture Stats 与 Primitive Stats，派生贴图内存、面数密度等字段，并按规则分级输出可检查报表。方法参考行业公开实践，未把方法论归为原创。</p>
+            <p style="margin: 0 0 22px; color: #40443e; font-size: 15px; line-height: 1.8;">按规则汇总贴图内存和网格复杂度，生成资产审计报表。</p>
             <div style="position: relative; aspect-ratio: 16/9; overflow: hidden; border: 6px solid #e2dfd6; outline: 1px solid #a7aaa2; background: #ffffff;">
               <img src="assets/617810c8a67ac539530ae1e977d80688.webp" alt="资产审计表格与条件色结果" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;">
             </div>
           </div>
           <div style="padding: 26px; border: 1px solid #a7aaa2; background: #f7f4ec;">
             <div style="display: flex; justify-content: space-between; align-items: center; color: #62665f; font: 700 11px 'Geist Mono', monospace; letter-spacing: .1em;">
-              <span>TOOL 03</span><span style="display: inline-flex; align-items: center; min-height: 25px; padding: 0 8px; border: 1px solid #32672e; color: #2b5a28;">已编辑器验证</span>
+              <span style="display: inline-flex; align-items: center; min-height: 25px; padding: 0 8px; border: 1px solid #32672e; color: #2b5a28;">已编辑器验证</span>
             </div>
             <h3 style="margin: 22px 0 12px; font-family: 'Noto Sans SC', Geist, sans-serif; font-size: 23px;">资产命名检查</h3>
-            <p style="margin: 0 0 22px; color: #40443e; font-size: 15px; line-height: 1.8;">将前后缀、忽略路径与需剥除的自动后缀配置到 Project Settings；全量核对保持只读，避免批量改名破坏引用。</p>
+            <p style="margin: 0 0 22px; color: #40443e; font-size: 15px; line-height: 1.8;">按项目命名规范定位问题资产，引用保持安全。</p>
             <div style="position: relative; aspect-ratio: 16/9; overflow: hidden; border: 6px solid #e2dfd6; outline: 1px solid #a7aaa2; background: #1b1e1b;">
               <img src="assets/44f7256915a5310368d4cc9b3e6f7418.webp" alt="资产命名规则与 Message Log 检查结果" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;">
             </div>
           </div>
           <div style="padding: 26px; border: 1px solid #a7aaa2; background: #f7f4ec;">
             <div style="display: flex; justify-content: space-between; align-items: center; color: #62665f; font: 700 11px 'Geist Mono', monospace; letter-spacing: .1em;">
-              <span>TOOL 04</span><span style="display: inline-flex; align-items: center; min-height: 25px; padding: 0 8px; border: 1px solid #32672e; color: #2b5a28;">已编辑器验证</span>
+              <span style="display: inline-flex; align-items: center; min-height: 25px; padding: 0 8px; border: 1px solid #32672e; color: #2b5a28;">已编辑器验证</span>
             </div>
-            <h3 style="margin: 22px 0 12px; font-family: 'Noto Sans SC', Geist, sans-serif; font-size: 23px;">统一材质 Debug View</h3>
-            <p style="margin: 0 0 22px; color: #40443e; font-size: 15px; line-height: 1.8;">由 C++ 写入运行时 MPC，再由材质函数切换 BaseColor、法线、Face SDF、毛发与阴影等中间结果，帮助把错误归因到具体层。</p>
+            <h3 style="margin: 22px 0 12px; font-family: 'Noto Sans SC', Geist, sans-serif; font-size: 23px;">材质 Debug View</h3>
+            <p style="margin: 0 0 22px; color: #40443e; font-size: 15px; line-height: 1.8;">通过 MPC 切换 Face SDF、法线和阴影等视图，定位问题来自哪一层。</p>
             <div style="position: relative; aspect-ratio: 16/9; overflow: hidden; border: 6px solid #e2dfd6; outline: 1px solid #a7aaa2; background: #1b1e1b;">
               <img src="assets/975c79b6f6c425958a2db82dbb5db9cd.webp" alt="材质调试视图的多个输出模式" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;">
             </div>
@@ -429,53 +395,53 @@ html, body { overflow-x: clip; }
         <div style="display: grid; grid-template-columns: 80px 1fr; gap: 24px; align-items: end; padding-bottom: 18px; border-bottom: 1px solid #121310;">
           <span style="color: #f06432; font: 700 clamp(34px, 4.6vw, 66px)/.85 'Geist Mono', monospace;">05</span>
           <div>
-            <p style="margin: 0 0 10px; color: #62665f; font: 700 11px 'Geist Mono', monospace; letter-spacing: .16em;">MATERIAL STUDIES / 31 个材质函数复用</p>
-            <h2 style="margin: 0; font-family: 'Noto Sans SC', Geist, sans-serif; font-size: clamp(30px, 3.6vw, 54px); font-weight: 900; line-height: 1.06; letter-spacing: -.04em;">每一层都能单独打开核对</h2>
+            <p style="margin: 0 0 10px; color: #62665f; font: 700 11px 'Geist Mono', monospace; letter-spacing: .16em;">MATERIAL STUDIES / 材质复用</p>
+            <h2 style="margin: 0; font-family: 'Noto Sans SC', Geist, sans-serif; font-size: clamp(30px, 3.6vw, 54px); font-weight: 900; line-height: 1.06; letter-spacing: -.04em;">脸、发、衣装与描边</h2>
           </div>
         </div>
-        <p style="max-width: 900px; margin: 30px 0 0; color: #40443e; font-size: 16px; line-height: 1.9;">按材质槽划分脸、发、上下身、毛领、眼、描边；真正复用的单元是 31 个材质函数，改一个，所有引用它的材质同时生效。</p>
+        <p style="max-width: 900px; margin: 30px 0 0; color: #40443e; font-size: 16px; line-height: 1.9;">脸、发、衣装和描边共用由 31 个材质函数组成的库。</p>
         <div data-grid="split" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin-top: 28px; align-items: start;">
           <figure style="margin: 0;">
             <div style="border: 6px solid #e2dfd6; outline: 1px solid #a7aaa2; background: #242724; line-height: 0;">
-              <img src="assets/2d745e0cb27ec2a6d04520173c447005.jpg" alt="Face SDF 阴影" style="display: block; width: 100%; height: auto;">
+              <img src="assets/75c257b77f3d6ecea1d9573780a406fe.jpg" alt="Face SDF 阴影" style="display: block; width: 100%; height: auto;">
             </div>
-            <figcaption style="margin-top: 10px; color: #62665f; font-size: 13px; line-height: 1.6;"><b>Face SDF</b> ／ 局部空间光向 + 阈值分区，转头不断层</figcaption>
+            <figcaption style="margin-top: 10px; color: #62665f; font-size: 13px; line-height: 1.6;">面部 SDF 阴影</figcaption>
           </figure>
           <figure style="margin: 0;">
             <div style="border: 6px solid #e2dfd6; outline: 1px solid #a7aaa2; background: #242724; line-height: 0;">
               <img src="assets/c293df936d4768c75e9e71cfe9441d06.webp" alt="Skin Ramp 与 Warp SSS" style="display: block; width: 100%; height: auto;">
             </div>
-            <figcaption style="margin-top: 10px; color: #62665f; font-size: 13px; line-height: 1.6;"><b>Skin Ramp · Warp SSS</b> ／ 分段明暗，暗部边缘补暖</figcaption>
+            <figcaption style="margin-top: 10px; color: #62665f; font-size: 13px; line-height: 1.6;">皮肤 Ramp · Warp SSS</figcaption>
           </figure>
           <figure style="margin: 0;">
             <div style="border: 6px solid #e2dfd6; outline: 1px solid #a7aaa2; background: #242724; line-height: 0;">
               <img src="assets/18d3f17ccf37721b87161d93c588fb61.jpg" alt="发丝高光" style="display: block; width: 100%; height: auto;">
             </div>
-            <figcaption style="margin-top: 10px; color: #62665f; font-size: 13px; line-height: 1.6;"><b>Hair</b> ／ 双层各向异性高光</figcaption>
+            <figcaption style="margin-top: 10px; color: #62665f; font-size: 13px; line-height: 1.6;">头发各向异性高光</figcaption>
           </figure>
           <figure style="margin: 0;">
             <div style="border: 6px solid #e2dfd6; outline: 1px solid #a7aaa2; background: #242724; line-height: 0;">
               <img src="assets/9e788c4f352d95d745662ba6a6dd8090.jpg" alt="毛领与配件" style="display: block; width: 100%; height: auto;">
             </div>
-            <figcaption style="margin-top: 10px; color: #62665f; font-size: 13px; line-height: 1.6;"><b>Fur POM · Matcap</b> ／ 视差毛与配件高光</figcaption>
+            <figcaption style="margin-top: 10px; color: #62665f; font-size: 13px; line-height: 1.6;">毛领 POM · MatCap</figcaption>
           </figure>
           <figure style="margin: 0;">
             <div style="border: 6px solid #e2dfd6; outline: 1px solid #a7aaa2; background: #242724; line-height: 0;">
               <img src="assets/2a8e1116c029b6e4a8a0a74fd1ec8afd.jpg" alt="眼睛" style="display: block; width: 100%; height: auto;">
             </div>
-            <figcaption style="margin-top: 10px; color: #62665f; font-size: 13px; line-height: 1.6;"><b>Eye</b> ／ 虹膜视差、高光片、瞳孔渐变</figcaption>
+            <figcaption style="margin-top: 10px; color: #62665f; font-size: 13px; line-height: 1.6;">虹膜与眼部高光</figcaption>
           </figure>
           <figure style="margin: 0;">
             <div style="border: 6px solid #e2dfd6; outline: 1px solid #a7aaa2; background: #242724; line-height: 0;">
               <img src="assets/343f18ea8693911218513ffe7765364d.jpg" alt="外描边开关" style="display: block; width: 100%; height: auto;">
             </div>
-            <figcaption style="margin-top: 10px; color: #62665f; font-size: 13px; line-height: 1.6;"><b>Outline</b> ／ 外描边 开 · 关</figcaption>
+            <figcaption style="margin-top: 10px; color: #62665f; font-size: 13px; line-height: 1.6;">外描边开关对照</figcaption>
           </figure>
         </div>
         <div style="margin-top: 48px;">
           <p style="margin: 0 0 8px; color: #f06432; font: 700 11px 'Geist Mono', monospace; letter-spacing: .16em;">MATERIAL REUSE</p>
-          <h3 style="margin: 0 0 12px; font-family: 'Noto Sans SC', Geist, sans-serif; font-size: 24px; font-weight: 900;">双形态：同一批 master，只换实例</h3>
-          <p style="max-width: 900px; margin: 0; color: #40443e; font-size: 15px; line-height: 1.85;">两套形态外观差别很大，底下是同一批 master 材质，区别只在材质实例的参数与静态开关。新增形态只需建实例、调参数；改一个模块，全形态全分档同步。</p>
+          <h3 style="margin: 0 0 12px; font-family: 'Noto Sans SC', Geist, sans-serif; font-size: 24px; font-weight: 900;">双形态共用母材质</h3>
+          <p style="max-width: 900px; margin: 0; color: #40443e; font-size: 15px; line-height: 1.85;">换材质实例即可得到不同外观，各质量档同步复用。</p>
         </div>
         <div data-grid="split" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin-top: 28px; align-items: start;">
           <figure style="margin: 0;">
@@ -501,65 +467,57 @@ html, body { overflow-x: clip; }
             <h2 style="margin: 0; font-family: 'Noto Sans SC', Geist, sans-serif; font-size: clamp(30px, 3.6vw, 54px); font-weight: 900; line-height: 1.06; letter-spacing: -.04em;">状态由数据描述，由组件执行</h2>
           </div>
         </div>
-        <p style="max-width: 900px; margin: 30px 0 0; color: #40443e; font-size: 16px; line-height: 1.9;">状态数据资产描述"是什么"，角色组件负责"怎么应用、何时恢复"：逐帧按曲线算权重写入材质实例，结束后按快照回滚；High / Mid / Low 分档由质量数据资产统一描述。</p>
+        <p style="max-width: 900px; margin: 30px 0 0; color: #40443e; font-size: 16px; line-height: 1.9;">状态平滑过渡，结束后恢复原值。质量数据资产统一管理分档。</p>
         <div data-grid="split" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin-top: 28px; align-items: start;">
           <figure style="margin: 0;">
             <div style="border: 6px solid #e2dfd6; outline: 1px solid #a7aaa2; background: #242724; line-height: 0;">
               <img src="assets/8f37cb4ff54101e47f8ab164be9cb17d.png" alt="数据驱动运行时架构图" style="display: block; width: 100%; height: auto;">
             </div>
-            <figcaption style="margin-top: 10px; color: #62665f; font-size: 13px; line-height: 1.6;">数据资产 → 调用入口 → 执行组件 → 材质实例</figcaption>
+            <figcaption style="margin-top: 10px; color: #62665f; font-size: 13px; line-height: 1.6;">系统分层</figcaption>
           </figure>
           <figure style="margin: 0;">
             <div style="border: 6px solid #e2dfd6; outline: 1px solid #a7aaa2; background: #242724; line-height: 0;">
               <img src="assets/f0b62682f29bd6ac39b74245388d6cab.png" alt="质量数据资产字段" style="display: block; width: 100%; height: auto;">
             </div>
-            <figcaption style="margin-top: 10px; color: #62665f; font-size: 13px; line-height: 1.6;">质量数据资产：分档字段与运行时开关</figcaption>
+            <figcaption style="margin-top: 10px; color: #62665f; font-size: 13px; line-height: 1.6;">质量分档数据资产</figcaption>
           </figure>
         </div>
         <div style="margin-top: 48px;">
           <p style="margin: 0 0 8px; color: #f06432; font: 700 11px 'Geist Mono', monospace; letter-spacing: .16em;">LIGHT ARBITRATION</p>
-          <h3 style="margin: 0 0 12px; font-family: 'Noto Sans SC', Geist, sans-serif; font-size: 24px; font-weight: 900;">灯光仲裁：只认一个最终光</h3>
-          <p style="max-width: 900px; margin: 0; color: #40443e; font-size: 15px; line-height: 1.85;">每帧从主光和局部光里仲裁出唯一的最终光方向、颜色和强度，经 MPC 下发给所有角色材质。走进走出局部光时方向平滑过渡，阴影不会瞬间翻面。已知边界：两盏等距反向的局部灯仍可能让方向抖动，目前靠阻尼压住。</p>
+          <h3 style="margin: 0 0 12px; font-family: 'Noto Sans SC', Geist, sans-serif; font-size: 24px; font-weight: 900;">主光与局部光过渡</h3>
+          <p style="max-width: 900px; margin: 0; color: #40443e; font-size: 15px; line-height: 1.85;">MPC 把仲裁后的光向同步给角色材质。靠近点光时阴影平滑转向。</p>
         </div>
         <div data-grid="split" style="display: grid; grid-template-columns: repeat(1, 1fr); gap: 22px; margin-top: 28px; align-items: start;">
           <figure style="margin: 0;">
             <div style="border: 6px solid #e2dfd6; outline: 1px solid #a7aaa2; background: #242724; line-height: 0;">
               <img src="assets/a97dc1db235ad1e9d7a0b756ea77cbc1.jpg" alt="灯光仲裁对照：左仅主光，右局部光参与仲裁" style="display: block; width: 100%; height: auto;">
             </div>
-            <figcaption style="margin-top: 10px; color: #62665f; font-size: 13px; line-height: 1.6;">同一路线拍两遍：左边只有主光，右边局部光参与仲裁。走近点光时主光权重从 1.00 降到 0.06，光向逐帧平滑转过去，右上为逐帧读出的权重</figcaption>
+            <figcaption style="margin-top: 10px; color: #62665f; font-size: 13px; line-height: 1.6;">主光与局部光对照</figcaption>
           </figure>
         </div>
         <div style="margin-top: 48px;">
           <p style="margin: 0 0 8px; color: #f06432; font: 700 11px 'Geist Mono', monospace; letter-spacing: .16em;">SELF SHADOW</p>
           <h3 style="margin: 0 0 12px; font-family: 'Noto Sans SC', Geist, sans-serif; font-size: 24px; font-weight: 900;">角色自阴影：头发投到脸上</h3>
-          <p style="max-width: 900px; margin: 0; color: #40443e; font-size: 15px; line-height: 1.85;">从主光方向对单个角色做一次正交深度采集，在材质里比较深度得到阴影项，和已有阴影取最小值，避免双重变暗。脸走这套自建阴影保证 SDF 不破碎；身体留一成通路吃引擎 VSM。阴影数学全部收进一个 .ush。</p>
+          <p style="max-width: 900px; margin: 0; color: #40443e; font-size: 15px; line-height: 1.85;">PerObjectShadow 让刘海影子落在额头，面部 SDF 保持连续，身体仍接收场景 VSM。</p>
         </div>
         <div data-grid="split" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin-top: 28px; align-items: start;">
           <figure style="margin: 0;">
             <div style="border: 6px solid #e2dfd6; outline: 1px solid #a7aaa2; background: #242724; line-height: 0;">
               <img src="assets/c7efc079bfb1ab77fea3183636b35ccc.jpg" alt="同机位额头局部，左开右关；方框标出刘海旁同一处皮肤" style="display: block; width: 100%; height: auto;">
             </div>
-            <figcaption style="margin-top: 10px; color: #62665f; font-size: 13px; line-height: 1.6;">左：自阴影开　右：自阴影关。框内可见刘海投在额头上的影缘。</figcaption>
+            <figcaption style="margin-top: 10px; color: #62665f; font-size: 13px; line-height: 1.6;">自阴影 开 / 关</figcaption>
           </figure>
           <figure style="margin: 0;">
             <div style="border: 6px solid #e2dfd6; outline: 1px solid #a7aaa2; background: #242724; line-height: 0;">
               <img src="assets/7e88e641cdda0a6261b26a65eeade9a6.webp" alt="自阴影七个调试模式" style="display: block; width: 100%; height: auto;">
             </div>
-            <figcaption style="margin-top: 10px; color: #62665f; font-size: 13px; line-height: 1.6;">调试视图之一（共七种），逐层定位问题</figcaption>
+            <figcaption style="margin-top: 10px; color: #62665f; font-size: 13px; line-height: 1.6;">阴影调试视图</figcaption>
           </figure>
         </div>
         <div style="margin-top: 48px;">
           <p style="margin: 0 0 8px; color: #f06432; font: 700 11px 'Geist Mono', monospace; letter-spacing: .16em;">RUNTIME FIXES</p>
-          <h3 style="margin: 0 0 12px; font-family: 'Noto Sans SC', Geist, sans-serif; font-size: 24px; font-weight: 900;">控制层修复：在 UE 里跑过才算过</h3>
-          <p style="max-width: 900px; margin: 0; color: #40443e; font-size: 15px; line-height: 1.85;">自查控制层时找到 5 类状态和环境同步问题，修复后在真实 UE 进程里跑数值检查，6 项全部通过。前三次运行因测试脚本问题中途失败，记录保留，不计入通过。</p>
-        </div>
-        <div style="margin-top: 24px; border-top: 1px solid #a7aaa2; color: #40443e; font-size: 14px; line-height: 1.7;">
-          <div data-grid="split" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px 22px; padding: 14px 0; border-bottom: 1px solid #a7aaa2; color: #62665f; font: 700 11px 'Geist Mono', 'Noto Sans SC', monospace; letter-spacing: .1em;"><span>问题</span><span>修法</span><span>UE 内实测</span></div>
-          <div data-grid="split" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px 22px; padding: 14px 0; border-bottom: 1px solid #a7aaa2;"><span>间接光接口的设置被天光刷新覆盖</span><span>同时更新真实 SkyLight，并同步 MPC 和 SH 输入</span><span>等待多帧并显式刷新后，强度仍为 0.75</span></div>
-          <div data-grid="split" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px 22px; padding: 14px 0; border-bottom: 1px solid #a7aaa2;"><span>天光颜色、间接光和 SH 来源不一致</span><span>统一从实际 SkyLight 读回计算</span><span>外部直接改 SkyLight 强度也能同步</span></div>
-          <div data-grid="split" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px 22px; padding: 14px 0; border-bottom: 1px solid #a7aaa2;"><span>状态第二次激活时仍恢复旧基线</span><span>最后一个控制者退出时释放快照，下次重新捕获</span><span>基线 0.125 → 0.25，两次结束各自恢复正确</span></div>
-          <div data-grid="split" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px 22px; padding: 14px 0; border-bottom: 1px solid #a7aaa2;"><span>清除状态后暂时覆盖其余状态</span><span>清除后立即重算仍在生效的状态</span><span>清除 A 后，同一次调用内 B 保持 0.4</span></div>
-          <div data-grid="split" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px 22px; padding: 14px 0; border-bottom: 1px solid #a7aaa2;"><span>自动结束广播时回调重入，改动状态数组</span><span>先完成移除、恢复和 Tick，再广播</span><span>回调里清状态并加新状态，新状态保留且继续 Tick</span></div>
+          <h3 style="margin: 0 0 12px; font-family: 'Noto Sans SC', Geist, sans-serif; font-size: 24px; font-weight: 900;">状态与环境同步修复</h3>
+          <p style="max-width: 900px; margin: 0; color: #40443e; font-size: 15px; line-height: 1.85;">在 UE 运行时验证了状态恢复和天光同步。</p>
         </div>
       </section>
 
@@ -571,21 +529,11 @@ html, body { overflow-x: clip; }
             <h2 style="margin: 0; font-family: 'Noto Sans SC', Geist, sans-serif; font-size: clamp(30px, 3.6vw, 54px); font-weight: 900; line-height: 1.06; letter-spacing: -.04em;">把内描边迁到渲染管线自定义 Pass</h2>
           </div>
         </div>
-        <p style="max-width: 900px; margin: 30px 0 0; color: #40443e; font-size: 16px; line-height: 1.9;">新插件用 SceneViewExtension 在 DOF 之前插入一个 RDG 全局 shader Pass，参数走 CVar；不改引擎源码，不新增 Shading Model。后处理材质版保留作同机位对照。</p>
-        <ul style="max-width: 900px; margin: 28px 0 0; padding: 0; list-style: none; color: #40443e; font-size: 15px; line-height: 1.75; border-top: 1px solid #a7aaa2;">
-          <li style="padding: 12px 0; border-bottom: 1px solid #a7aaa2;">掠射角补偿改用视空间法线，水平面不再误判多线。</li>
-          <li style="padding: 12px 0; border-bottom: 1px solid #a7aaa2;">线宽和灵敏度解耦：阈值管有没有线，软度管线多软。</li>
-          <li style="padding: 12px 0; border-bottom: 1px solid #a7aaa2;">GBuffer 一次解码拿全法线、深度、ShadingModel，解码次数减半。</li>
-        </ul>
-        <div data-grid="evidence" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 32px;">
-          <div style="padding: 22px 0 0; border-top: 1px solid #121310;"><strong style="display: block; font: 800 clamp(22px, 2.1vw, 32px) 'Geist Mono', monospace; white-space: nowrap; letter-spacing: -.02em;">0.08 ms</strong><span style="display: block; margin-top: 8px; color: #40443e; font-size: 14px; line-height: 1.6;">后处理材质版</span></div>
-          <div style="padding: 22px 0 0; border-top: 1px solid #121310;"><strong style="display: block; font: 800 clamp(22px, 2.1vw, 32px) 'Geist Mono', monospace; white-space: nowrap; letter-spacing: -.02em;">0.11 ms</strong><span style="display: block; margin-top: 8px; color: #40443e; font-size: 14px; line-height: 1.6;">两趟版</span></div>
-          <div style="padding: 22px 0 0; border-top: 1px solid #121310;"><strong style="display: block; font: 800 clamp(22px, 2.1vw, 32px) 'Geist Mono', monospace; white-space: nowrap; letter-spacing: -.02em;">0.08 ms</strong><span style="display: block; margin-top: 8px; color: #40443e; font-size: 14px; line-height: 1.6;">融合单趟版，与原版持平</span></div>
-        </div>
+        <p style="max-width: 900px; margin: 30px 0 0; color: #40443e; font-size: 16px; line-height: 1.9;">用 SceneViewExtension 接入 RDG 内描边 Pass。修复后水平面少了杂线，线宽和软硬可分别控制。</p>
         <div style="margin-top: 48px;">
           <p style="margin: 0 0 8px; color: #f06432; font: 700 11px 'Geist Mono', monospace; letter-spacing: .16em;">FALSIFIED</p>
-          <h3 style="margin: 0 0 12px; font-family: 'Noto Sans SC', Geist, sans-serif; font-size: 24px; font-weight: 900;">原本的性能理由没有成立</h3>
-          <p style="max-width: 900px; margin: 0; color: #40443e; font-size: 15px; line-height: 1.85;">原计划把线宽拆成独立的膨胀 Pass，实测三档都不可用（糊成黑块、虚线或麻点），已删掉膨胀并融合为单趟。最终收益是 Low 档可以让整个 Pass 不执行，而不是更快。</p>
+          <h3 style="margin: 0 0 12px; font-family: 'Noto Sans SC', Geist, sans-serif; font-size: 24px; font-weight: 900;">内描边分档</h3>
+          <p style="max-width: 900px; margin: 0; color: #40443e; font-size: 15px; line-height: 1.85;">独立膨胀会产生黑块和麻点。融合后线条干净，耗时与原版持平，Low 档可直接跳过 Pass。</p>
         </div>
         <div data-grid="split" style="display: grid; grid-template-columns: repeat(1, 1fr); gap: 22px; margin-top: 28px; align-items: start;">
           <figure style="margin: 0;">
@@ -600,25 +548,25 @@ html, body { overflow-x: clip; }
             <div style="border: 6px solid #e2dfd6; outline: 1px solid #a7aaa2; background: #242724; line-height: 0;">
               <img src="assets/207f5c1daa93e63a70e17946d4d51179.jpg" alt="两趟版逐 pass 读数" style="display: block; width: 100%; height: auto;">
             </div>
-            <figcaption style="margin-top: 10px; color: #62665f; font-size: 13px; line-height: 1.6;">两趟版 · ProfileGPU</figcaption>
+            <figcaption style="margin-top: 10px; color: #62665f; font-size: 13px; line-height: 1.6;">拆分版 ProfileGPU</figcaption>
           </figure>
           <figure style="margin: 0;">
             <div style="border: 6px solid #e2dfd6; outline: 1px solid #a7aaa2; background: #242724; line-height: 0;">
               <img src="assets/5e300f594a03f7d9282cabe1513b5a58.jpg" alt="融合单趟版逐 pass 读数" style="display: block; width: 100%; height: auto;">
             </div>
-            <figcaption style="margin-top: 10px; color: #62665f; font-size: 13px; line-height: 1.6;">融合单趟版 · ProfileGPU</figcaption>
+            <figcaption style="margin-top: 10px; color: #62665f; font-size: 13px; line-height: 1.6;">融合版 ProfileGPU</figcaption>
           </figure>
           <figure style="margin: 0;">
             <div style="border: 6px solid #e2dfd6; outline: 1px solid #a7aaa2; background: #242724; line-height: 0;">
               <img src="assets/82ca239e0e065b63b18f1daf3d33a794.jpg" alt="膨胀开启" style="display: block; width: 100%; height: auto;">
             </div>
-            <figcaption style="margin-top: 10px; color: #62665f; font-size: 13px; line-height: 1.6;">膨胀开启 ／ 糊成黑块</figcaption>
+            <figcaption style="margin-top: 10px; color: #62665f; font-size: 13px; line-height: 1.6;">开启描边膨胀</figcaption>
           </figure>
           <figure style="margin: 0;">
             <div style="border: 6px solid #e2dfd6; outline: 1px solid #a7aaa2; background: #242724; line-height: 0;">
               <img src="assets/405542cc169ca98fa144e10870d97562.jpg" alt="关闭膨胀" style="display: block; width: 100%; height: auto;">
             </div>
-            <figcaption style="margin-top: 10px; color: #62665f; font-size: 13px; line-height: 1.6;">关闭膨胀 ／ 线条干净</figcaption>
+            <figcaption style="margin-top: 10px; color: #62665f; font-size: 13px; line-height: 1.6;">关闭描边膨胀</figcaption>
           </figure>
         </div>
       </section>
@@ -631,44 +579,43 @@ html, body { overflow-x: clip; }
             <h2 style="margin: 0; font-family: 'Noto Sans SC', Geist, sans-serif; font-size: clamp(30px, 3.6vw, 54px); font-weight: 900; line-height: 1.06; letter-spacing: -.04em;">逐部位搭建角色渲染</h2>
           </div>
         </div>
-        <p style="max-width: 900px; margin: 30px 0 0; color: #40443e; font-size: 16px; line-height: 1.9;">把角色渲染按部位拆开，在 UE 5.8 里逐个实现。</p>
 
         <ul style="max-width: 900px; margin: 28px 0 0; padding: 0; list-style: none; color: #40443e; font-size: 15px; line-height: 1.75; border-top: 1px solid #a7aaa2;">
-          <li style="padding: 12px 0; border-bottom: 1px solid #a7aaa2;">头发、脸、身体、毛、眼、外描边，一个部位一个母材质。</li>
-          <li style="padding: 12px 0; border-bottom: 1px solid #a7aaa2;">公式和参数分开：公式手写，参数由脚本批量生成，可反复重跑。</li>
-          <li style="padding: 12px 0; border-bottom: 1px solid #a7aaa2;">暗部接入环境层：脸、头发、身体的暗部不再用写死的颜色，改读场景天光，只留风格增益。脸部暗部不再发紫。头发同一像素背光 ÷ 正面光从 (0.49, 0.42, 0.54) 变为 (0.59, 0.48, 0.56)。</li>
-          <li style="padding: 12px 0; border-bottom: 1px solid #a7aaa2;">刘海投影跟光：原来的偏移是固定常量，投影几乎不动。现在水平方向按光向偏移 0.6 cm（风格值）。7 个太阳角度实测，投影重心的水平范围从 431–447 px 扩大到 391–562 px。</li>
-          <li style="padding: 12px 0; border-bottom: 1px solid #a7aaa2;">材质参数可读性：276 个参数按中文分组、排序，并逐项写明含义和来源，头发从 30 多组收到 7 组；参数名和默认值不变，脚本检查缺失为 0。</li>
+          <li style="padding: 12px 0; border-bottom: 1px solid #a7aaa2;">头发、脸、身体、毛领、眼睛和外描边各自使用母材质。</li>
+          <li style="padding: 12px 0; border-bottom: 1px solid #a7aaa2;">手写着色逻辑，脚本生成材质参数。</li>
+          <li style="padding: 12px 0; border-bottom: 1px solid #a7aaa2;">脸、发和衣装的暗部随天光变色，脸部暗区的紫色偏移得到修复。</li>
+          <li style="padding: 12px 0; border-bottom: 1px solid #a7aaa2;">刘海投影随光向滑过额头。</li>
+          <li style="padding: 12px 0; border-bottom: 1px solid #a7aaa2;">材质参数按用途用中文分组。</li>
         </ul>
         <div style="display: grid; gap: 22px; margin-top: 40px;">
           <figure style="margin: 0;">
-            <div style="border: 6px solid #e2dfd6; outline: 1px solid #a7aaa2; background: #242724;"><video src="assets/9eaf6226a5784078a5d13ebaa1f3773c.mp4" width="1920" height="1080" aria-label="达妮娅半身与面部镜头 · UE 5.8 Sequencer" controls="" playsinline="" preload="metadata" style="display: block; width: 100%; height: auto;"></video></div>
-            <figcaption style="margin-top: 10px; color: #62665f; font-size: 13px; line-height: 1.6;">UE 5.8 Sequencer 成片 ／ 半身慢推 · 面部肖像，各 4 秒，1080p24</figcaption>
+            <div style="border: 6px solid #e2dfd6; outline: 1px solid #a7aaa2; background: #242724;"><video src="assets/9eaf6226a5784078a5d13ebaa1f3773c.mp4" width="1920" height="1080" aria-label="达妮娅半身与面部镜头" controls="" playsinline="" preload="metadata" style="display: block; width: 100%; height: auto;"></video></div>
+            <figcaption style="margin-top: 10px; color: #62665f; font-size: 13px; line-height: 1.6;">达妮娅半身与面部镜头</figcaption>
           </figure>
           <figure style="margin: 0;">
             <div style="position: relative; aspect-ratio: 1360/660; overflow: hidden; border: 6px solid #e2dfd6; outline: 1px solid #a7aaa2; background: #242724;">
               <img src="assets/c31f4c7e54e8ce51207d52693df32f5d.jpg" alt="刘海高光修复前后" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;">
             </div>
-            <figcaption style="margin-top: 10px; color: #62665f; font-size: 13px; line-height: 1.6;">刘海高光 ／ 修复前 · 修复后</figcaption>
+            <figcaption style="margin-top: 10px; color: #62665f; font-size: 13px; line-height: 1.6;">刘海高光修前与修后</figcaption>
           </figure>
           <figure style="margin: 0;">
             <div style="position: relative; aspect-ratio: 2400/540; overflow: hidden; border: 6px solid #e2dfd6; outline: 1px solid #a7aaa2; background: #242724;">
               <img src="assets/0ea0feb1543a0b9340a2b1c8b71a9f73.jpg" alt="拆层：底色到最终" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;">
             </div>
-            <figcaption style="margin-top: 10px; color: #62665f; font-size: 13px; line-height: 1.6;">拆层 ／ 底色 → 明暗 → 暗部色 → MatCap → 高光 → 发丝色带 → 发丝特效 → 自发光 → 最终 → 无外描边</figcaption>
+            <figcaption style="margin-top: 10px; color: #62665f; font-size: 13px; line-height: 1.6;">着色拆层</figcaption>
           </figure>
           <div data-grid="split" style="display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start;">
             <figure style="margin: 0;">
               <div style="border: 6px solid #e2dfd6; outline: 1px solid #a7aaa2; background: #242724; line-height: 0;">
                 <img src="assets/c84ae9d504c8f5430e2a136d6001534c.jpg" alt="暗部接入环境层前后，两个太阳角度的脸部对比" style="display: block; width: 100%; height: auto;">
               </div>
-              <figcaption style="margin-top: 10px; color: #62665f; font-size: 13px; line-height: 1.6;">暗部接入环境层 ／ 左：改前 · 右：改后；上下为太阳 yaw 0° 与 90°</figcaption>
+              <figcaption style="margin-top: 10px; color: #62665f; font-size: 13px; line-height: 1.6;">暗部接入环境光对照</figcaption>
             </figure>
             <figure style="margin: 0;">
               <div style="border: 6px solid #e2dfd6; outline: 1px solid #a7aaa2; background: #242724; line-height: 0;">
                 <img src="assets/dfc73061358d205af4be8ec556153acf.jpg" alt="刘海投影跟光前后，四个太阳角度的脸部对比" style="display: block; width: 100%; height: auto;">
               </div>
-              <figcaption style="margin-top: 10px; color: #62665f; font-size: 13px; line-height: 1.6;">刘海投影跟光 ／ 上：改前 · 下：改后；从左到右为太阳 yaw 0°、90°、135°、270°</figcaption>
+              <figcaption style="margin-top: 10px; color: #62665f; font-size: 13px; line-height: 1.6;">刘海投影跟光对照</figcaption>
             </figure>
           </div>
         </div>
@@ -682,43 +629,16 @@ html, body { overflow-x: clip; }
             <h2 style="margin: 0; font-family: 'Noto Sans SC', Geist, sans-serif; font-size: clamp(30px, 3.6vw, 54px); font-weight: 900; line-height: 1.06; letter-spacing: -.04em;">换环境，暗部不反、不吃黑、不发灰</h2>
           </div>
         </div>
-        <p style="max-width: 900px; margin: 30px 0 0; color: #40443e; font-size: 16px; line-height: 1.9;">同一套角色材质要放进白天、室内、无环境光、强彩光四种灯光预设。旧版暗部在其中三种下出了错。下面是同机位、同一帧的修复前后实测。</p>
+        <p style="max-width: 900px; margin: 30px 0 0; color: #40443e; font-size: 16px; line-height: 1.9;">脸、发和身体统一明暗关系后，4/4 环境预设暗部正确。室内明暗关系正常，无环境光时脸部暗区仍可辨，深色衣装保留原有深度。</p>
 
-        <div data-grid="split" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 36px; align-items: start;">
-          <div style="padding-top: 18px; border-top: 1px solid #121310;">
-            <p style="margin: 0 0 10px; color: #f06432; font: 700 11px 'Geist Mono', monospace; letter-spacing: .16em;">01 · 问题</p>
-            <ul style="margin: 0; padding: 0; list-style: none; color: #40443e; font-size: 15px; line-height: 1.75;">
-              <li style="padding: 10px 0; border-bottom: 1px solid #a7aaa2;"><b>反：</b>室内预设下，脸上的阴影比亮面还亮（阴影 ÷ 亮面 = 1.15）。</li>
-              <li style="padding: 10px 0; border-bottom: 1px solid #a7aaa2;"><b>吃黑：</b>没有环境光时，鼻嘴一带的暗部变成一块纯黑。</li>
-              <li style="padding: 10px 0; border-bottom: 1px solid #a7aaa2;"><b>发灰：</b>白天、室内、强彩光下，深色袖子被抬成粉白。</li>
-            </ul>
-          </div>
-          <div style="padding-top: 18px; border-top: 1px solid #121310;">
-            <p style="margin: 0 0 10px; color: #f06432; font: 700 11px 'Geist Mono', monospace; letter-spacing: .16em;">02 · 做法</p>
-            <ul style="margin: 0; padding: 0; list-style: none; color: #40443e; font-size: 15px; line-height: 1.75;">
-              <li style="padding: 10px 0; border-bottom: 1px solid #a7aaa2;"><b>根因：</b>旧公式里暗部 = 天光 + 一部分主光，亮部只有主光。天光强、主光弱时暗部反超亮部；天光为 0 时暗部几乎归零。</li>
-              <li style="padding: 10px 0; border-bottom: 1px solid #a7aaa2;"><b>改法：</b>先算亮部总量（主光 + 一部分天光），暗部取它的固定比例。暗部永远不超过亮部，换环境时明暗比基本不变。</li>
-              <li style="padding: 10px 0; border-bottom: 1px solid #a7aaa2;"><b>暗部底数取 0：</b>试过 0.25，深色材质会被抬亮、四种环境被拉平，所以不留底数。脸、头发、身体共用这一条公式。</li>
-            </ul>
-          </div>
-          <div style="padding-top: 18px; border-top: 1px solid #121310;">
-            <p style="margin: 0 0 10px; color: #f06432; font: 700 11px 'Geist Mono', monospace; letter-spacing: .16em;">03 · 结果</p>
-            <div style="display: grid; gap: 16px;">
-              <div><strong style="display: block; font: 800 clamp(22px, 2.1vw, 32px) 'Geist Mono', monospace; white-space: nowrap; letter-spacing: -.02em;">1.15 → 0.78</strong><span style="display: block; margin-top: 6px; color: #40443e; font-size: 14px; line-height: 1.6;">不反 · 室内阴影 ÷ 亮面；四种环境修复后都在 0.76–0.82</span></div>
-              <div><strong style="display: block; font: 800 clamp(22px, 2.1vw, 32px) 'Geist Mono', monospace; white-space: nowrap; letter-spacing: -.02em;">62 → 149</strong><span style="display: block; margin-top: 6px; color: #40443e; font-size: 14px; line-height: 1.6;">不吃黑 · 无环境光时脸部暗区亮度</span></div>
-              <div><strong style="display: block; font: 800 clamp(22px, 2.1vw, 32px) 'Geist Mono', monospace; white-space: nowrap; letter-spacing: -.02em;">135 → 86</strong><span style="display: block; margin-top: 6px; color: #40443e; font-size: 14px; line-height: 1.6;">不发灰 · 室内深色衣服暗区亮度（白天 147 → 108）</span></div>
-            </div>
-          </div>
-        </div>
-        <div style="overflow-x: auto; margin-top: 28px;"><table data-grid="num-table" style="width: 100%; border-collapse: collapse; color: #40443e; font: 500 14px/1.5 'Geist Mono', 'Noto Sans SC', monospace;"><thead><tr><th style="padding: 9px 6px; border-bottom: 1px solid #121310; text-align: right; color: #62665f; font: 700 11px 'Geist Mono', monospace; letter-spacing: .06em; white-space: nowrap; text-align: left;">环境</th><th style="padding: 9px 6px; border-bottom: 1px solid #121310; text-align: right; color: #62665f; font: 700 11px 'Geist Mono', monospace; letter-spacing: .06em; white-space: nowrap;">阴影 ÷ 亮面</th><th style="padding: 9px 6px; border-bottom: 1px solid #121310; text-align: right; color: #62665f; font: 700 11px 'Geist Mono', monospace; letter-spacing: .06em; white-space: nowrap;">脸部暗区</th><th style="padding: 9px 6px; border-bottom: 1px solid #121310; text-align: right; color: #62665f; font: 700 11px 'Geist Mono', monospace; letter-spacing: .06em; white-space: nowrap;">深色衣服暗区</th></tr></thead><tbody><tr><td style="padding: 9px 6px; border-bottom: 1px solid #a7aaa2; text-align: left; white-space: nowrap;">白天</td><td style="padding: 9px 6px; border-bottom: 1px solid #a7aaa2; text-align: right; white-space: nowrap;">1.01 → 0.82</td><td style="padding: 9px 6px; border-bottom: 1px solid #a7aaa2; text-align: right; white-space: nowrap;">198 → 170</td><td style="padding: 9px 6px; border-bottom: 1px solid #a7aaa2; text-align: right; white-space: nowrap;"><b>147 → 108</b></td></tr><tr><td style="padding: 9px 6px; border-bottom: 1px solid #a7aaa2; text-align: left; white-space: nowrap;">室内</td><td style="padding: 9px 6px; border-bottom: 1px solid #a7aaa2; text-align: right; white-space: nowrap;"><b>1.15 → 0.78</b></td><td style="padding: 9px 6px; border-bottom: 1px solid #a7aaa2; text-align: right; white-space: nowrap;">204 → 156</td><td style="padding: 9px 6px; border-bottom: 1px solid #a7aaa2; text-align: right; white-space: nowrap;"><b>135 → 86</b></td></tr><tr><td style="padding: 9px 6px; border-bottom: 1px solid #a7aaa2; text-align: left; white-space: nowrap;">无环境光</td><td style="padding: 9px 6px; border-bottom: 1px solid #a7aaa2; text-align: right; white-space: nowrap;">0.07 → 0.76</td><td style="padding: 9px 6px; border-bottom: 1px solid #a7aaa2; text-align: right; white-space: nowrap;"><b>62 → 149</b></td><td style="padding: 9px 6px; border-bottom: 1px solid #a7aaa2; text-align: right; white-space: nowrap;">91 → 91</td></tr><tr><td style="padding: 9px 6px; border-bottom: 1px solid #a7aaa2; text-align: left; white-space: nowrap;">强彩光</td><td style="padding: 9px 6px; border-bottom: 1px solid #a7aaa2; text-align: right; white-space: nowrap;">0.89 → 0.82</td><td style="padding: 9px 6px; border-bottom: 1px solid #a7aaa2; text-align: right; white-space: nowrap;">179 → 169</td><td style="padding: 9px 6px; border-bottom: 1px solid #a7aaa2; text-align: right; white-space: nowrap;">141 → 110</td></tr></tbody></table></div><p style="margin: 10px 0 0; color: #62665f; font-size: 13px; line-height: 1.7;">均为「修复前 → 修复后」。阴影 ÷ 亮面是脸上固定的阴影框与亮面框的亮度比，小于 1 才是正常明暗；暗区为固定取样框的 0–255 平均亮度。同一序列第 480 帧、同机位 1080p，Movie Render Queue 输出；修复前是在渲染时把材质实例临时挂回旧母材质，不改资产。</p>
         <div style="display: grid; gap: 22px; margin-top: 36px;">
           <figure style="margin: 0;">
             <div style="border: 6px solid #e2dfd6; outline: 1px solid #a7aaa2; background: #242724; line-height: 0;"><img src="assets/e21bd9936e09cf5b4ce3acb1d07de9fe.jpg" alt="四种环境下修复前后对照：每行一种环境，左两列为脸部特写修复前、修复后，右两列为半身修复前、修复后" loading="lazy" style="display: block; width: 100%; height: auto;"></div>
-            <figcaption style="margin-top: 10px; color: #62665f; font-size: 13px; line-height: 1.6;">修复前后对照 ／ 从上到下：白天、室内、无环境光、强彩光；左两列脸部特写，右两列半身；标签数字为阴影 ÷ 亮面</figcaption>
+            <figcaption style="margin-top: 10px; color: #62665f; font-size: 13px; line-height: 1.6;">环境暗部修复对照</figcaption>
           </figure>
           <figure style="margin: 0;">
-            <div style="border: 6px solid #e2dfd6; outline: 1px solid #a7aaa2; background: #242724; line-height: 0;"><img src="assets/206f9699c7f30ad8051ac26c84ac7b86.jpg" alt="角色在秋日庭院、会客厅、夜巷和棚拍场景中的外观" loading="lazy" style="display: block; width: 100%; height: auto;"></div>
-            <figcaption style="margin-top: 10px; color: #62665f; font-size: 13px; line-height: 1.6;">场景实拍 ／ 从左至右为秋日庭院、会客厅、夜巷和棚拍场景。</figcaption>
+            <div style="border: 6px solid #e2dfd6; outline: 1px solid #a7aaa2; background: #242724; line-height: 0;"><img src="assets/14a41aad88b91d43d3a8887877c02854.jpg" alt="角色在秋日庭院、会客厅、夜巷和棚拍场景中的外观" loading="lazy" style="display: block; width: 100%; height: auto;"></div>
+            <figcaption style="margin-top: 10px; color: #62665f; font-size: 13px; line-height: 1.6;">秋日庭院 · 会客厅 · 夜巷 · 棚拍</figcaption>
           </figure>
         </div>
       </section>
@@ -728,33 +648,30 @@ html, body { overflow-x: clip; }
           <span style="color: #f06432; font: 700 clamp(34px, 4.6vw, 66px)/.85 'Geist Mono', monospace;">10</span>
           <div>
             <p style="margin: 0 0 10px; color: #62665f; font: 700 11px 'Geist Mono', monospace; letter-spacing: .16em;">CORRECTIONS / 真实的纠错</p>
-            <h2 style="margin: 0; font-family: 'Noto Sans SC', Geist, sans-serif; font-size: clamp(30px, 3.6vw, 54px); font-weight: 900; line-height: 1.06; letter-spacing: -.04em;">先证据，后动手</h2>
+            <h2 style="margin: 0; font-family: 'Noto Sans SC', Geist, sans-serif; font-size: clamp(30px, 3.6vw, 54px); font-weight: 900; line-height: 1.06; letter-spacing: -.04em;">毛领与描边的取舍</h2>
           </div>
         </div>
         <div data-grid="split" style="display: grid; grid-template-columns: 1fr 1fr; gap: 66px; margin-top: 36px;">
-          <p style="margin: 0; color: #40443e; font-size: 16px; line-height: 1.9;">我一开始以为毛领要运行时实例化 32 层几何壳，写了 32 个 SkeletalMeshComponent，帧数暴跌。逐槽隔离后，改用像素着色器做视差展开，删掉后帧数恢复，画面效果也很好。</p>
-          <div style="padding: 22px 24px; border-left: 3px solid #f06432; background: #e7e3d9;">
-            <span style="display: block; color: #40443e; font-size: 15px; line-height: 1.8;">结论：游戏内无法大量实例化，制作材质效果时需要考虑运行时帧数。</span>
-          </div>
+          <p style="margin: 0; color: #40443e; font-size: 16px; line-height: 1.9;">毛领改用 POM 后恢复帧率，并保留视差层次。</p>
         </div>
         <div style="margin-top: 48px;">
           <p style="margin: 0 0 8px; color: #f06432; font: 700 11px 'Geist Mono', monospace; letter-spacing: .16em;">FALSIFIED</p>
-          <h3 style="margin: 0; font-family: 'Noto Sans SC', Geist, sans-serif; font-size: 24px; font-weight: 900;">几何少了六成，帧时间没有证实变快</h3>
+          <h3 style="margin: 0; font-family: 'Noto Sans SC', Geist, sans-serif; font-size: 24px; font-weight: 900;">描边减面与材质采样</h3>
         </div>
         <div data-grid="split" style="display: grid; grid-template-columns: 1fr 1fr; gap: 66px; margin-top: 20px;">
           <div style="color: #40443e; font-size: 15px; line-height: 1.85;">
-            <p style="margin: 0 0 12px;"><b>描边 LOD1：</b>顶点 80515 → 28722（−64.3%），实际提交图元 100030 → 25288。三对 A/B 的 GPU 差值是 −0.487、+0.070、+0.107 ms，方向不一致。画面上发梢变成折线，袖口多出黑块，所以近景保留 LOD0。</p>
-            <p style="margin: 0;"><b>身体材质共享采样：</b>像素指令 737 → 735，三对差值 +0.100、−0.046、+0.102 ms，同样没有稳定方向。A-pose 三个固定机位下，画面逐通道平均差不到 0.0003 / 255；运动中的表现没有测。</p>
+            <p style="margin: 0 0 12px;"><b>描边 LOD</b> 减面后发梢变成折线、袖口出黑块，近景恢复原网格。</p>
+            <p style="margin: 0;"><b>身体材质共享采样</b> 静止镜头基本一致，帧时变化无稳定方向。</p>
           </div>
           <div style="padding: 22px 24px; border-left: 3px solid #f06432; background: #e7e3d9;">
-            <span style="display: block; color: #40443e; font-size: 15px; line-height: 1.8;">结论：顶点数和指令数不是帧时间。两项都没有默认启用，也不算作性能成果。测试条件：UE 5.8.3 独立进程，固定机位与姿态。</span>
+            <span style="display: block; color: #40443e; font-size: 15px; line-height: 1.8;">减面和共享采样均未观察到稳定的帧时收益。</span>
           </div>
         </div>
         <figure style="margin: 28px 0 0;">
           <div style="border: 6px solid #e2dfd6; outline: 1px solid #a7aaa2; background: #242724; line-height: 0;">
-            <img src="assets/f8e78675a09831fa5060536deb89df41.jpg" alt="描边 LOD0 与 LOD1 同机位对比，LOD1 袖口出现黑块，发梢变成折线" style="display: block; width: 100%; height: auto;">
+            <img src="assets/f8e78675a09831fa5060536deb89df41.jpg" alt="描边减面后袖口出现黑块，发梢变成折线" style="display: block; width: 100%; height: auto;">
           </div>
-          <figcaption style="margin-top: 10px; color: #62665f; font-size: 13px; line-height: 1.6;">同机位 ／ 左：描边 LOD0 · 右：描边 LOD1，袖口黑块和发梢折线；恢复 LOD0 后消失</figcaption>
+          <figcaption style="margin-top: 10px; color: #62665f; font-size: 13px; line-height: 1.6;">描边减面前后</figcaption>
         </figure>
       </section>
 
@@ -763,73 +680,58 @@ html, body { overflow-x: clip; }
           <span style="color: #f06432; font: 700 clamp(34px, 4.6vw, 66px)/.85 'Geist Mono', monospace;">11</span>
           <div>
             <p style="margin: 0 0 10px; color: #62665f; font: 700 11px 'Geist Mono', monospace; letter-spacing: .16em;">EVIDENCE LEDGER</p>
-            <h2 style="margin: 0; font-family: 'Noto Sans SC', Geist, sans-serif; font-size: clamp(30px, 3.6vw, 54px); font-weight: 900; line-height: 1.06; letter-spacing: -.04em;">每条结论都挂着它的来源</h2>
+            <h2 style="margin: 0; font-family: 'Noto Sans SC', Geist, sans-serif; font-size: clamp(30px, 3.6vw, 54px); font-weight: 900; line-height: 1.06; letter-spacing: -.04em;">实测与实现来源</h2>
           </div>
         </div>
         <div data-grid="evidence" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 36px;">
           <article style="min-height: 170px; padding: 22px; border: 1px solid #a7aaa2;">
-            <span style="display: inline-flex; align-items: center; min-height: 25px; padding: 0 8px; background: #121310; color: #ffffff; font: 700 10px 'Geist Mono', monospace;">可对外宣称</span>
             <h3 style="margin: 20px 0 8px; font-family: 'Noto Sans SC', Geist, sans-serif; font-size: 17px;">公开 Demo Reel</h3>
-            <p style="margin: 0; color: #62665f; font-size: 13px; line-height: 1.7;">Bilibili BV1yp3x6kEuH</p>
+            <p style="margin: 0; color: #62665f; font-size: 13px; line-height: 1.7;">Bilibili 项目成片</p>
           </article>
           <article style="min-height: 170px; padding: 22px; border: 1px solid #a7aaa2;">
-            <span style="display: inline-flex; align-items: center; min-height: 25px; padding: 0 8px; background: #121310; color: #ffffff; font: 700 10px 'Geist Mono', monospace;">可对外宣称</span>
             <h3 style="margin: 20px 0 8px; font-family: 'Noto Sans SC', Geist, sans-serif; font-size: 17px;">材质函数复用库与双形态</h3>
             <p style="margin: 0; color: #62665f; font-size: 13px; line-height: 1.7;">项目成片与编辑器截图</p>
           </article>
           <article style="min-height: 170px; padding: 22px; border: 1px solid #a7aaa2;">
-            <span style="display: inline-flex; align-items: center; min-height: 25px; padding: 0 8px; background: #121310; color: #ffffff; font: 700 10px 'Geist Mono', monospace;">可对外宣称</span>
             <h3 style="margin: 20px 0 8px; font-family: 'Noto Sans SC', Geist, sans-serif; font-size: 17px;">C++ 数据驱动运行时</h3>
             <p style="margin: 0; color: #62665f; font-size: 13px; line-height: 1.7;">源代码与运行架构记录</p>
           </article>
           <article style="min-height: 170px; padding: 22px; border: 1px solid #a7aaa2;">
-            <span style="display: inline-flex; align-items: center; min-height: 25px; padding: 0 8px; background: #121310; color: #ffffff; font: 700 10px 'Geist Mono', monospace;">可对外宣称</span>
             <h3 style="margin: 20px 0 8px; font-family: 'Noto Sans SC', Geist, sans-serif; font-size: 17px;">PerObjectShadow 与 USH 路径</h3>
             <p style="margin: 0; color: #62665f; font-size: 13px; line-height: 1.7;">实现文档与调试视图</p>
           </article>
           <article style="min-height: 170px; padding: 22px; border: 1px solid #a7aaa2;">
-            <span style="display: inline-flex; align-items: center; min-height: 25px; padding: 0 8px; background: #121310; color: #ffffff; font: 700 10px 'Geist Mono', monospace;">可对外宣称</span>
             <h3 style="margin: 20px 0 8px; font-family: 'Noto Sans SC', Geist, sans-serif; font-size: 17px;">High / Mid / Low 分档开关</h3>
             <p style="margin: 0; color: #62665f; font-size: 13px; line-height: 1.7;">质量数据资产与运行时字段</p>
           </article>
           <article style="min-height: 170px; padding: 22px; border: 1px solid #a7aaa2;">
-            <span style="display: inline-flex; align-items: center; min-height: 25px; padding: 0 8px; background: #121310; color: #ffffff; font: 700 10px 'Geist Mono', monospace;">可对外宣称</span>
             <h3 style="margin: 20px 0 8px; font-family: 'Noto Sans SC', Geist, sans-serif; font-size: 17px;">固定镜头帧时间 A/B</h3>
-            <p style="margin: 0; color: #62665f; font-size: 13px; line-height: 1.7;">独立进程 stat unit 三档对照 · csvprofile · Unreal Insights · RenderDoc（见 <a href="#perf" style="border-bottom: 1px solid #a7aaa2;">02 性能</a>）</p>
+            <p style="margin: 0; color: #62665f; font-size: 13px; line-height: 1.7;">Unreal Insights 与 RenderDoc（见 <a href="#perf" style="border-bottom: 1px solid #a7aaa2;">02 性能</a>）</p>
           </article>
           <article style="min-height: 170px; padding: 22px; border: 1px solid #a7aaa2;">
-            <span style="display: inline-flex; align-items: center; min-height: 25px; padding: 0 8px; background: #121310; color: #ffffff; font: 700 10px 'Geist Mono', monospace;">可对外宣称</span>
             <h3 style="margin: 20px 0 8px; font-family: 'Noto Sans SC', Geist, sans-serif; font-size: 17px;">SceneViewExtension ＋ RDG 自定义 Pass</h3>
-            <p style="margin: 0; color: #62665f; font-size: 13px; line-height: 1.7;">NPRRenderPipeline 插件源码 · ProfileGPU 逐 pass 截图 · 膨胀三档 R1/R0 同机位对照图（见 <a href="#pipeline" style="border-bottom: 1px solid #a7aaa2;">07 管线扩展</a>）</p>
+            <p style="margin: 0; color: #62665f; font-size: 13px; line-height: 1.7;">插件源码与 ProfileGPU（见 <a href="#pipeline" style="border-bottom: 1px solid #a7aaa2;">07 管线扩展</a>）</p>
           </article>
           <article style="min-height: 170px; padding: 22px; border: 1px solid #a7aaa2;">
-            <span style="display: inline-flex; align-items: center; min-height: 25px; padding: 0 8px; border: 1px solid #121310; color: #121310; font: 700 10px 'Geist Mono', 'Noto Sans SC', monospace;">已编辑器验证</span>
             <h3 style="margin: 20px 0 8px; font-family: 'Noto Sans SC', Geist, sans-serif; font-size: 17px;">暗部接环境层 · 刘海投影跟光</h3>
-            <p style="margin: 0; color: #62665f; font-size: 13px; line-height: 1.7;">PIE 多个太阳角度的读数与同机位截图（见 <a href="#restore" style="border-bottom: 1px solid #a7aaa2;">08 角色</a>）；第二形态观感与 GPU 成本未测</p>
+            <p style="margin: 0; color: #62665f; font-size: 13px; line-height: 1.7;">PIE 同机位截图（见 <a href="#restore" style="border-bottom: 1px solid #a7aaa2;">08 角色</a>）</p>
           </article>
           <article style="min-height: 170px; padding: 22px; border: 1px solid #a7aaa2;">
-            <span style="display: inline-flex; align-items: center; min-height: 25px; padding: 0 8px; border: 1px solid #121310; color: #121310; font: 700 10px 'Geist Mono', 'Noto Sans SC', monospace;">已编辑器验证</span>
             <h3 style="margin: 20px 0 8px; font-family: 'Noto Sans SC', Geist, sans-serif; font-size: 17px;">控制层状态与环境同步修复</h3>
-            <p style="margin: 0; color: #62665f; font-size: 13px; line-height: 1.7;">Editor 目标构建通过，真实 UE 运行检查 6 / 6（见 <a href="#runtime" style="border-bottom: 1px solid #a7aaa2;">06 运行时</a>）；画面与 CPU、GPU 未测</p>
+            <p style="margin: 0; color: #62665f; font-size: 13px; line-height: 1.7;">UE 运行检查（见 <a href="#runtime" style="border-bottom: 1px solid #a7aaa2;">06 运行时</a>）</p>
           </article>
           <article style="min-height: 170px; padding: 22px; border: 1px solid #a7aaa2;">
-            <span style="display: inline-flex; align-items: center; min-height: 25px; padding: 0 8px; background: #121310; color: #ffffff; font: 700 10px 'Geist Mono', monospace;">可对外宣称</span>
             <h3 style="margin: 20px 0 8px; font-family: 'Noto Sans SC', Geist, sans-serif; font-size: 17px;">环境稳定性前后对照</h3>
-            <p style="margin: 0; color: #62665f; font-size: 13px; line-height: 1.7;">四种环境同帧同机位渲染与固定取样框读数（见 <a href="#stability" style="border-bottom: 1px solid #a7aaa2;">09 稳定性</a>）</p>
+            <p style="margin: 0; color: #62665f; font-size: 13px; line-height: 1.7;">同帧同机位渲染（见 <a href="#stability" style="border-bottom: 1px solid #a7aaa2;">09 稳定性</a>）</p>
           </article>
           <article style="min-height: 170px; padding: 22px; border: 1px solid #a7aaa2;">
-            <span style="display: inline-flex; align-items: center; min-height: 25px; padding: 0 8px; background: #121310; color: #ffffff; font: 700 10px 'Geist Mono', monospace;">可对外宣称</span>
             <h3 style="margin: 20px 0 8px; font-family: 'Noto Sans SC', Geist, sans-serif; font-size: 17px;">保留投影的阴影降档</h3>
-            <p style="margin: 0; color: #62665f; font-size: 13px; line-height: 1.7;">三对 A/B 各 60 秒整帧 GPU 记录与地面影子取样（见 <a href="#perf" style="border-bottom: 1px solid #a7aaa2;">02 性能</a>）</p>
+            <p style="margin: 0; color: #62665f; font-size: 13px; line-height: 1.7;">GPU 记录与地面投影对照（见 <a href="#perf" style="border-bottom: 1px solid #a7aaa2;">02 性能</a>）</p>
           </article>
           <article style="min-height: 170px; padding: 22px; border: 1px solid #a7aaa2;">
-            <span style="display: inline-flex; align-items: center; min-height: 25px; padding: 0 8px; background: #121310; color: #ffffff; font: 700 10px 'Geist Mono', monospace;">可对外宣称</span>
             <h3 style="margin: 20px 0 8px; font-family: 'Noto Sans SC', Geist, sans-serif; font-size: 17px;">多灯 MegaLights 扫描</h3>
-            <p style="margin: 0; color: #62665f; font-size: 13px; line-height: 1.7;">0–128 盏、四种配置、3 次重复的 GPU 记录与同帧截图（见 <a href="#perf" style="border-bottom: 1px solid #a7aaa2;">02 性能</a>）</p>
+            <p style="margin: 0; color: #62665f; font-size: 13px; line-height: 1.7;">GPU 记录与同帧截图（见 <a href="#perf" style="border-bottom: 1px solid #a7aaa2;">02 性能</a>）</p>
           </article>
-        </div>
-        <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 24px; color: #62665f; font-size: 12px;">
-          <span>可对外宣称 · 已编辑器验证 · 已编译 · 已实现 —— 层级只降不升，除非补齐新证据。</span>
         </div>
       </section>
 

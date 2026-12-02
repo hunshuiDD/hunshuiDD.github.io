@@ -60,107 +60,105 @@
 </helmet>
 
 <doc-page size="a4">
-  <!-- 第 1 页：概述、核心指标、首图与引擎改动 -->
+  <!-- 第 1 页：概述、首图与引擎改动 -->
   <section class="page pg">
     <header class="hd">
       <div>
         <p class="kick">作品 03 · 作品分册</p>
         <h1>写实角色面部 SDF 光照与时域稳定</h1>
-        <p class="meta">个人项目 · 定制 UE 5.8.3 源码改动 · Blender 插件 Face SDF Paint 0.6.9 · 2026.10 — 至今</p>
-        <p class="meta">西山居技术美术（渲染方向）实习期间的研究方向 · 本册均使用 12-01 最新实拍母片</p>
+        <p class="meta">西山居技术美术（渲染方向）实习项目 · 独立负责 · 2026.10 — 至今</p>
+        <p class="meta">定制 UE 5.8.3 源码改动 · Blender 插件 Face SDF Paint</p>
       </div>
       <div class="who"><span style="font-family: 'Noto Sans SC'; font-weight: 700; color: #121310;">林朗逸</span><span>hunshuiDD.github.io</span><span>github.com/hunshuiDD</span></div>
     </header>
 
     <section class="sec first" style="margin-top: 4.2mm;">
       <h2>项目概述</h2>
-      <p><b>目标：</b>让写实 PBR 角色在动态主光下保留皮肤质感与次表面散射，同时像手绘一样可控地塑造面部明暗交界。<b>实现：</b>在定制 UE 5.8.3 源码中新增面部 Shading Model（ID 14）与脸部独立 VSM 投影分离；用真实发片采集副本构建屏幕空间 Screen/RT 发影并隔离间接光渗绿；自研 Blender 插件 Face SDF Paint 闭环起稿、扫光与局部通道绘制。<b>结果：</b>侧前光下鼻翼、眼窝的横伸硬边收回，五类投影问题单变量归因定位；独立开源 CC0 头模完成 32 帧 4× 参考时域量化与 TSR 自动回退验证。</p>
+      <p>让写实 PBR 角色在动态主光下保留皮肤质感与次表面散射，同时像手绘一样控制面部明暗交界。在定制 UE 5.8.3 中新增面部着色模型，拆分脸部自影与外部投影，用真实发片生成屏幕空间发影，并自研 Blender 插件绘制角度图。</p>
       <div class="hl">
         <h2>核心亮点</h2>
         <ol>
-          <li><b>保留写实皮肤，交界可手绘</b>新增 ID 14 着色模型复用原生皮肤 SubsurfaceProfile BxDF，仅对标记主光按角度图塑形漫反射与高光（跟随权重各 0.5）。</li>
-          <li><b>投影按来源拆分，单变量归因</b>脸部独立 VSM（Split=1、8° 半影柔化）分离自影与外部投影，眉、睫毛、发片、内部网格、角度场五类缺陷逐项隔离验证。</li>
-          <li><b>真实发片 Screen/RT 与渗绿排障</b>发片与黑脸副本写入 800×960 RT，沿光偏移 1 cm（UV 上限 0.25）；关闭副本间接光/反射参与，清除 2,474 绿像素至全量 794 帧 0 污染。</li>
-          <li><b>Blender 插件闭环与量化边界</b>Face SDF Paint 0.6.9 支持起稿、扫光预览、单通道局部自影与 RGBA16 导出；写实片与 CC0 头模实验口径严格区分，不混报。</li>
+          <li><b>保留写实皮肤，交界可手绘</b>新着色模型复用原生皮肤 BxDF，只对主光按角度图塑造明暗交界。</li>
+          <li><b>投影按来源拆分</b>脸部独立 VSM 分离自影与外部投影，眉、睫毛、发片等投影问题逐项定位。</li>
+          <li><b>真实发片发影</b>发片投影改走屏幕空间采集，额头不再出现杂乱暗纹；绿边像素 2,474 → 0，794 帧全量零污染。</li>
+          <li><b>Blender 插件闭环</b>起稿、扫光预览、局部通道绘制、导出到 UE 一条链完成。</li>
         </ol>
       </div>
       <div class="nums">
         <div class="num"><b>ID 14</b><span>新增面部 Shading Model，复用皮肤 SSS BxDF</span></div>
-        <div class="num"><b>6 向 · 360°</b><span>同机位、同曝光与原生 PBR 逐项对照</span></div>
-        <div class="num"><b>2,474 → 0</b><span>发影采集副本防绿边隔离，794 帧全量 0 污染</span></div>
-        <div class="num"><b>−10.53%</b><span>CC0 测试头模无 AA 时域误差（TSR 32/32 同哈希）</span></div>
+        <div class="num"><b>6 个光向</b><span>同机位、同曝光与原生 PBR 逐项对照</span></div>
+        <div class="num"><b>2,474 → 0</b><span>发影绿边像素，794 帧全量零污染</span></div>
+        <div class="num"><b>−10.53%</b><span>运动镜头面部闪烁误差（无抗锯齿）</span></div>
       </div>
     </section>
 
-    <figure style="margin-top: 3mm;"><img src="assets/ebf2d8da6f7631b64598bd55eaf2d0a3.jpg" alt="侧前光同机位对照" style="height: 76mm; object-fit: contain; background: #121310;"><figcaption>侧前光同机位（12-01 最新实拍）：左原生 PBR 与直接投影，鼻翼向面颊拉出硬边；右面部 SDF v009 与 Screen/RT 发影，阴影贴近鼻侧，皮肤高光与鼻尖形体保留</figcaption></figure>
+    <figure style="margin-top: 3mm;"><img src="assets/ebf2d8da6f7631b64598bd55eaf2d0a3.jpg" alt="侧前光同机位对照" style="height: 76mm; object-fit: contain; background: #121310;"><figcaption>侧前光：左原生 PBR · 右面部 SDF</figcaption></figure>
 
     <section class="sec" style="margin-top: 3.2mm; padding-top: 2.8mm;">
-      <h2>定制 UE 5.8.3 引擎侧 · 核心改动</h2>
+      <h2>引擎侧核心改动</h2>
       <ul>
-        <li><b>着色模型（ID 14）：</b>注册并分派至原生 <code>SubsurfaceProfileBxDF</code>；明暗值写 GBuffer <code>CustomData.g</code>，权重、自影保留与间接光区域打包进 <code>.b</code>。</li>
-        <li><b>主光塑形：</b>主光标志由 <code>LightComponent</code> 传入 <code>DeferredLightingCommon.ush</code>，仅对标记主光、ID 14 且权重大于零的像素执行（实拍总权重 1、漫反射与高光跟随各 0.5）。</li>
-        <li><b>投影分离与 RT 发影：</b>脸部独立方向光 VSM（<code>Split=1</code>、<code>SoftAngle=8°</code>）拆分自影与外投影；发影改由真实发片+黑脸遮挡采集 800×960 RT（模糊 0.6 cm、偏移 1 cm，实拍最大 0.01881 UV）。</li>
+        <li><b>面部着色模型：</b>新增着色模型并分派到原生皮肤 BxDF，明暗信息写入 GBuffer 自定义数据。</li>
+        <li><b>主光塑形：</b>只对标记为主光的灯执行角度图塑形，其他灯保持原生写实。</li>
+        <li><b>投影分离与发影：</b>脸部独立方向光 VSM 拆分自影与外部投影；发影由真实发片采集到 RT 生成。</li>
       </ul>
     </section>
 
     <div class="foot"><span>林朗逸 · UE5 Technical Artist</span><span>1 / 3</span></div>
   </section>
 
-  <!-- 第 2 页：六光向、五类投影单变量归因与 12-01 分项特写 -->
+  <!-- 第 2 页：六光向、投影问题 -->
   <section class="page pg">
-    <div class="run"><span>作品 03 · 写实角色面部 SDF 光照与时域稳定</span><span>六光向 · 五类投影单变量归因</span></div>
+    <div class="run"><span>作品 03 · 写实角色面部 SDF 光照与时域稳定</span><span>六光向 · 投影问题</span></div>
 
     <section class="sec first" style="margin-top: 3.6mm;">
-      <h2>六个光向 · 原生 PBR 与面部 SDF 同曝光对照</h2>
-      <p>固定机位与手动曝光，主光依次置于正前 0°、侧前 45°、侧 90°、侧逆 135°、顶 60° 与底 −30°（每格左原生 PBR 与直接投影，右面部 SDF v009 与 Screen/RT 发影）。侧前 45° 鼻翼投影收回、顶光 60° 眼窝与唇周变干净；正光与底光保持自然写实过渡。</p>
-      <figure style="margin-top: 2mm;"><img src="assets/34f8182de8f68e617bed9d344973e5b6.jpg" alt="六个光向同曝光对照"><figcaption>六个光照方向（12-01 最新重拍，零绿边）：每格左原生 PBR、右面部 SDF v009 与 RT 发影</figcaption></figure>
+      <h2>六个光向 · 原生 PBR 与面部 SDF 对照</h2>
+      <p>固定机位与曝光，主光绕脸一周。侧前光下鼻翼投影收回，顶光下眼窝与唇周变干净，正光与底光保持自然写实过渡。</p>
+      <figure style="margin-top: 2mm;"><img src="assets/34f8182de8f68e617bed9d344973e5b6.jpg" alt="六个光向对照"><figcaption>六个光向：每格左原生 PBR · 右面部 SDF</figcaption></figure>
     </section>
 
     <section class="sec">
-      <h2>五类投影问题 · 单变量归因与实测证据</h2>
-      <table class="fx">
-        <tr><th>缺陷部位</th><th>根因定位 → 修复方案</th><th>修前 / 修后量化证据</th></tr>
-        <tr><td>发片投影过重</td><td>真实发片直接投影易在额头产生多条杂乱暗纹。可见发片不变，投影改走真实发片+黑脸遮挡采集的 800×960 Screen/RT 遮罩并关闭副本间接光/反射参与。</td><td>额头 17,002 px 独立开关 RT 差 3.64 / 1.94 / 4.95 色阶（同态重拍 0.44）；副本隔离后全幅绿边 2,474 → 0（794 帧全量 0）</td></tr>
-        <tr><td>内眼角下方暗弧</td><td>顶光下眉毛组件作为外部投影体向内眼角投出暗弧。保持眉毛可见与原睫毛投影，仅关眉毛投影。</td><td>60° 顶光，左右内眼角区域变化 18.85 / 18.12 色阶；同状态重拍仅 0.16 / 0.17</td></tr>
-        <tr><td>下眼睑外侧竖影</td><td>关头发投影仍在、关睫毛投影即消。保留可见睫毛几何，关闭其投影。</td><td>以关闭投影为参照，两处眼下区域原投影相差 10.37 / 9.02 色阶</td></tr>
-        <tr><td>顶光下脸颊硬三角</td><td>头部内侧眼眶/口腔网格被当成外部投影体，绕开脸部自影许可。仅关内部 8 个分区投影，保留几何。</td><td>84° 顶光，仅处理 3 个分区仍有残留，扩至 8 个分区后硬块消失</td></tr>
-        <tr><td>嘴角旁交界折线</td><td>原角度场零平滑烘焙导致局部折角。按有效覆盖归一化做高斯平滑，设鼻、口、上眼周保护图。</td><td>阈值平均改 0.32°（最大 6°）；51 光位补测左颊 220×36 px 差 2.18/255（复拍 0.35），原曝光下变化仍轻微</td></tr>
-      </table>
+      <h2>五类投影问题 · 逐项定位</h2>
+      <ul>
+        <li><b>发片投影过重：</b>额头多条杂乱暗纹 → 改用真实发片采集的屏幕空间发影。</li>
+        <li><b>内眼角暗弧：</b>顶光下眉毛投出暗弧 → 眉毛保持可见，只关投影。</li>
+        <li><b>下眼睑竖影：</b>来自睫毛投影 → 保留睫毛几何，关闭其投影。</li>
+        <li><b>脸颊硬三角：</b>眼眶、口腔内部网格被当成外部投影体 → 关闭内部分区投影。</li>
+        <li><b>嘴角交界折线：</b>角度图烘焙缺平滑 → 加平滑并保护鼻、口、眼周。</li>
+      </ul>
       <div class="row c2" style="margin-top: 2.6mm;">
-        <figure><img src="assets/11655e2c0cb17e9f6d62250219291c63.jpg" alt="投影与明暗交界分项特写"><figcaption>12-01 最新分项特写（每格左修前、右修后）：发片 RT、眉毛暗弧、睫毛竖影、嘴角折线</figcaption></figure>
-        <figure><img src="assets/ec36fa282f960228ab75bab053dbe3e9.jpg" alt="正面抬高主光 35 度鼻影系统对照"><figcaption>正面抬高主光 35° 整套配置对照：左鼻底暗影连成块，右中间减弱、双侧鼻孔仍保留层次</figcaption></figure>
+        <figure><img src="assets/11655e2c0cb17e9f6d62250219291c63.jpg" alt="投影与明暗交界分项特写"><figcaption>分项特写：左修前 · 右修后</figcaption></figure>
+        <figure><img src="assets/ec36fa282f960228ab75bab053dbe3e9.jpg" alt="正面抬高主光鼻影对照"><figcaption>正面顶光鼻影对照</figcaption></figure>
       </div>
     </section>
 
     <div class="foot"><span>林朗逸 · UE5 Technical Artist</span><span>2 / 3</span></div>
   </section>
 
-  <!-- 第 3 页：Blender 工具链、运动与时域稳定、跨模型迁移 -->
+  <!-- 第 3 页：Blender 工具链、时域稳定 -->
   <section class="page pg">
-    <div class="run"><span>作品 03 · 写实角色面部 SDF 光照与时域稳定</span><span>制作工具 · 时域稳定 · 迁移边界</span></div>
+    <div class="run"><span>作品 03 · 写实角色面部 SDF 光照与时域稳定</span><span>制作工具 · 时域稳定</span></div>
 
     <section class="sec first" style="margin-top: 3.6mm;">
-      <h2>制作工具 · Face SDF Paint 0.6.9（Blender 5.2.2 LTS）</h2>
+      <h2>制作工具 · Face SDF Paint（Blender 插件）</h2>
       <ul>
-        <li><b>起稿与扫光预览：</b>选中头部网格与脸部材质槽建立工作副本，支持模型起稿或 Cycles 烘焙起稿；拖动光向或时间轴连续检查交界经过眼、鼻、嘴是否跳变，四通道模式可切单通道与最终合成。</li>
-        <li><b>分通道局部自影：</b>载入已有 PNG 在 3D 工作副本或 UV 画布单独编辑一个通道；实录仅改鼻底 G 通道，导出前后逐像素核对 R / B / A 差异均为 0。</li>
-        <li><b>导出与 UE 同路径刷新：</b>支持旧左右阈值 1024² RGBA16、局部自影 2048² RGBA8 及四通道 RGBA16（R 基础形 / G 细节 / B 柔化 / A 背光）；覆盖同路径后 UE 刷新并保持另一槽绑定，130×127 px 鼻区水平换图差 4.94/255。</li>
+        <li><b>起稿与扫光预览：</b>从模型或烘焙起稿，拖动光向连续检查交界经过眼、鼻、嘴时是否跳变。</li>
+        <li><b>分通道局部自影：</b>在 3D 视图或 UV 画布单独编辑一个通道，其余通道不受影响。</li>
+        <li><b>导出即刷新：</b>多种通道格式导出，覆盖同路径后 UE 直接刷新。</li>
       </ul>
       <div class="row c2">
-        <figure><img src="assets/8a16f4abe80c607f83f80fef5249023e.jpg" alt="Face SDF Paint 起稿与扫光预览"><figcaption>模型起稿与扫光预览：连续扫过正侧与背光，实时检查眼鼻嘴明暗交界</figcaption></figure>
-        <figure><img src="assets/83e03d6adfacb23186f00a7807f1835e.jpg" alt="Face SDF Paint 局部自影通道编辑"><figcaption>局部自影通道编辑：UV 与 3D 视图联动调整鼻底 G 通道，其余通道零改动</figcaption></figure>
+        <figure><img src="assets/8a16f4abe80c607f83f80fef5249023e.jpg" alt="起稿与扫光预览"><figcaption>起稿与扫光预览</figcaption></figure>
+        <figure><img src="assets/83e03d6adfacb23186f00a7807f1835e.jpg" alt="局部自影通道编辑"><figcaption>局部通道编辑</figcaption></figure>
       </div>
     </section>
 
     <section class="sec">
-      <h2>运动镜头与角色时域稳定（写实片与 CC0 量化分栏口径）</h2>
-      <figure><img src="assets/4670622f8746df2a85e8e705d08bafb5.jpg" alt="写实角色运动镜头 96 机位对照"><figcaption>写实角色运动镜头（12-01 最新母片）：同轨 96 机位、两栏均启用 TSR，4 秒常速 + 8 秒 0.5× 放大眼鼻嘴</figcaption></figure>
+      <h2>运动镜头与时域稳定</h2>
+      <figure><img src="assets/4670622f8746df2a85e8e705d08bafb5.jpg" alt="写实角色运动镜头对照"><figcaption>运动镜头对照</figcaption></figure>
       <ul style="margin-top: 2mm;">
-        <li><b>写实角色运动对照（上图）：</b>两侧同时切换面部配置且均启用 TSR（方法 4），用于审阅运动中睫缘、鼻侧与唇线的阴影连贯性；未单测 AA 开关，不将降闪比例归因于写实片。</li>
-        <li><b>独立 CC0 头模量化（<code>face-sdf-lab</code>）：</b>静态头模相机每帧平移 0.055 cm 采 32 帧，384² 对照 1536² 无 AA 参考（4× 降采样）。默认 3° 软边下，材质解析滤波使无 AA 眼鼻嘴误差从 <code>0.008106</code> 降至 <code>0.007253</code>（<b>−10.53%</b>）；硬边夹具下降 <b>−66.10%</b>。</li>
-        <li><b>TSR 纠错与自动回退：</b>同一滤波在 TSR 下误差反升 5.64%；改为按 <code>r.AntiAliasingMethod</code> 自动关闭额外加宽，TSR 下 32/32 帧与基线逐帧同哈希，整帧 GPU 差 +0.15%（低于 2% 判定线）。</li>
+        <li><b>运动中的阴影连贯：</b>镜头移动时睫缘、鼻侧与唇线的阴影保持连贯。</li>
+        <li><b>抗闪烁滤波：</b>在公开头模上验证，无抗锯齿时眼鼻嘴的闪烁误差下降 10.53%。</li>
+        <li><b>TSR 自动回退：</b>检测到 TSR 时自动关闭额外加宽，与基线逐帧一致。</li>
       </ul>
-      <p class="note"><b>跨模型迁移与工程边界：</b>面部空间角度查询、投影按身份分离、真实发片 Screen/RT 三项运算可跨角色复用；新角色需重绑 UV、头部三轴、网格分件及发片槽。当前单角色未含同硬件配对 GPU 计时与多角色并发 RT 调度，已如实标明。</p>
     </section>
 
     <div class="foot"><span>完整实拍、工具图与开源实验：hunshuiDD.github.io/Work-SDF.dc.html</span><span>3 / 3</span></div>

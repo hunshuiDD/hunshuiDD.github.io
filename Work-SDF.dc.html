@@ -104,14 +104,14 @@ html body [data-reveal]{opacity:1;transform:none;transition:none}
 
 <section class="intro" style="padding-bottom: clamp(48px, 7vh, 80px)">
   <div class="wrap" style="display: flex; flex-direction: column; gap: 28px">
-    <span class="side-label" data-reveal>CASE · 个人渲染项目 · 定制 UE 5.8.3</span>
+    <span class="side-label" data-reveal>CASE · 个人渲染项目 · 定制 Unreal Engine</span>
     <h1 data-reveal style="margin: 0; font-family: var(--serif); font-weight: 900; font-size: clamp(36px, 5vw, 68px); line-height: 1.15">写实角色面部 SDF<br>光照与时域稳定</h1>
-    <p class="big" style="margin: 0; max-width: 46em; font-family: var(--serif); font-size: clamp(19px, 1.7vw, 24px); line-height: 1.8"><span class="lly-sr">写实脸在动态主光下既保留写实皮肤，又能像手绘一样控制明暗交界：改 UE 5.8.3 引擎新增面部着色模型和脸部独立虚拟阴影贴图，鼻翼、眼窝的横伸硬边收回，五类投影问题逐一修复。</span><sc-for list="{{pitch}}" as="c" hint-placeholder-count="40"><span aria-hidden="true" class="lly-hl" data-key="{{c.key}}">{{c.ch}}</span></sc-for></p>
+    <p class="big" style="margin: 0; max-width: 46em; font-family: var(--serif); font-size: clamp(19px, 1.7vw, 24px); line-height: 1.8"><span class="lly-sr">写实皮肤保留散射和高光，面部 SDF 随主光塑造明暗交界。鼻侧阴影收回，眼窝和唇周更干净。</span><sc-for list="{{pitch}}" as="c" hint-placeholder-count="40"><span aria-hidden="true" class="lly-hl" data-key="{{c.key}}">{{c.ch}}</span></sc-for></p>
     <div class="case-facts" data-reveal style="max-width: 780px">
-      <div class="row"><span>背景</span><span>西山居技术美术（渲染方向）实习期间的研究方向</span></div>
+      <div class="row"><span>背景</span><span>西山居技术美术（渲染方向）实习项目，独立负责</span></div>
       <div class="row"><span>角色</span><span>独立完成定制引擎源码改动、RT 发影、Blender 工具插件、烘焙与实测</span></div>
-      <div class="row"><span>引擎</span><span>定制 Unreal Engine 5.8.3 源码 · DX12 / SM6（本页写实图均取自 12-01 最新母片）</span></div>
-      <div class="row"><span>技术栈</span><span>面部 Shading Model（ID 14）· 脸部 VSM · Screen/RT 发影 · Face SDF Paint 0.6.9 / Blender 5.2.2 LTS · CC0 开源实验</span></div>
+      <div class="row"><span>引擎</span><span>定制 Unreal Engine 源码</span></div>
+      <div class="row"><span>技术栈</span><span>面部 Shading Model · VSM · Screen/RT 发影 · Face SDF Paint · CC0 开源实验</span></div>
       <div class="row"><span>仓库</span><span><a href="https://github.com/hunshuiDD/face-sdf-lab" style="color: var(--clay-ink)">hunshuiDD/face-sdf-lab ↗</a></span></div>
     </div>
   </div>
@@ -121,34 +121,33 @@ html body [data-reveal]{opacity:1;transform:none;transition:none}
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <span class="no" data-reveal="">01 · 定制 UE 5.8.3 引擎架构与六光向对照</span>
-        <h2 data-reveal="">保留写实皮肤，<br>把交界与投影管起来。</h2>
+        <span class="no" data-reveal="">01 · 面部着色与光向对照</span>
+        <h2 data-reveal="">保留写实皮肤，<br>控制明暗交界。</h2>
       </div>
     </div>
     <ul class="lly-cando" style="margin-bottom: 40px">
-      <li data-reveal=""><span>01</span><b>新增着色模型（ID 14）</b><em>在 <code>EngineTypes.h</code> / <code>ShadingCommon.ush</code> / <code>ShadingModels.ush</code> 注册新 Shading Model 并分派至原生 <code>SubsurfaceProfileBxDF</code>；材质提交明暗值写入 GBuffer <code>CustomData.g</code>，作用权重、自影保留与间接光区域打包进 <code>.b</code>，底色、法线与皮肤散射原样保留。</em></li>
-      <li data-reveal=""><span>02</span><b>只对脸、只对标记主光</b><em>主光标志由 <code>LightComponent</code> 传入 <code>DeferredLightingCommon.ush</code>，仅对标记主光、ID 14 且权重大于零的像素执行：实拍总权重 1、漫反射与高光跟随各 0.5，其余场景灯仍按原生 PBR 着色。</em></li>
-      <li data-reveal=""><span>03</span><b>脸部独立 VSM 投影分离</b><em>在 <code>ShadowSceneRenderer</code> 为标记的脸部投影体建立独立方向光虚拟阴影贴图（实拍 <code>Split=1</code>、<code>SoftAngle=8°</code>），接收端按区域许可计算脸自身自影（语义保留 0.35 + 独立鼻孔保留）后再与外部遮挡合成。</em></li>
-      <li data-reveal=""><span>04</span><b>真实发片 Screen/RT 发影</b><em>用真实发片采集副本与黑脸遮挡副本写入 800×960 RT，水平/垂直渐进滤波 0.6 cm、默认偏移 1 cm（硬上限 10 cm，UV 上限 0.25，实拍最大 0.01881 UV），关闭副本间接光/反射参与以杜绝主画面渗绿。</em></li>
+      <li data-reveal=""><span>01</span><b>面部着色模型</b><em>复用原生皮肤 BxDF 和 GBuffer，保留皮肤高光与次表面散射。</em></li>
+      <li data-reveal=""><span>02</span><b>主光塑形</b><em>面部 SDF 随主光改变明暗边界，其余灯光保持原生 PBR。</em></li>
+      <li data-reveal=""><span>03</span><b>独立 VSM</b><em>脸部 VSM 将自影和外部投影分开，保留鼻孔等需要的阴影。</em></li>
+      <li data-reveal=""><span>04</span><b>真实发片 Screen/RT 发影</b><em>发片阴影落在额头，杂乱暗纹和边缘渗绿得到修复。</em></li>
     </ul>
     <div class="lly-kpis" data-reveal="" style="margin-bottom: 48px">
-      <div><b>ID 14</b><span>定制 UE 5.8.3 新增面部 Shading Model，复用原生 SSS BxDF</span></div>
-      <div><b>6 向 · 360°</b><span>正前 / 45° / 90° / 135° / 顶 60° / 底 −30° 同曝光逐项对照</span></div>
-      <div><b>2,474 → 0</b><span>发影采集副本关闭间接光/反射参与，794 张源帧全量 0 绿像素</span></div>
-      <div><b>−10.53%</b><span>CC0 独立测试头模无 AA 眼鼻嘴时域误差（TSR 下自动回退 32/32 同哈希）</span></div>
+      <div><b>6 个光向</b><span>原生 PBR 与面部 SDF 对照</span></div>
+      <div><b>2,474 → 0</b><span>发影绿边像素，794 帧全量核对</span></div>
+      <div><b>−10.53%</b><span>CC0 头模无抗锯齿时的面部闪烁误差</span></div>
     </div>
     <div style="display: flex; flex-direction: column; gap: 40px">
       <figure class="lly-slot-fig" data-reveal="">
         <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/ebf2d8da6f7631b64598bd55eaf2d0a3.jpg" width="1600" height="920" alt="侧前光同机位：左原生 PBR，右面部 SDF 与 RT 发影" loading="lazy" style="display: block; width: 100%; height: auto;"></div>
-        <figcaption><span>侧前光同机位 · 左原生 PBR 与直接投影（鼻翼硬边横伸），右面部 SDF v009 与 RT 发影（阴影收回鼻侧、皮肤高光与鼻尖形体保留）</span><span class="mono">12-01 最新实拍</span></figcaption>
+        <figcaption>侧前光：左原生 PBR · 右面部 SDF</figcaption>
       </figure>
       <figure class="lly-slot-fig" data-reveal="">
         <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/34f8182de8f68e617bed9d344973e5b6.jpg" width="1600" height="696" alt="六个光向，每格左原生 PBR、右面部 SDF 与 RT 发影" loading="lazy" style="display: block; width: 100%; height: auto;"></div>
-        <figcaption><span>六个光照方向 · 0° / 45° / 90° / 135° / 顶 60° / 底 −30° · 每格左原生、右面部 SDF v009 与 RT 发影</span><span class="mono">12-01 最新实拍</span></figcaption>
+        <figcaption>六个光向：每格左原生 PBR · 右面部 SDF</figcaption>
       </figure>
       <figure class="lly-slot-fig" data-reveal="">
-        <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/803990d173e1f9323534bb07bb648774.jpg" width="1600" height="912" alt="侧光 90 度与侧逆光 135 度眼周近景同曝光对照" loading="lazy" style="display: block; width: 100%; height: auto;"></div>
-        <figcaption><span>侧光 90° 与侧逆光 135° 眼周近景 · 同曝光下观察亮侧内眼角暗带宽度与暗面过渡</span><span class="mono">12-01 最新实拍</span></figcaption>
+        <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/803990d173e1f9323534bb07bb648774.jpg" width="1600" height="912" alt="侧光与侧逆光下的眼周对照" loading="lazy" style="display: block; width: 100%; height: auto;"></div>
+        <figcaption>侧光与侧逆光眼周</figcaption>
       </figure>
     </div>
   </div>
@@ -158,45 +157,44 @@ html body [data-reveal]{opacity:1;transform:none;transition:none}
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <span class="no" data-reveal="">02 · 五类投影问题单变量归因与 RT 发影验证</span>
-        <h2 data-reveal="">一类一类拆开测，<br>修一处不牵连别处。</h2>
+        <span class="no" data-reveal="">02 · 投影修复</span>
+        <h2 data-reveal="">额头、眼周与唇边的阴影</h2>
       </div>
     </div>
-    <p style="margin: 0 0 28px; max-width: 60em; font-size: 15px; line-height: 1.85; color: var(--ink-soft);" data-reveal="">原生 PBR 在动态主光下不仅有鼻翼硬边，还会叠加发片、眉毛、睫毛、头部内部网格与角度场五类局部干扰。每类问题均在固定机位、固定曝光下用单变量开关隔离定位，并记录修前/修后区域均值差与同态重拍噪声。</p>
     <div style="overflow-x: auto; margin-bottom: 36px" data-reveal="">
       <table style="width: 100%; border-collapse: collapse; color: var(--ink-soft); font: 400 14px/1.65 var(--sans);">
         <thead>
           <tr>
-            <th style="padding: 10px 10px 10px 0; border-bottom: 1.5px solid var(--ink); text-align: left; font: 600 12px var(--mono); letter-spacing: .06em; color: var(--muted); white-space: nowrap;">观察部位</th>
-            <th style="padding: 10px 10px; border-bottom: 1.5px solid var(--ink); text-align: left; font: 600 12px var(--mono); letter-spacing: .06em; color: var(--muted);">根因定位 → 修复方案</th>
-            <th style="padding: 10px 0 10px 10px; border-bottom: 1.5px solid var(--ink); text-align: left; font: 600 12px var(--mono); letter-spacing: .06em; color: var(--muted);">实测证据（8 位色阶 / 像素）</th>
+            <th style="padding: 10px 10px 10px 0; border-bottom: 1.5px solid var(--ink); text-align: left; font: 600 12px var(--mono); letter-spacing: .06em; color: var(--muted); white-space: nowrap;">问题</th>
+            <th style="padding: 10px 10px; border-bottom: 1.5px solid var(--ink); text-align: left; font: 600 12px var(--mono); letter-spacing: .06em; color: var(--muted);">处理</th>
+            <th style="padding: 10px 0 10px 10px; border-bottom: 1.5px solid var(--ink); text-align: left; font: 600 12px var(--mono); letter-spacing: .06em; color: var(--muted);">效果</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td style="padding: 11px 10px 11px 0; border-bottom: 1px solid var(--line); font-weight: 700; color: var(--ink); white-space: nowrap;">发片投影过重</td>
-            <td style="padding: 11px 10px; border-bottom: 1px solid var(--line);">发片直接投影在额头拉出杂乱暗纹。可见发片不变，改由真实发片+黑脸遮挡副本采集 800×960 Screen/RT 遮罩（渐进模糊 0.6 cm、默认偏移 1 cm），并关闭副本间接光/距离场/光追/反射参与。</td>
-            <td style="padding: 11px 0 11px 10px; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 13px;">额头 17,002 px 独立开关 RT 差 3.64 / 1.94 / 4.95（同态重拍 0.44）；隔离后全视口绿边 2,474 → 0（794 帧全量 0）；最大位移 0.01881 UV（上限 0.25）</td>
+            <td style="padding: 11px 10px; border-bottom: 1px solid var(--line);">改用真实发片采集的 Screen/RT 发影。</td>
+            <td style="padding: 11px 0 11px 10px; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 13px;">额头暗纹减轻，绿边消失。</td>
           </tr>
           <tr>
             <td style="padding: 11px 10px 11px 0; border-bottom: 1px solid var(--line); font-weight: 700; color: var(--ink); white-space: nowrap;">内眼角下方暗弧</td>
-            <td style="padding: 11px 10px; border-bottom: 1px solid var(--line);">顶光下眉毛组件作为外部投影体向内眼角投影。保持眉毛可见与原睫毛投影，仅关眉毛投影。</td>
-            <td style="padding: 11px 0 11px 10px; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 13px;">60° 顶光，左右眼角区域变化 18.85 / 18.12 色阶；同状态重拍仅 0.16 / 0.17</td>
+            <td style="padding: 11px 10px; border-bottom: 1px solid var(--line);">保留眉毛，关闭眉毛投影。</td>
+            <td style="padding: 11px 0 11px 10px; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 13px;">顶光下内眼角暗弧减轻。</td>
           </tr>
           <tr>
             <td style="padding: 11px 10px 11px 0; border-bottom: 1px solid var(--line); font-weight: 700; color: var(--ink); white-space: nowrap;">外侧下睑竖影</td>
-            <td style="padding: 11px 10px; border-bottom: 1px solid var(--line);">关头发投影仍在、关睫毛投影即消。保留可见睫毛几何，关闭其投影。</td>
-            <td style="padding: 11px 0 11px 10px; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 13px;">以关闭投影为参照，两处眼下区域原投影相差 10.37 / 9.02 色阶</td>
+            <td style="padding: 11px 10px; border-bottom: 1px solid var(--line);">保留睫毛几何，关闭睫毛投影。</td>
+            <td style="padding: 11px 0 11px 10px; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 13px;">下眼睑竖影消失。</td>
           </tr>
           <tr>
             <td style="padding: 11px 10px 11px 0; border-bottom: 1px solid var(--line); font-weight: 700; color: var(--ink); white-space: nowrap;">顶光脸颊硬三角</td>
-            <td style="padding: 11px 10px; border-bottom: 1px solid var(--line);">眼眶与口腔内部网格被当作外部投影体，绕开脸部自影许可。仅关内部 8 个分区投影，保留几何。</td>
-            <td style="padding: 11px 0 11px 10px; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 13px;">84° 顶光，处理 3 个分区仍有残留，扩至 8 个分区后硬块消失</td>
+            <td style="padding: 11px 10px; border-bottom: 1px solid var(--line);">关闭眼眶和口腔内部网格的投影。</td>
+            <td style="padding: 11px 0 11px 10px; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 13px;">脸颊硬块消失。</td>
           </tr>
           <tr>
             <td style="padding: 11px 10px 11px 0; border-bottom: 1px solid var(--line); font-weight: 700; color: var(--ink); white-space: nowrap;">嘴角旁交界折线</td>
-            <td style="padding: 11px 10px; border-bottom: 1px solid var(--line);">原烘焙角度场零平滑产生局部折角。按有效覆盖归一化做高斯平滑，并设鼻、口、上眼周保护图。</td>
-            <td style="padding: 11px 0 11px 10px; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 13px;">阈值均值改 0.32°（最大 6°）；51 光位补测左颊 220×36 px 差 2.18/255（复拍 0.35），原曝光下变化仍轻微</td>
+            <td style="padding: 11px 10px; border-bottom: 1px solid var(--line);">平滑角度图，保护眼鼻嘴周围。</td>
+            <td style="padding: 11px 0 11px 10px; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 13px;">嘴角交界折线略有缓和。</td>
           </tr>
         </tbody>
       </table>
@@ -204,16 +202,16 @@ html body [data-reveal]{opacity:1;transform:none;transition:none}
     <div style="display: flex; flex-direction: column; gap: 36px">
       <figure class="lly-slot-fig" data-reveal="">
         <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/11655e2c0cb17e9f6d62250219291c63.jpg" width="1600" height="900" alt="投影与明暗交界分项特写：发片 RT、眉毛暗弧、睫毛竖影、嘴角折线" loading="lazy" style="display: block; width: 100%; height: auto;"></div>
-        <figcaption><span>投影与明暗交界 · 四项分项特写（每格左修前、右修后，同机位同帧光向）</span><span class="mono">12-01 最新特写</span></figcaption>
+        <figcaption>分项特写：左修前 · 右修后</figcaption>
       </figure>
       <div class="lly-grid2">
         <figure class="lly-slot-fig" data-reveal="">
           <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/76b00b43834cd3dffbb039e1f6a2554c.jpg" width="1600" height="816" alt="历史修复同机位复现：嘴角、内部网格八段投影、睫毛、发片" loading="lazy" style="display: block; width: 100%; height: auto;"></div>
-          <figcaption><span>历史修复同机位复现 · 含顶光眼口内部 8 分区投影隔离</span><span class="mono">12-01 最新实拍</span></figcaption>
+          <figcaption>眼口投影隔离</figcaption>
         </figure>
         <figure class="lly-slot-fig" data-reveal="">
-          <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/ec36fa282f960228ab75bab053dbe3e9.jpg" width="1600" height="754" alt="正面抬高主光 35 度的鼻影系统对照" loading="lazy" style="display: block; width: 100%; height: auto;"></div>
-          <figcaption><span>正面抬高主光 35° · 左鼻底暗影连成块，右中间减弱、双侧鼻孔仍暗</span><span class="mono">12-01 最新实拍</span></figcaption>
+          <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/ec36fa282f960228ab75bab053dbe3e9.jpg" width="1600" height="754" alt="正面顶光下的鼻影对照" loading="lazy" style="display: block; width: 100%; height: auto;"></div>
+          <figcaption>正面顶光鼻影对照</figcaption>
         </figure>
       </div>
     </div>
@@ -224,31 +222,31 @@ html body [data-reveal]{opacity:1;transform:none;transition:none}
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <span class="no" data-reveal="">03 · 自研制作工具 · Face SDF Paint（Blender 插件）</span>
-        <h2 data-reveal="">从模型起稿到 UE 刷新，<br>美术直接上手画。</h2>
+        <span class="no" data-reveal="">03 · Face SDF Paint（Blender 插件）</span>
+        <h2 data-reveal="">绘制角度图，实时扫光</h2>
       </div>
     </div>
     <ul class="lly-cando" style="margin-bottom: 44px">
-      <li data-reveal=""><span>01</span><b>模型起稿与扫光预览</b><em>使用 <b>Face SDF Paint 0.6.9 / Blender 5.2.2 LTS</b>：选择带 UV 的头部网格与脸部材质槽建立工作副本，支持模型起稿或 Cycles 烘焙；拖动光向或时间轴连续扫过眼、鼻、嘴检查跳变，四通道模式可切单通道与最终合成。</em></li>
-      <li data-reveal=""><span>02</span><b>单通道局部自影编辑</b><em>载入已有 PNG 在 3D 工作副本或 UV 画布单独绘制一个通道；本次演示只修改鼻底 G 通道，导出前后逐像素核对 R / B / A 三个非目标通道差异均为 0。</em></li>
-      <li data-reveal=""><span>03</span><b>RGBA16 导出与 UE 换图</b><em>支持旧左右阈值 1024² RGBA16、局部自影 2048² RGBA8 及四通道 RGBA16（R 基础形 / G 细节 / B 柔化 / A 背光）；覆盖同路径后 UE 直接刷新并保持另一槽绑定，130×127 px 鼻区水平换图实测 RGB 均差 4.94/255。</em></li>
+      <li data-reveal=""><span>01</span><b>起稿与扫光预览</b><em>从模型或 Cycles 烘焙起稿，拖动光向查看交界经过眼鼻嘴时的变化。</em></li>
+      <li data-reveal=""><span>02</span><b>局部通道绘制</b><em>在模型或 UV 画布上单独调整鼻侧等部位的自影。</em></li>
+      <li data-reveal=""><span>03</span><b>导出到 UE</b><em>覆盖贴图后，UE 直接刷新效果。</em></li>
     </ul>
     <div class="lly-grid2">
       <figure class="lly-slot-fig" data-reveal="">
         <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/72cbbf63bf17e04a9ca8049011a5f171.jpg" width="1600" height="900" alt="写实角色 UV 与 Face SDF Paint 面板入口" loading="lazy" style="display: block; width: 100%; height: auto;"></div>
-        <figcaption><span>01 · 面板入口与头部网格 / UV / 材质槽核对</span><span class="mono">BLENDER 5.2.2</span></figcaption>
+        <figcaption>Face SDF Paint 面板</figcaption>
       </figure>
       <figure class="lly-slot-fig" data-reveal="">
         <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/8a16f4abe80c607f83f80fef5249023e.jpg" width="1600" height="900" alt="模型起稿与扫光预览" loading="lazy" style="display: block; width: 100%; height: auto;"></div>
-        <figcaption><span>02 · 模型起稿与连续扫光预览，实时检查交界形状</span><span class="mono">FACE SDF PAINT</span></figcaption>
+        <figcaption>起稿与扫光预览</figcaption>
       </figure>
       <figure class="lly-slot-fig" data-reveal="">
-        <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/83e03d6adfacb23186f00a7807f1835e.jpg" width="1600" height="900" alt="UV 与 3D 视图联动编辑局部自影 G 通道" loading="lazy" style="display: block; width: 100%; height: auto;"></div>
-        <figcaption><span>03 · 局部自影控制图：仅改鼻底 G 通道，R / B / A 零改动</span><span class="mono">SINGLE CHANNEL</span></figcaption>
+        <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/83e03d6adfacb23186f00a7807f1835e.jpg" width="1600" height="900" alt="在 UV 画布与模型上编辑局部自影" loading="lazy" style="display: block; width: 100%; height: auto;"></div>
+        <figcaption>局部通道编辑</figcaption>
       </figure>
       <figure class="lly-slot-fig" data-reveal="">
         <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/d495ca29880530311be7c06981a480cf.jpg" width="1600" height="900" alt="导出后 UE 同机位水平换图对照" loading="lazy" style="display: block; width: 100%; height: auto;"></div>
-        <figcaption><span>04 · 导出覆盖后 UE 同机位水平换图对照（鼻区 MAD 4.94/255）</span><span class="mono">UE 5.8.3</span></figcaption>
+        <figcaption>UE 换图对照</figcaption>
       </figure>
     </div>
   </div>
@@ -259,31 +257,31 @@ html body [data-reveal]{opacity:1;transform:none;transition:none}
     <div class="sec-head">
       <div>
         <span class="no" data-reveal="">04 · 运动镜头与角色时域稳定</span>
-        <h2 data-reveal="">关闭 AA 有改善，<br>TSR 下退回基线。</h2>
+        <h2 data-reveal="">镜头移动时，<br>面部阴影保持连贯。</h2>
       </div>
     </div>
     <ul class="lly-cando" style="margin-bottom: 44px">
-      <li data-reveal=""><span>01</span><b>写实角色运动对照（TSR）</b><em>同轨 96 个相机位置、4 秒常速 + 8 秒 0.5× 放大眼鼻嘴，两栏均启用 TSR（方法 4）用于比较运动中的阴影形状连贯性；未单独采 AA 开关对照，不做 AA 降闪归因。</em></li>
-      <li data-reveal=""><span>02</span><b>独立 CC0 头模量化</b><em>开源仓库 <code>face-sdf-lab</code>：CC0 静态头模、移动相机（每帧 0.055 cm）采 32 帧，384² 对照关闭 AA 的 1536² 参考（4× 降采样）。3° 默认软边下，材质解析滤波使无 AA 眼鼻嘴误差闪烁下降 <b>10.53%</b>（0.008106 → 0.007253）；硬边夹具下降 <b>66.10%</b>（0.019750 → 0.006695）。</em></li>
-      <li data-reveal=""><span>03</span><b>TSR 纠错与三条描边实拍</b><em>同一滤波在 TSR 下误差反而上升 5.64%；改为按 <code>r.AntiAliasingMethod</code> 自动关闭额外加宽后，TSR 下 32/32 帧与基线逐帧同哈希，整帧 GPU 差 +0.15%（低于 2% 判定线）。反面壳、TSR 前模板、TSR 后模板三条描边路径各采 32 帧真实视口对照。</em></li>
+      <li data-reveal=""><span>01</span><b>角色运动对照</b><em>启用 TSR 时，镜头移动中的睫缘、鼻侧和唇线阴影保持连贯。</em></li>
+      <li data-reveal=""><span>02</span><b>公开头模验证</b><em>关闭抗锯齿时，材质滤波减轻眼鼻嘴的闪烁。</em></li>
+      <li data-reveal=""><span>03</span><b>TSR 回退</b><em>有 TSR 时自动关闭额外加宽，恢复到原有表现。</em></li>
     </ul>
     <div style="display: flex; flex-direction: column; gap: 40px">
       <figure class="lly-slot-fig" data-reveal="">
         <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/4670622f8746df2a85e8e705d08bafb5.jpg" width="1600" height="900" alt="写实角色运动镜头下的眼鼻嘴对照" loading="lazy" style="display: block; width: 100%; height: auto;"></div>
-        <figcaption><span>写实角色运动镜头 · 同轨 96 个机位，两栏均启用 TSR，0.5× 放大眼鼻嘴</span><span class="mono">12-01 最新母片</span></figcaption>
+        <figcaption>运动镜头对照</figcaption>
       </figure>
       <figure class="lly-slot-fig" data-reveal="">
-        <div style="border: 1px solid var(--line); background: #121310;"><video src="assets/7c57c5ac82d97e40725995f12093be16.mp4" width="1280" height="640" aria-label="40 秒时域审片 · CC0 公开头模" controls="" playsinline="" preload="metadata" style="display: block; width: 100%; height: auto;"></video></div>
-        <figcaption><span>40 秒时域审片 · CC0 公开头模（face-sdf-lab 独立量化实验）</span><span class="mono">CC0 · 32 帧</span></figcaption>
+        <div style="border: 1px solid var(--line); background: #121310;"><video src="assets/7c57c5ac82d97e40725995f12093be16.mp4" width="1280" height="640" aria-label="公开头模时域对照" controls="" playsinline="" preload="metadata" style="display: block; width: 100%; height: auto;"></video></div>
+        <figcaption>公开头模时域对照</figcaption>
       </figure>
       <div class="lly-grid2">
         <figure class="lly-slot-fig" data-reveal="">
           <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/9aea670150d9718870254e41451f12fe.png" width="384" height="384" alt="眼、鼻、嘴 · 指标取样区域" style="display: block; width: 100%; height: auto;"></div>
-          <figcaption>眼、鼻、嘴 · 指标取样区域（CC0 头模）</figcaption>
+          <figcaption>眼鼻嘴取样区</figcaption>
         </figure>
         <figure class="lly-slot-fig" data-reveal="">
           <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/98a83e8756c228a41081a52b0e4e462f.jpg" width="1152" height="848" alt="真实视口 · 三种描边实帧对照" style="display: block; width: 100%; height: auto;"></div>
-          <figcaption>真实视口 · 三种描边实帧对照（CC0 头模）</figcaption>
+          <figcaption>描边路径对照</figcaption>
         </figure>
       </div>
     </div>
@@ -294,56 +292,51 @@ html body [data-reveal]{opacity:1;transform:none;transition:none}
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <span class="no" data-reveal="">05 · 开源复现（CC0 公开头模）· 烘焙、眼部缺口与迁移边界</span>
-        <h2 data-reveal="">公开可复现，<br>边界讲清楚。</h2>
+        <span class="no" data-reveal="">05 · CC0 头模开源复现</span>
+        <h2 data-reveal="">烘焙、修影与角色迁移</h2>
       </div>
     </div>
     <ul class="lly-cando" style="margin-bottom: 40px">
-      <li data-reveal=""><span>01</span><b>Cycles 烘焙与局部保护</b><em>基于 Blender Human Base Meshes CC0 头模完成 35 次多光向可见性烘焙，耳内保原、颈根强清理，三档清理对鼻口保护区 <b>97,116 个像素改动均为 0</b>；GPU 回读 8 样点相对源 PNG 最大误差 <code>0.0000073911</code>，双灯主光选择 F-3 自动化 1/1、9 组静态配置回读一致。</em></li>
-      <li data-reveal=""><span>02</span><b>侧逆光眼部缺口修复</b><em>+135° 侧逆光下，眼窝后壁比同列皮肤凹进约 3 cm 导致阈值晚约 16° 变暗形成方形凸出。改为前半脸投影至代理面取法线 + 开口眼洞补存左右 25.6° 偏航双阈值插值，正面 ±135° 交界凸出从 <b>35 → 7 px</b>、超 8 px 行数 <b>76 / 79 → 0 行</b>，3/4 −135° 从 58 → 15 px。</em></li>
-      <li data-reveal=""><span>03</span><b>跨模型迁移与工程边界</b><em><b>可跨角色复用</b>的是三项核心运算：面部空间光向角度查询、投影按投射者身份拆分、真实发片 Screen/RT 遮罩与限幅；<b>需按新模型重绑</b>的是 UV、头部三轴、网格分件/发片槽与眉睫投影取舍。当前单角色未做同硬件配对 GPU 计时与多角色并发 RT 调度。</em></li>
+      <li data-reveal=""><span>01</span><b>Cycles 烘焙</b><em>清理颈根时保留耳内细节，鼻口区域受到保护。</em></li>
+      <li data-reveal=""><span>02</span><b>修复侧逆光眼部缺口</b><em>调整眼部角度图后，眼窝处突出的方形阴影收窄。</em></li>
+      <li data-reveal=""><span>03</span><b>迁移到其他角色</b><em>光向查询、投影拆分和发影可复用。换模型需重绑 UV、头部朝向和发片。</em></li>
     </ul>
-    <div class="lly-kpis" data-reveal="" style="margin-bottom: 36px">
-      <div><b>97,116 px · 0</b><span>Cycles 三档清理对鼻口保护区像素改动量</span></div>
-      <div><b>35 → 7 px</b><span>CC0 正面 ±135° 侧逆光眼部交界最大凸出（超 8 px 行数 76/79 → 0）</span></div>
-      <div><b>9 / 9 一致</b><span>UE 5.8.3 六光向 + 三档擦除主光选灯与方向回读（双灯 1/1）</span></div>
-    </div>
     <div style="display: flex; flex-direction: column; gap: 40px">
       <figure class="lly-slot-fig" data-reveal="">
-        <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/75e50ff8e71e26b0e176ec3a64ccdef5.jpg" width="1920" height="1080" alt="+135° 侧逆光下眼部方形缺口修复前后对照，右侧附眼部 2 倍放大" loading="lazy" style="display: block; width: 100%; height: auto;"></div>
-        <figcaption><span>开源复现 · 侧逆光 +135° 眼部缺口修复前后（眼部 2× 最近邻放大）</span><span class="mono">CC0 · UE 5.8</span></figcaption>
+        <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/75e50ff8e71e26b0e176ec3a64ccdef5.jpg" width="1920" height="1080" alt="侧逆光下眼部缺口修复前后" loading="lazy" style="display: block; width: 100%; height: auto;"></div>
+        <figcaption>眼部缺口修复前后</figcaption>
       </figure>
       <figure class="lly-slot-fig" data-reveal="">
-        <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/77ae3971e13a6946432a351534c1cdf5.jpg" width="1920" height="1080" alt="光向 +135° 时单阈值 SDF 与本方案并排：左侧背光大面积全黑，右侧交界线连续" loading="lazy" style="display: block; width: 100%; height: auto;"></div>
-        <figcaption><span>开源复现 · 光向 +135° 单阈值 SDF（左）与本方案（右）并排</span><span class="mono">CC0 · UE 5.8</span></figcaption>
+        <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/77ae3971e13a6946432a351534c1cdf5.jpg" width="1920" height="1080" alt="侧逆光下，左侧背光成黑块，右侧明暗交界连续" loading="lazy" style="display: block; width: 100%; height: auto;"></div>
+        <figcaption>侧逆光 SDF 对照</figcaption>
       </figure>
       <div class="lly-grid2">
         <figure class="lly-slot-fig" data-reveal="">
           <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/f1f1c0cd67b7e6f0807a5f698692174d.png" width="1536" height="1420" alt="Cycles 可见性烘焙 · 三档清理" loading="lazy" style="display: block; width: 100%; height: auto;"></div>
-          <figcaption>Cycles 可见性烘焙 · 三档清理（CC0 头模）</figcaption>
+          <figcaption>Cycles 烘焙对照</figcaption>
         </figure>
         <figure class="lly-slot-fig" data-reveal="">
           <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/eff8667f101f6966192dd56573e9278a.png" width="1130" height="583" alt="局部差异 · 耳内与颈根" loading="lazy" style="display: block; width: 100%; height: auto;"></div>
-          <figcaption>局部差异 · 耳内保原与颈根强清理（CC0 头模）</figcaption>
+          <figcaption>耳内与颈根特写</figcaption>
         </figure>
       </div>
       <figure class="lly-slot-fig" data-reveal="">
-        <div style="border: 1px solid var(--line); background: #121310;"><video src="assets/8504dcca3d1f9dddc29136c0a118e024.mp4" width="1280" height="720" aria-label="40 秒光照审片 · CC0 公开头模" controls="" playsinline="" preload="metadata" style="display: block; width: 100%; height: auto;"></video></div>
-        <figcaption><span>40 秒光照审片 · CC0 公开头模六光向与屏幕擦除对照</span><span class="mono">CC0 · UE 5.8.3</span></figcaption>
+        <div style="border: 1px solid var(--line); background: #121310;"><video src="assets/8504dcca3d1f9dddc29136c0a118e024.mp4" width="1280" height="720" aria-label="公开头模扫光" controls="" playsinline="" preload="metadata" style="display: block; width: 100%; height: auto;"></video></div>
+        <figcaption>公开头模扫光</figcaption>
       </figure>
       <div class="lly-grid2">
         <figure class="lly-slot-fig" data-reveal="">
-          <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/cdd60eb2a7f25ce2ca2a7b0fbc764883.png" width="1024" height="1650" alt="UE 5.8.3 · 六个光向（CC0 头模）" loading="lazy" style="display: block; width: 100%; height: auto;"></div>
-          <figcaption>UE 5.8.3 · 六个光向（CC0 头模）</figcaption>
+          <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/cdd60eb2a7f25ce2ca2a7b0fbc764883.png" width="1024" height="1650" alt="公开头模的光向对照" loading="lazy" style="display: block; width: 100%; height: auto;"></div>
+          <figcaption>公开头模光向对照</figcaption>
         </figure>
         <div style="display: flex; flex-direction: column; gap: 22px">
           <figure class="lly-slot-fig" data-reveal="">
             <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/e362c77177682b06611ea39786a737cc.png" width="1080" height="1100" alt="UE 同光向 · 原始与强清理对照" loading="lazy" style="display: block; width: 100%; height: auto;"></div>
-            <figcaption>UE 同光向 · 原始与强清理对照（CC0 头模）</figcaption>
+            <figcaption>烘焙清理前后</figcaption>
           </figure>
           <figure class="lly-slot-fig" data-reveal="">
-            <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/3471555164499f16bdc276f05fffd979.png" width="1440" height="568" alt="光照矩阵工具 · 固定曝光，基本几何，12 / 12 张" loading="lazy" style="display: block; width: 100%; height: auto;"></div>
-            <figcaption>光照矩阵工具 · 固定曝光，12 / 12 张（CC0 头模）</figcaption>
+            <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/3471555164499f16bdc276f05fffd979.png" width="1440" height="568" alt="基本几何上的光照矩阵工具" loading="lazy" style="display: block; width: 100%; height: auto;"></div>
+            <figcaption>光照矩阵工具</figcaption>
           </figure>
         </div>
       </div>
@@ -596,8 +589,8 @@ class Component extends DCLogic {
     (this._cleanup || []).forEach(function (f) { f(); });
   }
   renderVals() {
-    var t = '写实脸在动态主光下既保留写实皮肤，又能像手绘一样控制明暗交界：改 UE 5.8.3 引擎新增面部着色模型和脸部独立虚拟阴影贴图，鼻翼、眼窝的横伸硬边收回，五类投影问题逐一修复。';
-    var keys = ['保留写实皮肤', '控制明暗交界', '面部着色模型', '横伸硬边收回'], m = [];
+    var t = '写实皮肤保留散射和高光，面部 SDF 随主光塑造明暗交界。鼻侧阴影收回，眼窝和唇周更干净。';
+    var keys = ["散射和高光", "面部 SDF", "明暗交界"], m = [];
     for (var i = 0; i < t.length; i++) m.push('0');
     keys.forEach(function (k) { for (var s = t.indexOf(k); s > -1; s = t.indexOf(k, s + 1)) for (var j = s; j < s + k.length; j++) m[j] = '1'; });
     return { toggleMenu: this.toggleMenu, pitch: t.split('').map(function (ch, i) { return { ch: ch, key: m[i] }; }) };

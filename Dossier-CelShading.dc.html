@@ -71,34 +71,34 @@
 
     <section class="sec first" style="margin-top: 5mm;">
       <h2>项目概述</h2>
-      <p><b>目标：</b>让二次元角色在 UE5 里换到不同灯光、不同场景都保持手绘感，同时跑得动。<b>做了什么：</b>自建头发、脸、身体、描边等 NPR 母材质和 31 个材质函数库；C++ 运行时每帧从场景里的多盏灯中选出一盏主光下发给角色，并给角色单独做自阴影；内描边做成渲染管线插件；配套参数复制、资产审计等编辑器工具。<b>效果：</b>脸上的 SDF 阴影不破碎，走近点光时光向平滑转过去；两套外观差别很大的形态共用同一批材质。<b>解决的问题：</b>原来多盏灯同时影响角色时明暗会乱跳，换到室内、无环境光、强彩光时暗部出错；硬件光追让帧率掉到 52 FPS。现在角色只认一盏主光，原生 1080p 回到 60 FPS。</p>
+      <p>让二次元角色在 UE5 里换到任何灯光和场景都保持手绘感，同时跑得动。自建头发、脸、身体、描边等 NPR 母材质和材质函数库；C++ 运行时每帧选出一盏主光下发给角色，并单独做角色自阴影；内描边做成渲染管线插件。</p>
       <div class="hl">
         <h2>项目亮点</h2>
         <ol>
-          <li><b>一个角色只认一盏主光</b>多盏灯每帧仲裁成唯一的主光下发给所有角色材质，走近点光时光向平滑接管，脸上的阴影不会突然翻面。</li>
-          <li><b>掉帧查到根因再改</b>用 RenderDoc 发现光追加速结构每帧重建了两次，改用软件追踪后原生 1080p 从 52.3 回到 60.2 FPS，GI 完整保留；另外五条看着有效的优化实测无效，没有采用。</li>
-          <li><b>不改引擎源码也能加渲染 Pass</b>内描边用插件插进渲染管线（DOF 之前），参数走控制台变量；一次解码 GBuffer 拿全法线、深度和着色模型。</li>
-          <li><b>加新形态只要建实例</b>两套形态共用同一批母材质，区别只在实例参数；改一个材质函数，所有形态和画质分档同步生效。</li>
+          <li><b>一个角色只认一盏主光</b>走近点光时光向平滑接管，脸上的阴影不会突然翻面。</li>
+          <li><b>掉帧查到根因再改</b>RenderDoc 定位到光追加速结构每帧重建两次，改用软件追踪后回到 60 FPS，GI 完整保留。</li>
+          <li><b>不改引擎源码也能加渲染 Pass</b>内描边用插件插进渲染管线，参数走控制台变量。</li>
+          <li><b>加新形态只要建实例</b>两套形态共用同一批母材质，改一个材质函数，所有形态同步生效。</li>
         </ol>
       </div>
       <div class="nums">
         <div class="num"><b>31</b><span>个材质函数组成 PBR / NPR 复用库</span></div>
-        <div class="num"><b>52.3 → 60.2</b><span>FPS · 原生 1080p 实测（19.12 → 16.60 ms）</span></div>
-        <div class="num"><b>−4.02%</b><span>整帧 GPU · 保留投影只降阴影档，三对 A/B 同向</span></div>
+        <div class="num"><b>52.3 → 60.2</b><span>FPS · 原生 1080p（19.12 → 16.60 ms）</span></div>
+        <div class="num"><b>−4.02%</b><span>整帧 GPU · 保留投影只降阴影档</span></div>
         <div class="num"><b>4 / 4</b><span>种环境预设下暗部不反、不吃黑、不发灰</span></div>
       </div>
     </section>
 
     <div class="row side" style="margin-top: 5mm;">
-      <figure><img src="assets/8866db4c8bea9b3790c2b6a65961130a.jpg" alt="" style="height: 60mm; object-fit: cover;"><figcaption>项目主视觉</figcaption></figure>
-      <figure><img src="assets/2d745e0cb27ec2a6d04520173c447005.jpg" alt="" style="height: 60mm; object-fit: cover;"><figcaption>面部：SDF 阴影、眼部与发饰材质</figcaption></figure>
+      <figure><img src="assets/8866db4c8bea9b3790c2b6a65961130a.jpg" alt="" style="height: 80mm; object-fit: cover;"><figcaption>项目主视觉</figcaption></figure>
+      <figure><img src="assets/75c257b77f3d6ecea1d9573780a406fe.jpg" alt="" style="height: 80mm; object-fit: cover;"><figcaption>面部 SDF 阴影</figcaption></figure>
     </div>
 
     <section class="sec">
       <h2>系统四层</h2>
       <div class="row side" style="margin-top: 0;">
-        <p>数据资产只描述“是什么”；角色组件负责“怎么应用、何时恢复”，逐帧按曲线计算权重并写入材质实例，结束后按快照回滚；材质实例只接收最终参数。High / Mid / Low 分档由质量数据资产统一描述，美术调分档不用打开材质图。分层后，每个问题都能归因到具体某一层。</p>
-        <figure><img src="assets/8f37cb4ff54101e47f8ab164be9cb17d.png" alt="" style="height: 30mm; object-fit: contain; background: #f6f5f0;"><figcaption>数据资产 → 调用入口 → 执行组件 → 材质实例</figcaption></figure>
+        <p>数据资产描述“是什么”，角色组件负责“怎么应用、何时恢复”，材质实例只接收最终参数；画质分档由数据资产统一管理，美术调分档不用打开材质图。</p>
+        <figure><img src="assets/8f37cb4ff54101e47f8ab164be9cb17d.png" alt="" style="height: 30mm; object-fit: contain; background: #f6f5f0;"><figcaption>系统分层</figcaption></figure>
       </div>
     </section>
 
@@ -113,10 +113,10 @@
       <h2>性能 · 一行 CVar，52 → 60 FPS</h2>
       <div class="row side" style="margin-top: 0;">
         <ul style="margin: 0;">
-          <li>瓶颈在渲染线程：Draw 20.86 ms、Frame 19.12 ms，GPU 只有 11.33 ms。降到 720p 能省 5–6 ms GPU，帧率却不涨，所以判断优化要看 Draw。</li>
-          <li>RenderDoc 确认同一帧重建了两次加速结构：自阴影采集视图一次、主视图一次。骨骼网格每帧有动画，硬件光追要每帧重建 BVH。</li>
-          <li>换成软件追踪，把成本转到有余量的 GPU 上，GI 完整保留。另有五条看似有效的优化经实测否掉，没有采用。</li>
-          <li>保留角色投影、只降阴影档位：整帧 GPU 中位数 5.659 → 5.431 ms（−4.02%），阴影两项合计 −21.5%，地面影子轮廓不变。</li>
+          <li>瓶颈在渲染线程而不是 GPU：降分辨率帧率不涨。</li>
+          <li>RenderDoc 确认自阴影采集和主视图各重建了一次光追加速结构。</li>
+          <li>换成软件追踪，把成本转到有余量的 GPU 上，GI 完整保留；几条看似有效的优化经实测否掉，没有采用。</li>
+          <li>保留角色投影、只降阴影档位：整帧 GPU −4.02%，阴影开销 −21.5%，地面影子轮廓不变。</li>
         </ul>
         <div class="row c2" style="margin-top: 0;">
           <figure class="crop-s"><img src="assets/bd1775488b140864b198c1ee23d1047f.png" alt=""><figcaption>A · 硬件光追 19.12 ms</figcaption></figure>
@@ -127,11 +127,11 @@
 
     <section class="sec">
       <h2>光照仲裁与角色自阴影</h2>
-      <p>每帧从主光和局部光里仲裁出唯一的最终光（方向、颜色、强度），经 MPC 下发给所有角色材质，进出局部光时平滑过渡，阴影不会瞬间翻面。自阴影从主光方向对单个角色做一次正交深度采集，与已有阴影取最小值，避免双重变暗。脸走自建阴影，保证 SDF 不破碎；身体留一路通道接引擎 VSM。阴影数学全部收进一个 .ush，并配有七个调试视图。</p>
+      <p>每帧从主光和局部光里仲裁出唯一的最终光，经 MPC 下发给所有角色材质，进出局部光时平滑过渡。自阴影从主光方向对单个角色做正交深度采集，与已有阴影取最小值，避免双重变暗；脸走自建阴影，保证 SDF 不破碎。</p>
       <div class="row c3">
-        <figure class="crop"><img src="assets/b6114f6e43caa22e2f18743b69d16b54.jpg" alt="" style="object-position: center 30%;"><figcaption>走近点光时主光权重 1.00 → 0.06，光向平滑接管</figcaption></figure>
-        <figure class="crop"><img src="assets/c7efc079bfb1ab77fea3183636b35ccc.jpg" alt="" style="object-position: center 30%;"><figcaption>左开／右关：框内为刘海投在额头上的影缘</figcaption></figure>
-        <figure class="crop"><img src="assets/7e88e641cdda0a6261b26a65eeade9a6.webp" alt=""><figcaption>调试视图之一（共七种），逐层定位问题</figcaption></figure>
+        <figure class="crop"><img src="assets/b6114f6e43caa22e2f18743b69d16b54.jpg" alt="" style="object-position: center 30%;"><figcaption>走近点光，光向平滑接管</figcaption></figure>
+        <figure class="crop"><img src="assets/c7efc079bfb1ab77fea3183636b35ccc.jpg" alt="" style="object-position: center 30%;"><figcaption>自阴影 开 / 关</figcaption></figure>
+        <figure class="crop"><img src="assets/7e88e641cdda0a6261b26a65eeade9a6.webp" alt=""><figcaption>阴影调试视图</figcaption></figure>
       </div>
     </section>
 
@@ -139,17 +139,16 @@
       <h2>内描边迁到渲染管线自定义 Pass（插件）</h2>
       <div class="row side" style="margin-top: 0;">
         <div>
-          <p>新插件用 SceneViewExtension 在 DOF 之前插入一个 RDG 全局 shader Pass，参数走 CVar，不改引擎源码。</p>
+          <p>用 SceneViewExtension 在 DOF 之前插入 RDG 全局 shader Pass，参数走 CVar，不改引擎源码；运行时可开关。</p>
           <ul>
-            <li>掠射角补偿改用视空间法线，水平面不再误判出多条线。</li>
+            <li>掠射角补偿改用视空间法线，水平面不再误判出线。</li>
             <li>线宽与灵敏度解耦：阈值决定有没有线，软度决定线有多软。</li>
-            <li>GBuffer 一次解码拿全法线、深度和 ShadingModel，解码次数减半。</li>
-            <li>证伪记录：原计划拆出独立的膨胀 Pass，实测三档都不可用，已融合为单趟。最终收益是 Low 档可以让整个 Pass 不执行，而不是更快。</li>
+            <li>GBuffer 一次解码拿全法线、深度和着色模型。</li>
           </ul>
         </div>
         <div class="row c2" style="margin-top: 0;">
-          <figure class="crop"><img src="assets/4b2f655cf613bc9a94a0e7e72b3c1054.jpg" alt="" style="height: 58mm;"><figcaption>内描边最终效果</figcaption></figure>
-          <figure class="crop"><img src="assets/975c79b6f6c425958a2db82dbb5db9cd.webp" alt="" style="height: 58mm; object-fit: contain; background: #1d1e1d;"><figcaption>统一材质 Debug View</figcaption></figure>
+          <figure class="crop"><img src="assets/4b2f655cf613bc9a94a0e7e72b3c1054.jpg" alt="" style="height: 72mm;"><figcaption>内描边最终效果</figcaption></figure>
+          <figure class="crop"><img src="assets/975c79b6f6c425958a2db82dbb5db9cd.webp" alt="" style="height: 72mm; object-fit: contain; background: #1d1e1d;"><figcaption>材质 Debug View</figcaption></figure>
         </div>
       </div>
     </section>
@@ -163,26 +162,26 @@
 
     <section class="sec first" style="margin-top: 4mm;">
       <h2>换环境，暗部不反、不吃黑、不发灰</h2>
-      <p>同一套角色材质要放进白天、室内、无环境光、强彩光四种灯光预设，旧版暗部在其中三种下出错。修复后，脸、头发、身体的暗部改读场景天光，只保留风格增益。下图展示这套材质在四个场景中的实际表现。</p>
-      <figure style="margin-top: 2.5mm;"><img src="assets/206f9699c7f30ad8051ac26c84ac7b86.jpg" alt=""><figcaption>从左至右：秋日庭院、会客厅、夜巷和棚拍场景。</figcaption></figure>
+      <p>同一套材质放进庭院、会客厅、夜巷和棚拍，暗部统一改读场景天光，只保留风格增益。</p>
+      <figure style="margin-top: 2.5mm;"><img src="assets/14a41aad88b91d43d3a8887877c02854.jpg" alt=""><figcaption>秋日庭院 · 会客厅 · 夜巷 · 棚拍</figcaption></figure>
     </section>
 
     <section class="sec">
       <h2>逐部位搭建角色渲染</h2>
       <ul>
-        <li>头发、脸、身体、毛、眼、外描边，一个部位一个母材质。公式手写，参数由脚本批量生成，可反复重跑。</li>
-        <li>刘海投影跟光：水平方向按光向偏移。7 个太阳角度实测，投影重心的水平范围从 431–447 px 扩大到 391–562 px。</li>
-        <li>276 个材质参数按中文分组排序，逐项写明含义和来源；头发从 30 多组收到 7 组，参数名和默认值不变。</li>
+        <li>头发、脸、身体、毛、眼、外描边，一个部位一个母材质；参数由脚本批量生成，可反复重跑。</li>
+        <li>刘海投影跟着光向偏移，太阳角度变化时投影随之移动。</li>
+        <li>材质参数按中文分组并写明含义，美术打开就能调。</li>
       </ul>
-      <figure style="margin-top: 2.5mm;"><img src="assets/0ea0feb1543a0b9340a2b1c8b71a9f73.jpg" alt=""><figcaption>拆层：底色 → 明暗 → 暗部色 → MatCap → 高光 → 发丝色带 → 发丝特效 → 自发光 → 最终 → 无外描边</figcaption></figure>
+      <figure style="margin-top: 2.5mm;"><img src="assets/0ea0feb1543a0b9340a2b1c8b71a9f73.jpg" alt=""><figcaption>着色拆层</figcaption></figure>
     </section>
 
     <section class="sec">
       <h2>双形态：同一批母材质，只换实例</h2>
       <div class="row side" style="margin-top: 0;">
         <div>
-          <p>两套形态外观差别很大，底下是同一批母材质，区别只在材质实例的参数与静态开关。新增形态只需建实例、调参数；改一个材质函数，全部形态和分档同步生效。</p>
-          <p style="margin-top: 2mm;">配套生产工具：EUW 材质实例参数复制、UE 资产审计、资产命名检查（只读全量核对）。</p>
+          <p>两套形态外观差别很大，底下是同一批母材质，区别只在实例参数与静态开关；新增形态只需建实例。</p>
+          <p style="margin-top: 2mm;">配套工具：材质实例参数复制、资产审计、命名检查。</p>
         </div>
         <div class="row c2" style="margin-top: 0;">
           <figure class="crop"><img src="assets/a2d458499fbf00dbbd7bd01eb6c73ea9.jpg" alt=""><figcaption>形态 A</figcaption></figure>

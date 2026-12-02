@@ -87,14 +87,14 @@ html body [data-reveal]{opacity:1;transform:none;transition:none}
   <div class="wrap" style="display: flex; flex-direction: column; gap: 28px">
     <span class="side-label" data-reveal>CASE · 个人工具项目 · 开源 · 2026.06 — 至今</span>
     <h1 data-reveal style="margin: 0; font-family: var(--serif); font-weight: 900; font-size: clamp(36px, 5vw, 68px); line-height: 1.15">AI-DCC → UE5<br>美术资产流水线</h1>
-    <p class="big" style="margin: 0; max-width: 46em; font-family: var(--serif); font-size: clamp(19px, 1.7vw, 24px); line-height: 1.8"><span class="lly-sr">让 Blender 做的模型在进 UE5 之前就符合项目规范。导出前在 Blender 里查一遍，导入后在 UE 里按同一份规则再查一遍，问题定位到具体对象，每次检查都留下报告。</span><sc-for list="{{pitch}}" as="c" hint-placeholder-count="40"><span aria-hidden="true" class="lly-hl" data-key="{{c.key}}">{{c.ch}}</span></sc-for></p>
+    <p class="big" style="margin: 0; max-width: 46em; font-family: var(--serif); font-size: clamp(19px, 1.7vw, 24px); line-height: 1.8"><span class="lly-sr">Blender 导出前拦下资产问题，UE5 导入后按同一份规则复检。报告可定位到具体对象。</span><sc-for list="{{pitch}}" as="c" hint-placeholder-count="40"><span aria-hidden="true" class="lly-hl" data-key="{{c.key}}">{{c.ch}}</span></sc-for></p>
     <div class="case-top" style="margin: 0">
       <div>
         <div class="case-facts" data-reveal>
           <div class="row"><span>职责</span><span>独立 Technical Artist / Technical Designer · Pipeline Tools</span></div>
-          <div class="row"><span>技术</span><span>Python · Blender Add-on · UE 5.8 C++ / Slate 编辑器插件 · UE Python · MCP · JSON Schema</span></div>
-          <div class="row"><span>AI 使用</span><span>Codex / Claude 辅助开发；DeepSeek API 解释校验报告（人工确认后执行）</span></div>
-          <div class="row"><span>仓库</span><span><a href="https://github.com/hunshuiDD/ai-dcc-ue5-pipeline" style="color: var(--clay-ink)">hunshuiDD/ai-dcc-ue5-pipeline ↗</a>（公开 Blender 插件、UE5 Python 工作流与 C++ 编辑器插件；MCP 管线未公开）</span></div>
+          <div class="row"><span>技术</span><span>Python · Blender 插件 · Unreal Engine C++ / Slate 编辑器插件 · MCP · JSON Schema</span></div>
+          <div class="row"><span>AI 使用</span><span>Codex / Claude 辅助开发 · DeepSeek API 解释检查报告</span></div>
+          <div class="row"><span>仓库</span><span><a href="https://github.com/hunshuiDD/ai-dcc-ue5-pipeline" style="color: var(--clay-ink)">hunshuiDD/ai-dcc-ue5-pipeline ↗</a>（MCP 管线除外）</span></div>
         </div>
       </div>
       <figure class="case-figure" data-reveal style="margin: 0">
@@ -108,15 +108,14 @@ html body [data-reveal]{opacity:1;transform:none;transition:none}
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <span class="no" data-reveal>01 · 解决什么问题</span>
-        <h2 data-reveal>问题发现得越晚，<br>返工越贵。</h2>
+        <span class="no" data-reveal>01 · 项目问题</span>
+        <h2 data-reveal>把返工挡在导出前</h2>
       </div>
     </div>
     <ul class="lly-cando">
-      <li data-reveal><span>01</span><b>规范靠人记</b><em>命名前缀、单位缩放、材质槽、法线和 UV，每次导出都靠美术自己检查，漏一项就带着错进工程。</em></li>
-      <li data-reveal><span>02</span><b>错了很久才发现</b><em>资产进了工程、被场景引用之后才看出问题，改一处要连带改引用它的地方。</em></li>
-      <li data-reveal><span>03</span><b>两端各说各话</b><em>Blender 导出时检查过什么、UE 导入时又该检查什么，没有共同的记录，出了问题追不到是哪一步。</em></li>
-      <li data-reveal><span>04</span><b>AI 直接改资产不可控</b><em>让 AI 自己写脚本修模型，改了什么、为什么改都说不清，也没法回退。</em></li>
+      <li data-reveal><span>01</span><b>规范靠人记</b><em>手工检查容易漏掉命名、缩放、材质槽和 UV 问题。</em></li>
+      <li data-reveal><span>02</span><b>问题发现太晚</b><em>资产被场景引用后，返工会牵连其他内容。</em></li>
+      <li data-reveal><span>03</span><b>跨软件排查</b><em>两端检查记录不一致，出错时难以追溯。</em></li>
     </ul>
   </div>
 </section>
@@ -125,17 +124,16 @@ html body [data-reveal]{opacity:1;transform:none;transition:none}
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <span class="no" data-reveal>02 · 能做到什么</span>
-        <h2 data-reveal>两端共用一套规则，<br>每一步都留下证据。</h2>
+        <span class="no" data-reveal>02 · 导出与审查</span>
+        <h2 data-reveal>Blender 和 UE 共用一套规则</h2>
       </div>
     </div>
     <ul class="lly-cando">
-      <li data-reveal><span>01</span><b>导出前在 Blender 里判定</b><em>命名前缀、未应用缩放、未命名材质槽、UV 当场报出，定位到具体对象；支持整体导出或按资产分组导出，单个资产失败不阻断其他资产。</em></li>
-      <li data-reveal><span>02</span><b>导出时同步落盘证据</b><em>FBX / OBJ / glTF-GLB / USD 与 metadata、validation report（JSON）、CSV 同名并列，UE 侧按同一命名去找。</em></li>
-      <li data-reveal><span>03</span><b>UE 原生规则库</b><em>自研 UE 5.8 C++ 编辑器插件：规则 / 规则组 / 规则集三棵树，12 种比较算子，组合规则沿“模型 → 材质 → 贴图”依赖链展开；保存时校验 id、目录和子规则，坏文件逐条报错不中断。</em></li>
-      <li data-reveal><span>04</span><b>资源审查</b><em>能力目录覆盖贴图（压缩、sRGB、Mip、源图尺寸…）、静态网格、骨骼网格（面数、UV、最大影响骨数、Morph…），任意类的可编辑属性走反射；按资产注册表匹配、只在需要时加载，大目录可取消。</em></li>
-      <li data-reveal><span>05</span><b>结果可定位、可豁免</b><em>结果表可筛选，双击定位到内容浏览器；豁免必须填写原因才能保存；报告导出 JSON / TXT，不覆盖旧报告。</em></li>
-      <li data-reveal><span>06</span><b>管线阶段有人把关</b><em>用 MCP 把管线阶段封装成工具：只读计划、按轮数授权写入、检查出错就阻止写入、改动后旧证据自动失效，自动检查通过后仍要人工签字。</em></li>
+      <li data-reveal><span>01</span><b>Blender 导出前检查</b><em>命名、缩放、材质槽和 UV 问题直接定位到对象。分组导出时可拦下单个失败资产。</em></li>
+      <li data-reveal><span>02</span><b>同名报告</b><em>模型和检查报告一起保存，UE 按同名读取。</em></li>
+      <li data-reveal><span>03</span><b>UE 原生规则库</b><em>组合规则沿模型、材质和贴图的依赖关系展开，坏规则逐条报错。</em></li>
+      <li data-reveal><span>04</span><b>资源审查</b><em>覆盖贴图、静态网格和骨骼网格，大目录检查可取消。</em></li>
+      <li data-reveal><span>05</span><b>定位与豁免</b><em>双击定位资产，豁免需说明原因，报告可导出。</em></li>
     </ul>
   </div>
 </section>
@@ -144,35 +142,35 @@ html body [data-reveal]{opacity:1;transform:none;transition:none}
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <span class="no" data-reveal>03 · 效果</span>
-        <h2 data-reveal>从 Blender 一路走到 UE5，<br>每一步都看得见。</h2>
+        <span class="no" data-reveal>03 · 工具界面</span>
+        <h2 data-reveal>从 Blender 导出到 UE 审查</h2>
       </div>
     </div>
     <span class="side-label" data-reveal style="margin-bottom: 22px">BLENDER · 导出前</span>
     <div class="lly-grid3" style="margin-bottom: 48px">
       <figure class="lly-slot-fig" data-reveal="">
         <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/21f1def8b7e3427f9f1777dfd294b134.png" width="1107" height="1384" alt="Blender · Pipeline 面板：导出范围、格式与校验入口" style="display: block; width: 100%; height: auto;"></div>
-        <figcaption>Blender · Pipeline 面板：导出范围、格式与校验入口</figcaption>
+        <figcaption>Pipeline 面板</figcaption>
       </figure>
       <figure class="lly-slot-fig" data-reveal="">
-        <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/377593dc1af44b829028f2d62005e818.png" width="1107" height="1384" alt="Blender · Validate：3 个物件，2 错 3 警告" style="display: block; width: 100%; height: auto;"></div>
-        <figcaption>Blender · Validate：3 个物件，2 错 3 警告</figcaption>
+        <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/377593dc1af44b829028f2d62005e818.png" width="1107" height="1384" alt="Blender 导出检查显示错误与警告" style="display: block; width: 100%; height: auto;"></div>
+        <figcaption>Validate 结果</figcaption>
       </figure>
     </div>
-    <span class="side-label" data-reveal style="margin-bottom: 22px">UE 5.8 · 原生规则面板</span>
+    <span class="side-label" data-reveal style="margin-bottom: 22px">UE · 规则与审查</span>
     <div style="display: flex; flex-direction: column; gap: 22px">
       <figure class="lly-slot-fig" data-reveal="">
-        <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/a6a46dbf084c47fd97752a79b91364b7.png" width="2560" height="1097" alt="UE · 规则文件夹 / 规则组 / 规则集 + Texture2D 能力目录" style="display: block; width: 100%; height: auto;"></div>
-        <figcaption>UE · 规则文件夹 / 规则组 / 规则集 + Texture2D 能力目录</figcaption>
+        <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/a6a46dbf084c47fd97752a79b91364b7.png" width="2560" height="1097" alt="UE 规则库与贴图检查能力目录" style="display: block; width: 100%; height: auto;"></div>
+        <figcaption>规则库</figcaption>
       </figure>
       <div class="lly-grid2">
         <figure class="lly-slot-fig" data-reveal="">
         <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/76f3bf8c6af24f1989ea508323ccb02d.png" width="2560" height="1440" alt="UE · 审查结果：吊灯面数超限按豁免放行，原因写在行里" style="display: block; width: 100%; height: auto;"></div>
-        <figcaption>UE · 审查结果：吊灯面数超限按豁免放行，原因写在行里</figcaption>
+        <figcaption>审查结果与豁免</figcaption>
       </figure>
         <figure class="lly-slot-fig" data-reveal="">
         <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/23514a14b1cc4bf8807afb04a5ab89d8.png" width="2560" height="1440" alt="UE · 组合规则：两条子规则 + 依赖链 材质 → 贴图" style="display: block; width: 100%; height: auto;"></div>
-        <figcaption>UE · 组合规则：两条子规则 + 依赖链 材质 → 贴图</figcaption>
+        <figcaption>组合规则</figcaption>
       </figure>
       </div>
     </div>
@@ -184,18 +182,18 @@ html body [data-reveal]{opacity:1;transform:none;transition:none}
     <div class="sec-head">
       <div>
         <span class="no" data-reveal="">验证 · CLI 与 FBX</span>
-        <h2 data-reveal="">管线能拦错，<br>几何回读可复查。</h2>
+        <h2 data-reveal="">导出拦截与几何回读</h2>
       </div>
     </div>
       <figure class="lly-slot-fig" data-reveal="">
-        <div style="border: 1px solid var(--line); background: #121310;"><video src="assets/4cce0e5be98c466d1ec6c1a496645d98.mp4" aria-label="60 秒管线演示 · 合成夹具 · 宿主执行为 false" controls="" playsinline="" preload="metadata" style="display: block; width: 100%; height: auto;"></video></div>
-        <figcaption>60 秒管线演示 · 合成夹具 · 宿主执行为 false</figcaption>
+        <div style="border: 1px solid var(--line); background: #121310;"><video src="assets/4cce0e5be98c466d1ec6c1a496645d98.mp4" aria-label="CLI 合成演示" controls="" playsinline="" preload="metadata" style="display: block; width: 100%; height: auto;"></video></div>
+        <figcaption>CLI 合成演示</figcaption>
       </figure>
 
     <ul class="lly-cando" style="margin-top: 40px">
-      <li data-reveal=""><span>01</span><b>合成演示通过</b><em>真实 CLI 入口 9 / 9。演示使用合成夹具，Blender 与 UE 的宿主执行均为 false。</em></li>
-      <li data-reveal=""><span>02</span><b>历史 FBX 经 Blender 回读</b><em>5 类历史 Tripo 物件共 9 份 FBX，8 份通过默认数值诊断。</em></li>
-      <li data-reveal=""><span>03</span><b>售货机试样保住轮廓</b><em>Blender 回读 171,337 → 44,998 三角。固定对照的两个视角，轮廓交并比均超过 99.96%。</em></li>
+      <li data-reveal=""><span>01</span><b>CLI 合成演示</b><em>通过真实 CLI 运行合成夹具，9/9 断言通过。</em></li>
+      <li data-reveal=""><span>02</span><b>FBX 回读</b><em>历史 Tripo 资产回读到 Blender，检查导出几何。</em></li>
+      <li data-reveal=""><span>03</span><b>售货机减面</b><em>减面后仍保住售货机轮廓。</em></li>
     </ul>
   </div>
 </section>
@@ -210,23 +208,23 @@ html body [data-reveal]{opacity:1;transform:none;transition:none}
     </div>
       <figure class="lly-slot-fig" data-reveal="">
         <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/0439ef4e682163d20647144e15ed6af3.jpg" width="1600" height="589" alt="原人设图与 AI 分件生成装配后的四视角静态展示" style="display: block; width: 100%; height: auto;"></div>
-        <figcaption>左：原人设图；右：AI 分件生成并装配后的静态展示，正 / 侧 / 背 / 3/4（Blender Cycles）</figcaption>
+        <figcaption>左：人设图 · 右：AI 分件生成并装配</figcaption>
       </figure>
 
     <ul class="lly-cando" style="margin-top: 40px">
-      <li data-reveal=""><span>01</span><b>11 个阶段，7 处人工签字</b><em>生成 → 选定 → 入库清理 → 减面 / 重拓扑 → 装配冻结 → UV → 绑骨 → 顶点色 / 形态键 / 贴图 → 导出回读 → UE 导入回执 → 终验。每阶段先跑自动检查；S5 起拓扑冻结，改动冻结哈希即被拦下。</em></li>
-      <li data-reveal=""><span>02</span><b>35 个 MCP 工具</b><em>门禁与规格、网格与装配、脸部 / UV / 绑骨检查、审片出图、Blender 写入、UE 导入规划与生成服务调用，全部封装成 AI 代理可调用的工具。</em></li>
-      <li data-reveal=""><span>03</span><b>权限在人手里</b><em>授权与签字写在人维护的 manifest 里，MCP 只读不写；每阶段限定写入轮数和允许的操作；写入前后输入文件哈希必须一致，输出只新建不覆盖；付费生成先估算积分，超预算直接拒绝。</em></li>
+      <li data-reveal=""><span>01</span><b>分阶段验收</b><em>11 个阶段逐项检查，从模型生成到 UE 导入设有 7 处人工签字。</em></li>
+      <li data-reveal=""><span>02</span><b>MCP 工具</b><em>35 个 MCP 工具覆盖网格、UV、绑骨检查和审片。</em></li>
+      <li data-reveal=""><span>03</span><b>人工授权</b><em>写入须人工授权。</em></li>
     </ul>
 
     <div class="lly-grid2" style="margin-top: 40px">
       <figure class="lly-slot-fig" data-reveal="">
         <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/1d21676e600428446f46e5b05c1e39d9.jpg" width="1536" height="1120" alt="减面轮廓检查前后对比" style="display: block; width: 100%; height: auto;"></div>
-        <figcaption>轮廓检查（合成夹具）：保形减面偏差 0 mm 通过；过度减面偏差 17.89 mm 超过 3 mm 阈值，拦下返工</figcaption>
+        <figcaption>轮廓检查：过度减面被拦下</figcaption>
       </figure>
       <figure class="lly-slot-fig" data-reveal="">
         <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/b70b7ce78c126e5d7f02cb21eab8eca1.jpg" width="700" height="965" alt="头部与耳部重拓扑多视角审片图" style="display: block; width: 100%; height: auto;"></div>
-        <figcaption>头部与耳部重拓扑多视角审片图</figcaption>
+        <figcaption>头部重拓扑审片</figcaption>
       </figure>
     </div>
   </div>
@@ -236,36 +234,34 @@ html body [data-reveal]{opacity:1;transform:none;transition:none}
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <span class="no" data-reveal>04 · 稳定性与可行性</span>
-        <h2 data-reveal>同一份输入，<br>永远得到同一份报告。</h2>
+        <span class="no" data-reveal>04 · 一致性与回归</span>
+        <h2 data-reveal>同一份输入，得到同一份报告</h2>
       </div>
     </div>
     <div class="lly-kpis">
-      <div data-reveal><b><span data-count="640">640</span> 项</b><span>离线回归 · 628 通过、12 跳过、0 失败</span></div>
-      <div data-reveal=""><b>8 / 9</b><span>历史 FBX 通过 Blender 默认数值诊断</span></div>
-      <div data-reveal><b>已验收</b><span>规则库与资源审查</span></div>
-      <div data-reveal=""><b>9 / 9</b><span>合成演示断言通过</span></div>
+      <div data-reveal><b>5/5</b><span>样本问题在导出前全部拦下，单靠 UE 检查只能发现 2 处</span></div>
+      <div data-reveal=""><b>640 项</b><span>离线回归，628 通过、12 跳过、0 失败</span></div>
     </div>
     <div class="story" style="margin-top: 48px">
       <div class="story-item" data-reveal>
-        <span class="step">可行 01 · 人工验收</span>
+        <span class="step">人工验收</span>
         <h3>规则库与资源审查已过</h3>
-        <p>在目标 UE 5.8 工程里逐项手动操作：规则增删改、能力目录、审查结果与资产 Details 的实际值核对、豁免、导出报告。</p>
+        <p>在 UE 中操作规则库和审查界面，并核对资产属性实际值。</p>
       </div>
       <div class="story-item" data-reveal>
-        <span class="step">可行 02 · 一份契约</span>
+        <span class="step">共享契约</span>
         <h3>C++ 与 Python 结果一致</h3>
-        <p>C++ 侧镜像 Python 的规则校验，错误文本相同、写出的规则逐字节一致；C++ 导出的报告过 Python 契约校验。</p>
+        <p>C++ 和 Python 共用 JSON Schema，两端生成的规则和报告可互验。</p>
       </div>
       <div class="story-item" data-reveal>
-        <span class="step">可行 03 · 不放行</span>
+        <span class="step">失败处理</span>
         <h3>读不到就报错</h3>
-        <p>读取失败、类型不符、阈值非法、未知能力都会报问题，不会默默当作通过。</p>
+        <p>读取失败、规则无效或能力未知时明确报错。</p>
       </div>
       <div class="story-item" data-reveal>
-        <span class="step">可行 04 · 可回溯</span>
+        <span class="step">运行记录</span>
         <h3>报告带运行记录</h3>
-        <p>报告记录检查范围、规则摘要、匹配数和是否取消，可以进版本库比对差异。</p>
+        <p>报告记录检查范围和规则，可进版本库比对。</p>
       </div>
     </div>
   </div>
@@ -274,15 +270,15 @@ html body [data-reveal]{opacity:1;transform:none;transition:none}
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <span class="no" data-reveal>05 · 怎么做的</span>
-        <h2 data-reveal>四层，各管一段。</h2>
+        <span class="no" data-reveal>05 · 实现架构</span>
+        <h2 data-reveal>共享契约、插件与 MCP</h2>
       </div>
     </div>
     <ul class="lly-cando">
-      <li data-reveal><span>01</span><b>契约层</b><em>metadata、报告与规则由共享契约和 JSON Schema 约束，Python 与 C++ 两端共用同一套样例测试。</em></li>
-      <li data-reveal><span>02</span><b>Blender 插件</b><em>预检、导出、文档落盘、只读修复计划与人工触发的 AI 解释。</em></li>
-      <li data-reveal><span>03</span><b>UE 插件</b><em>C++ 编辑器模块：规则库、能力注册表、审查引擎、导入检查与结果 UI；Python 桥保留发现、导入和复检。</em></li>
-      <li data-reveal><span>04</span><b>MCP 管线</b><em>把阶段、检查和授权封装成工具，给 AI 代理调用；写入要授权，关卡要人工签字。</em></li>
+      <li data-reveal><span>01</span><b>契约</b><em>JSON Schema 统一约束规则和报告。</em></li>
+      <li data-reveal><span>02</span><b>Blender 插件</b><em>导出前预检并保存报告。</em></li>
+      <li data-reveal><span>03</span><b>UE 插件</b><em>C++ 编辑器模块处理规则与审查，Python 桥负责导入和复检。</em></li>
+      <li data-reveal><span>04</span><b>MCP 管线</b><em>以阶段为单位调用工具，串起检查与人工签字。</em></li>
     </ul>
     <div style="margin-top: 48px; display: flex; flex-wrap: wrap; gap: 14px" data-reveal>
       <a class="btn btn-primary" href="https://github.com/hunshuiDD/ai-dcc-ue5-pipeline">看 GitHub 仓库 <span class="arr">↗</span></a>
@@ -526,8 +522,8 @@ class Component extends DCLogic {
     (this._cleanup || []).forEach(function (f) { f(); });
   }
   renderVals() {
-    var t = '让 Blender 做的模型在进 UE5 之前就符合项目规范。导出前在 Blender 里查一遍，导入后在 UE 里按同一份规则再查一遍，问题定位到具体对象，每次检查都留下报告。';
-    var keys = ['进 UE5 之前', '同一份规则', '留下报告'], m = [];
+    var t = 'Blender 导出前拦下资产问题，UE5 导入后按同一份规则复检。报告可定位到具体对象。';
+    var keys = ["导出前拦下", "同一份规则", "定位到具体对象"], m = [];
     for (var i = 0; i < t.length; i++) m.push('0');
     keys.forEach(function (k) { for (var s = t.indexOf(k); s > -1; s = t.indexOf(k, s + 1)) for (var j = s; j < s + k.length; j++) m[j] = '1'; });
     return { toggleMenu: this.toggleMenu, pitch: t.split('').map(function (ch, i) { return { ch: ch, key: m[i] }; }) };

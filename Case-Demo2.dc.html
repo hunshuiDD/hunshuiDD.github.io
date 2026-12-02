@@ -104,28 +104,26 @@ html body [data-reveal]{opacity:1;transform:none;transition:none}
 
 <section class="intro" style="padding-bottom: clamp(48px, 7vh, 80px)">
   <div class="wrap" style="display: flex; flex-direction: column; gap: 28px">
-    <span class="side-label" data-reveal>CASE · 个人实时渲染项目 · 场景与角色统一</span>
+    <figure class="lly-slot-fig" data-reveal="">
+      <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/fa879dce38c503b5046e42d30a1e5ab6.jpg" width="1920" height="1080" alt="会客厅全景" style="display: block; width: 100%; height: auto;"></div>
+      <figcaption>会客厅</figcaption>
+    </figure>
+    <figure class="lly-slot-fig" data-reveal="">
+      <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/39142a9378f91dc6d24644b83e7c5593.jpg" width="1920" height="1080" alt="雨夜小巷全景" style="display: block; width: 100%; height: auto;"></div>
+      <figcaption>雨夜小巷</figcaption>
+    </figure>
+    <span class="side-label" data-reveal>CASE · 个人实时渲染项目</span>
     <h1 data-reveal style="margin: 0; font-family: var(--serif); font-weight: 900; font-size: clamp(36px, 5vw, 68px); line-height: 1.15">达妮娅导览<br>雨夜小巷到秋日庭院</h1>
-    <p class="big" style="margin: 0; max-width: 46em; font-family: var(--serif); font-size: clamp(19px, 1.7vw, 24px); line-height: 1.8"><span class="lly-sr">让角色真正站在场景里：雨夜小巷和会客厅两个场景用一扇双向门连通，穿门后是秋日庭院。灯光跟着场景走，雨和落叶会落到角色身上，进屋就不再淋雨，镜头不看的地方世界也在动。</span><sc-for list="{{pitch}}" as="c" hint-placeholder-count="40"><span aria-hidden="true" class="lly-hl" data-key="{{c.key}}">{{c.ch}}</span></sc-for></p>
+    <p class="big" style="margin: 0; max-width: 46em; font-family: var(--serif); font-size: clamp(19px, 1.7vw, 24px); line-height: 1.8"><span class="lly-sr">双向门连通雨夜小巷、秋日庭院和会客厅。灯光随场景切换，雨水和落叶会落到角色身上。</span><sc-for list="{{pitch}}" as="c" hint-placeholder-count="40"><span aria-hidden="true" class="lly-hl" data-key="{{c.key}}">{{c.ch}}</span></sc-for></p>
     <div class="case-facts" data-reveal style="max-width: 760px">
-      <div class="row"><span>角色</span><span>个人项目 · 效果方案、取舍与实机验证由本人完成 · Codex / Claude Code 辅助编码</span></div>
-      <div class="row"><span>引擎</span><span>Unreal Engine 5.8.3 · Substrate · Lumen 硬件光追</span></div>
+      <div class="row"><span>角色</span><span>效果方案、取舍与实机验证由本人完成 · Codex / Claude Code 辅助编码</span></div>
+      <div class="row"><span>引擎</span><span>Unreal Engine · Substrate · Lumen 硬件光追</span></div>
       <div class="row"><span>技术栈</span><span>材质 / HLSL · Niagara · C++ 运行时组件 · RenderTarget 模拟 · Editor Python</span></div>
       <div class="row"><span>场景</span><span>雨夜小巷 → 双向传送门 → 秋日庭院 / 洋房会客厅</span></div>
     </div>
   </div>
 </section>
 
-<section class="work" style="padding-top: clamp(64px, 9vh, 112px)">
-  <div class="wrap">
-    <div style="display: flex; flex-direction: column; gap: 40px">
-      <figure class="lly-slot-fig" data-reveal="">
-        <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/24e2e92ba46480560d09c8325e67629f.jpg" width="1600" height="900" alt="雨夜小巷中的新版达妮娅，共用风场下的发丝与冷色顶光" loading="lazy" style="display: block; width: 100%; height: auto;"></div>
-        <figcaption><span>雨夜小巷 · 共用风场下的发丝与冷色顶光（新版 KuroRe）</span><span class="mono">UE 5.8.3</span></figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
 
 <section class="cap" id="unity">
   <div class="wrap">
@@ -136,30 +134,30 @@ html body [data-reveal]{opacity:1;transform:none;transition:none}
       </div>
     </div>
     <ul class="lly-cando" style="margin-bottom: 48px">
-      <li data-reveal=""><span>01</span><b>分区布光仲裁与亮暗对照</b><em>小巷暗区仅受冷月蓝环境光（Dom=0.00），走入暖灯区由局部暖灯正前接管（Dom=0.99），门内补光闭门 0 lm、开门 90 lm。</em></li>
-      <li data-reveal=""><span>02</span><b>一个角色只听一套灯</b><em>排查到庭院和小巷两个场景控制器每帧轮流改写角色灯光，脸色一闪一闪。改为只认当前世界的控制器后，逐帧闪烁从 6.63 降到 3.60。</em></li>
-      <li data-reveal=""><span>03</span><b>角色单独隔离</b><em>角色骨骼组件写 Stencil 10，门面写 Stencil 20，后处理描边和调色只作用在角色上，近景描边随景深衰减。</em></li>
-      <li data-reveal=""><span>04</span><b>内描边的纠错</b><em>角色衣服上出现大片紫线，同机位逐项关闭后定位到内描边的法线支路把衣料法线细节当成了边。撤回提升时加的四个参数后，胸前紫色像素从 4,300 降到 128。</em></li>
+      <li data-reveal=""><span>01</span><b>分区布光</b><em>冷巷以月光为主，走到街灯下，角色转为暖光。</em></li>
+      <li data-reveal=""><span>02</span><b>当前场景控制受光</b><em>角色只接受当前场景的灯光控制，脸色闪烁 6.63 → 3.60。</em></li>
+      <li data-reveal=""><span>03</span><b>角色隔离</b><em>Stencil 分开标记角色和门面，描边和调色只作用于角色。</em></li>
+      <li data-reveal=""><span>04</span><b>内描边修复</b><em>去掉误判衣料纹理的内描边，衣服上的紫色像素 4,300 → 128。</em></li>
     </ul>
     <div style="display: flex; flex-direction: column; gap: 36px">
       <div class="lly-grid2">
         <figure class="lly-slot-fig" data-reveal="">
-          <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/eca881960c16cb4c84393766dd4379b8.jpg" width="1600" height="900" alt="夜巷暗区：Dom=0.00 纯冷月蓝环境受光" loading="lazy" style="display: block; width: 100%; height: auto;"></div>
-          <figcaption><span>冷巷暗区 · 蓝色环境光照在脸部与衣装上</span><span class="mono">新版 KuroRe</span></figcaption>
+          <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/f51ef717f7e5174d132cfb1c0590db53.jpg" width="1920" height="1080" alt="冷月照亮夜巷暗区的角色" loading="lazy" style="display: block; width: 100%; height: auto;"></div>
+          <figcaption>冷巷暗区</figcaption>
         </figure>
         <figure class="lly-slot-fig" data-reveal="">
-          <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/acfa4411ee14b5c44b6282d05f4ef483.jpg" width="1600" height="900" alt="夜巷暖灯：Dom=0.99 局部暖灯正前受光" loading="lazy" style="display: block; width: 100%; height: auto;"></div>
-          <figcaption><span>暖灯区 · 正面暖光照亮脸部与衣装，背景仍呈冷蓝色</span><span class="mono">新版 KuroRe</span></figcaption>
+          <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/bc6d019cb3dab75aa450c4af99d3bd13.jpg" width="1920" height="1080" alt="街灯从正面照亮角色" loading="lazy" style="display: block; width: 100%; height: auto;"></div>
+          <figcaption>暖灯区</figcaption>
         </figure>
       </div>
       <div class="lly-grid2">
         <figure class="lly-slot-fig" data-reveal="">
           <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/e52fb3125467c94c3729b8644662753f.jpg" width="1600" height="900" alt="秋日庭院夕阳暖光人像" loading="lazy" style="display: block; width: 100%; height: auto;"></div>
-          <figcaption><span>秋日庭院 · 夕阳下的角色受光</span><span class="mono">新版 KuroRe</span></figcaption>
+          <figcaption>秋日庭院夕阳</figcaption>
         </figure>
         <figure class="lly-slot-fig" data-reveal="">
-          <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/efe8d91766a39e17a7c89c2eb766088d.jpg" width="1600" height="900" alt="会客厅窗边站立的达妮娅，窗光侧照" loading="lazy" style="display: block; width: 100%; height: auto;"></div>
-          <figcaption><span>会客厅 · 穿门后改取窗边主光</span><span class="mono">新版 KuroRe</span></figcaption>
+          <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/25fb6eb36beb40525abdabd7fb66c62e.jpg" width="1600" height="900" alt="会客厅窗边站立的达妮娅，窗光侧照" loading="lazy" style="display: block; width: 100%; height: auto;"></div>
+          <figcaption>会客厅角色受光</figcaption>
         </figure>
       </div>
     </div>
@@ -174,33 +172,48 @@ html body [data-reveal]{opacity:1;transform:none;transition:none}
       </div>
     </div>
     <ul class="lly-cando" style="margin-bottom: 48px">
-      <li data-reveal=""><span>01</span><b>雨打在皮肤和衣服上</b><em>不是逐滴求交：按雨量每秒在角色蒙皮表面随机取候选点（雨量 × 58 个/秒），只保留朝上、没被遮挡的位置产生雨击。接触斑宽 2.86–3.88 cm，头侧飞滴 0.50 × 0.92 cm。</em></li>
-      <li data-reveal=""><span>02</span><b>身上的水会滴下来</b><em>双手、双小腿、下颌、左上臂、右发梢共 7 处低点（21 个网格插槽）先蓄水再滴落，落到湿地上触发涟漪；全身实拍记录 12 次落地。</em></li>
-      <li data-reveal=""><span>03</span><b>冷天嘴边的白气</b><em>视线穿过每个粒子包围球时沿弦采样 12 次，三维密度随粒子年龄扭转、侵蚀并淡出，受场景半透明光照。4&nbsp;°C 下从唇前飘出，最远 11.88 cm。</em></li>
-      <li data-reveal=""><span>04</span><b>脚步与地面</b><em>交互涟漪是 3 张 512² R16F 的波动方程 RenderTarget，达妮娅的脚步输入可写进模拟。庭院 2,000 片 GPU 落叶可贴在角色骨骼上随行再释放；指针拖过地面时，65 cm 内叶子离地从 1.8 cm 升到 23.5 cm。</em></li>
-      <li data-reveal=""><span>05</span><b>进屋就不淋雨</b><em>穿门进庭院或会客厅后第 3 帧起不再产生雨击，身上已有水珠 2–2.5 秒内消退；雨量和地面湿度 1.46 秒归零，雨声 1.50 秒归零，回到小巷再按同样时长恢复。</em></li>
+      <li data-reveal=""><span>01</span><b>湿身</b><em>淋雨后衣服和皮肤颜色变深、出现湿润高光。</em></li>
+      <li data-reveal=""><span>02</span><b>雨击</b><em>雨点在朝上且无遮蔽的皮肤和衣服上溅开。</em></li>
+      <li data-reveal=""><span>03</span><b>蓄水与滴落</b><em>手、下颌和发梢先蓄水再滴落，湿地上泛起涟漪。</em></li>
+      <li data-reveal=""><span>04</span><b>冷天呼气</b><em>唇前白气随气流扭转、消散，并受场景光照。</em></li>
+      <li data-reveal=""><span>05</span><b>脚步与落叶</b><em>脚步激起 RenderTarget 涟漪，落叶能沾在角色身上，也会被指针拨开。</em></li>
+      <li data-reveal=""><span>06</span><b>进屋停雨</b><em>穿门后雨击停止，水珠在 2–2.5 秒内退去，雨声随之收掉。</em></li>
     </ul>
     <div style="display: flex; flex-direction: column; gap: 36px">
       <div class="lly-grid2">
         <figure class="lly-slot-fig" data-reveal="">
+          <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/c154523ae5b1d09046d3ee39ea0fa35f.jpg" width="1500" height="1198" alt="夜巷同一机位，角色衣服干燥" loading="lazy" style="display: block; width: 100%; height: auto;"></div>
+          <figcaption>湿身 · 干</figcaption>
+        </figure>
+        <figure class="lly-slot-fig" data-reveal="">
+          <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/1c4adf03f20f2f5e76b09e2b6cacd0e0.jpg" width="1500" height="1198" alt="夜巷同一机位，角色衣服淋湿后颜色变深、出现湿润高光" loading="lazy" style="display: block; width: 100%; height: auto;"></div>
+          <figcaption>湿身 · 湿</figcaption>
+        </figure>
+      </div>
+      <div class="lly-grid2">
+        <figure class="lly-slot-fig" data-reveal="">
           <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/615018bfaf38607da0be2f6735214a85.jpg" width="1600" height="900" alt="雨夜小巷中新版达妮娅嘴边飘出的白色呼气" loading="lazy" style="display: block; width: 100%; height: auto;"></div>
-          <figcaption><span>嘴边呼气 · 4 °C 局部射线积分</span><span class="mono">新版 KuroRe</span></figcaption>
+          <figcaption>唇边呼气</figcaption>
         </figure>
         <figure class="lly-slot-fig" data-reveal="">
           <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/630611c27798d1c8ecba713e5c1bacbe.jpg" width="1600" height="900" alt="雨中新版达妮娅头侧与发梢的雨击与水珠" loading="lazy" style="display: block; width: 100%; height: auto;"></div>
-          <figcaption><span>头侧雨击与发梢蓄水</span><span class="mono">新版 KuroRe</span></figcaption>
+          <figcaption>头侧雨击与发梢蓄水</figcaption>
         </figure>
       </div>
       <div class="lly-grid2">
         <figure class="lly-slot-fig" data-reveal="">
           <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/502293357e17064d2b09a1b06d84a35d.jpg" width="1600" height="900" alt="左肩与衣领雨击飞沫" loading="lazy" style="display: block; width: 100%; height: auto;"></div>
-          <figcaption><span>左肩雨击 · 蒙皮随机采样与朝上遮挡剔除</span><span class="mono">新版 KuroRe</span></figcaption>
+          <figcaption>左肩雨击</figcaption>
         </figure>
         <figure class="lly-slot-fig" data-reveal="">
           <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/2f3be8186f7dab9797bbd3a03d656148.jpg" width="1600" height="900" alt="指针划过地面拨开落叶" loading="lazy" style="display: block; width: 100%; height: auto;"></div>
-          <figcaption><span>庭院指针拨叶 · 65 cm 内离地 1.8 → 23.5 cm</span><span class="mono">UE 5.8.3</span></figcaption>
+          <figcaption>指针拨开落叶</figcaption>
         </figure>
       </div>
+      <figure class="lly-slot-fig" data-reveal="">
+        <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/24e2e92ba46480560d09c8325e67629f.jpg" width="1600" height="900" alt="雨夜小巷中的新版达妮娅，共用风场下的发丝与冷色顶光" loading="lazy" style="display: block; width: 100%; height: auto;"></div>
+        <figcaption>风吹发丝</figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -213,45 +226,34 @@ html body [data-reveal]{opacity:1;transform:none;transition:none}
       </div>
     </div>
     <ul class="lly-cando" style="margin-bottom: 48px">
-      <li data-reveal=""><span>01</span><b>会湿会积水的路面</b><em>高度图决定哪里先积水，五层湿度从干砖到水芯逐级过渡，屋檐下按遮雨高度图保持干燥；水洼倒影由 Lumen 反射，换机位也成立。</em></li>
-      <li data-reveal=""><span>02</span><b>雨不只是雨丝</b><em>地面雨花合成一套，由水面在当前视点前方采样，雨量 0.35 时 5 秒实录 105 次。屋檐滴水按随机相位离檐，同一种子可完整重放；水滴 2.4 × 8.5 cm，落地涟漪 9 cm。</em></li>
-      <li data-reveal=""><span>03</span><b>风和落叶</b><em>庭院分区阵风推动 2,000 片 GPU 落叶，两个区的叶片速度各不相同，风不再整片同步摆动。</em></li>
-      <li data-reveal=""><span>04</span><b>夕照体积雾</b><em>庭院用五个局部雾组件配 3350 K 夕阳与体积阴影，补出远近层次；反拍时绘景画布边缘的 RGB 跳变从 8.56/255 降到 0.59/255。</em></li>
-      <li data-reveal=""><span>05</span><b>一只神秘的猫</b><em>巷子里的黑猫视线跟着镜头，眼睛是风格化自发光的异色瞳，左眼偏暖、右眼偏冷，竖瞳和虹膜纹理保留，闭眼时不发光。</em></li>
-      <li data-reveal=""><span>06</span><b>会客厅的光</b><em>两扇窗的丁达尔光束交叉，光束里有闪烁的金尘；地毯配有 24 枚湿脚印贴花池。</em></li>
+      <li data-reveal=""><span>01</span><b>路面积水</b><em>低处先积水，檐下保持干燥。水洼通过 Lumen 映出倒影。</em></li>
+      <li data-reveal=""><span>02</span><b>地面雨花与檐滴</b><em>水滴错落离檐，落地时泛起涟漪。</em></li>
+      <li data-reveal=""><span>03</span><b>风和落叶</b><em>阵风分区吹过庭院，落叶各自翻飞。</em></li>
+      <li data-reveal=""><span>04</span><b>夕照体积雾</b><em>夕阳透过局部体积雾，拉开庭院的远近层次。</em></li>
+      <li data-reveal=""><span>05</span><b>黑猫的异色瞳</b><em>黑猫视线跟着镜头，闭眼时自发光熄灭。</em></li>
+      <li data-reveal=""><span>06</span><b>会客厅的光</b><em>交叉的窗束照亮浮尘，地毯上留有湿脚印。</em></li>
     </ul>
     <div style="display: flex; flex-direction: column; gap: 40px">
 <div class="lly-grid2">
       <figure class="lly-slot-fig" data-reveal="">
         <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/ac671185f1f7f5f828256538b611aba7.jpg" width="960" height="540" alt="雨夜小巷黑猫近景，左暖右冷的异色瞳自发光" loading="lazy" style="display: block; width: 100%; height: auto;"></div>
-        <figcaption><span>神秘黑猫 · 异色瞳</span><span class="mono">UE 5.8.3</span></figcaption>
+        <figcaption>黑猫异色瞳</figcaption>
       </figure>
       <figure class="lly-slot-fig" data-reveal="">
         <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/38afecd6996d1fc8a7ef105c3a4dc27b.jpg" width="1600" height="900" alt="雨夜中巷的黑猫，冷色顶灯与贴地冷雾" loading="lazy" style="display: block; width: 100%; height: auto;"></div>
-        <figcaption><span>雨夜中巷 · 黑猫守门，贴地冷雾</span><span class="mono">UE 5.8.3</span></figcaption>
+        <figcaption>贴地冷雾</figcaption>
       </figure>
 </div>
 <div class="lly-grid2">
       <figure class="lly-slot-fig" data-reveal="">
         <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/fc6d88d8244e051063b2d3fe1329519b.jpg" width="1600" height="900" alt="庭院砖地与阵风吹动的红色落叶" loading="lazy" style="display: block; width: 100%; height: auto;"></div>
-        <figcaption><span>秋日庭院 · 风吹落叶</span><span class="mono">UE 5.8.3</span></figcaption>
+        <figcaption>庭院落叶</figcaption>
       </figure>
       <figure class="lly-slot-fig" data-reveal="">
         <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/600e88b3e2d2bc7758d0375fba9204c6.jpg" width="1600" height="900" alt="会客厅夕照窗束与受光浮尘，新版达妮娅立于窗边" loading="lazy" style="display: block; width: 100%; height: auto;"></div>
-        <figcaption><span>会客厅 · 夕照窗束与金尘（新版 KuroRe）</span><span class="mono">UE 5.8.3</span></figcaption>
+        <figcaption>窗束与金尘</figcaption>
       </figure>
 </div>
-      <h3 data-reveal="">场景全景</h3>
-      <div class="lly-grid2">
-        <figure class="lly-slot-fig" data-reveal="">
-          <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/39142a9378f91dc6d24644b83e7c5593.jpg" width="1920" height="1080" alt="夜巷 CAM_J" loading="lazy" style="display: block; width: 100%; height: auto;"></div>
-          <figcaption><span>夜巷</span><span class="mono">CAM_J</span></figcaption>
-        </figure>
-        <figure class="lly-slot-fig" data-reveal="">
-          <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/bf6e1910dbdfc19753f65d2b4e477dcf.jpg" width="1920" height="1080" alt="休息室 cam_wide" loading="lazy" style="display: block; width: 100%; height: auto;"></div>
-          <figcaption><span>休息室</span><span class="mono">cam_wide</span></figcaption>
-        </figure>
-      </div>
     </div>
   </div>
 </section>
@@ -264,18 +266,18 @@ html body [data-reveal]{opacity:1;transform:none;transition:none}
       </div>
     </div>
     <ul class="lly-cando" style="margin-bottom: 48px">
-      <li data-reveal=""><span>01</span><b>真正的双向门</b><em>两侧各一台映射相机，用斜截视锥裁掉门框前的几何；门洞内容用 Stencil 20 合成进画面，穿门时通过关卡流送保持两侧场景同时可见。</em></li>
-      <li data-reveal=""><span>02</span><b>门里门外是同一个世界</b><em>庭院穿门后发白，根因是预载的会客厅方向光照进了庭院，隔离后门洞画面与穿过去的真实画面同机位全幅色差 ΔE76：小巷 → 庭院 24.45 → 4.64，庭院 → 小巷 25.56 → 2.04，小巷 → 会客厅 19.80 → 3.83。</em></li>
-      <li data-reveal=""><span>03</span><b>穿门峰值明显下降</b><em>三个交付方向穿门峰值帧时从 50 / 41 / 64 ms 降到 27–31 / 24–39 / 46–48 ms。</em></li>
+      <li data-reveal=""><span>01</span><b>双向门</b><em>映射相机与 Stencil 让穿门时两侧场景同时可见。</em></li>
+      <li data-reveal=""><span>02</span><b>门内外色差 ΔE</b><em>隔离串入庭院的灯光后，雨巷 → 庭院 24.45 → 4.64，庭院 → 雨巷 25.56 → 2.04，雨巷 → 会客厅 19.80 → 3.83。</em></li>
+      <li data-reveal=""><span>03</span><b>穿门更顺</b><em>按上述方向，穿门峰值帧时从 50 / 41 / 64 ms 分别降到 31 / 39 / 48 ms 以内。</em></li>
     </ul>
     <div style="display: flex; flex-direction: column; gap: 40px">
       <figure class="lly-slot-fig" data-reveal="">
-        <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/fb887942fcd2acfabddedc140216e9d1.jpg" width="1600" height="900" alt="反向门洞：从门的另一侧看回雨巷" loading="lazy" style="display: block; width: 100%; height: auto;"></div>
-        <figcaption><span>反向门洞 · 门里看到的是雨巷（新版 KuroRe）</span><span class="mono">UE 5.8.3</span></figcaption>
+        <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/c0005bc683698621e0542df822381895.jpg" width="1920" height="1080" alt="从雨巷看双向传送门，门内是秋日庭院" loading="lazy" style="display: block; width: 100%; height: auto;"></div>
+        <figcaption>双向传送门：门内为庭院</figcaption>
       </figure>
       <figure class="lly-slot-fig" data-reveal="">
         <div style="border: 1px solid var(--line); background: #121310;"><img src="assets/e522d1fd9f1c85dd40198d5461ada8c8.jpg" width="1600" height="900" alt="穿门后的秋日庭院，夕照体积雾与落叶石径" loading="lazy" style="display: block; width: 100%; height: auto;"></div>
-        <figcaption><span>小巷 → 庭院 · 穿门后的秋日庭院（新版 KuroRe）</span><span class="mono">UE 5.8.3</span></figcaption>
+        <figcaption>穿门后的秋日庭院</figcaption>
       </figure>
     </div>
   </div>
@@ -289,16 +291,10 @@ html body [data-reveal]{opacity:1;transform:none;transition:none}
       </div>
     </div>
     <ul class="lly-cando">
-      <li data-reveal=""><span>01</span><b>零污染</b><em>新资产只放在独立目录；每次跑完引擎，对 1,104 项原始资产做 SHA-256 校验，要求改动 0、缺失 0。</em></li>
-      <li data-reveal=""><span>02</span><b>测试台先行</b><em>看不清的效果先在球和方块测试台上用夸张参数验证，再上角色；角色上的参数另审一次。</em></li>
-      <li data-reveal=""><span>03</span><b>通过即入正式版</b><em>核对 31 项已通过效果在两种进入方式下的实际参数，发现 6 项没进正式导览，按通过值补回。</em></li>
-      <li data-reveal=""><span>04</span><b>实时调试</b><em>21 项 tour.na.* 控制台变量与命令，加状态面板、两路 RenderTarget 画中画和 5 档通道拆解视图，现场就能关掉某个效果看差别。</em></li>
+      <li data-reveal=""><span>01</span><b>保护原场景</b><em>新资产独立存放。运行后校验 1,104 项原始资产，0 改动、0 缺失。</em></li>
+      <li data-reveal=""><span>02</span><b>正式版核对</b><em>已验收的效果逐项核对并补进正式导览。</em></li>
+      <li data-reveal=""><span>03</span><b>实时调试</b><em>用控制台变量和拆解视图开关效果，现场对比。</em></li>
     </ul>
-    <div class="lly-kpis" data-reveal="" style="margin-top: 48px">
-      <div><b>1,104</b><span>原始资产 SHA-256 每次复核 · 改动 0 / 缺失 0</span></div>
-      <div><b>21</b><span>tour.na.* 控制台变量与命令</span></div>
-      <div><b>3 × 512²</b><span>R16F 涟漪波动方程 RenderTarget</span></div>
-    </div>
   </div>
 </section>
 
@@ -546,8 +542,8 @@ class Component extends DCLogic {
     (this._cleanup || []).forEach(function (f) { f(); });
   }
   renderVals() {
-    var t = '让角色真正站在场景里：雨夜小巷和会客厅两个场景用一扇双向门连通，穿门后是秋日庭院。灯光跟着场景走，雨和落叶会落到角色身上，进屋就不再淋雨，镜头不看的地方世界也在动。';
-    var keys = ['站在场景里', '灯光跟着场景走', '落到角色身上', '世界也在动'], m = [];
+    var t = '双向门连通雨夜小巷、秋日庭院和会客厅。灯光随场景切换，雨水和落叶会落到角色身上。';
+    var keys = ["双向门", "灯光随场景切换", "落到角色身上"], m = [];
     for (var i = 0; i < t.length; i++) m.push('0');
     keys.forEach(function (k) { for (var s = t.indexOf(k); s > -1; s = t.indexOf(k, s + 1)) for (var j = s; j < s + k.length; j++) m[j] = '1'; });
     return { toggleMenu: this.toggleMenu, pitch: t.split('').map(function (ch, i) { return { ch: ch, key: m[i] }; }) };
